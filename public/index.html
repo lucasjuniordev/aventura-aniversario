@@ -915,6 +915,25 @@
     filter:drop-shadow(0 0 6px #fff3b0) drop-shadow(0 4px 4px #0008); }
   .nota:not(.flor-m) span, .nota .ico-img { width:100%; height:100%; }
   .nota:not(.flor-m)::before { inset:6%; border-radius:50%; }
+  /* cantinhos novos */
+  .arremesso { position:relative; height:210px; margin:10px auto; max-width:320px; border-radius:16px; background:linear-gradient(#bfe6ff, #7cc4e8 60%, #9fd37a 60%); overflow:hidden; box-shadow:inset 0 0 0 3px #fff8; }
+  .arr-alvo { position:absolute; width:64px; height:64px; translate:-50% 50%; transition:left .4s, bottom .4s; }
+  .arr-alvo .ico-img { width:100%; height:100%; }
+  .arr-moeda { position:absolute; font-size:26px; translate:-50% 0; transition:bottom .6s cubic-bezier(.2,.9,.3,1), scale .6s; filter:drop-shadow(0 2px 2px #0006); }
+  .arr-forca { position:absolute; right:10px; top:12px; bottom:12px; width:14px; border-radius:8px; background:#0003; border:2px solid #fff; overflow:hidden; display:flex; align-items:flex-end; }
+  .arr-forca i { display:block; width:100%; height:0; background:linear-gradient(#ff6b6b, #ffd36b, #6bd38a); }
+  .ceu-estrelas { margin:10px auto; max-width:300px; aspect-ratio:1; border-radius:16px; background:radial-gradient(circle at 50% 30%, #3b3170, #15122e); box-shadow:inset 0 0 0 3px #ffffff22; }
+  .ceu-estrelas svg { width:100%; height:100%; display:block; }
+  .ceu-estrelas .falsa { fill:#fff8; }
+  .ceu-estrelas .alvo { fill:#ffe9a8; stroke:#fff; stroke-width:.8; filter:drop-shadow(0 0 2px #ffd36b); cursor:pointer; }
+  .ceu-estrelas text { font:800 5px "Alegreya Sans", sans-serif; text-anchor:middle; fill:#5b3a00; pointer-events:none; }
+  .ceu-estrelas .estrela.ok .alvo { fill:#ffd36b; r:4; }
+  #linha { fill:none; stroke:#ffd36b; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 2px #ffd36b); }
+  #desenho { fill:#ff6b8b; opacity:0; transition:opacity 1s; } .ceu-estrelas .pronto #desenho, svg.pronto #desenho { opacity:.55; }
+  .campo-pegar { position:relative; height:240px; margin:10px auto; max-width:320px; border-radius:16px; overflow:hidden; background:linear-gradient(#ffe7c2, #ffc98a); box-shadow:inset 0 0 0 3px #fff8; }
+  .saquinho .ico-img { width:100%; height:100%; }
+  .campo-pegar .cai { position:absolute; font-size:24px; translate:-50% -50%; pointer-events:none; }
+  .saquinho { position:absolute; left:50%; bottom:3%; width:58px; height:58px; font-size:38px; translate:-50% 0; pointer-events:none; filter:drop-shadow(0 3px 2px #0005); }
 </style>
 </head>
 <body>
@@ -941,7 +960,7 @@ const PROLOGO = {
   titulo: 'A Aventura da Aniversariante',
   texto: `<p>Feliz aniversário, ${ELA}! Mas... o lado do escudeiro na cama está vazio.</p>
     <p>No criado-mudo, um bilhete selado com um coração:</p>
-    <p class="bilhete">“Minha aventureira, sumi de propósito. E, como nada acontece por acaso, espalhei a minha carta pelo reino: cada pessoa da nossa família guarda um pedaço. Junte os nove e venha me encontrar no castelo. Estou te esperando lá.<br>- Lucas Junior”</p>`,
+    <p class="bilhete">“Minha aventureira, sumi de propósito. E, como nada acontece por acaso, espalhei a minha carta pelo reino: cada pessoa da nossa família guarda um pedaço. Junte os nove até a noite e venha me encontrar no castelo: quando as estrelas aparecerem, eu vou estar lá.<br>- Lucas Junior”</p>`,
   botao: 'Partir em busca do escudeiro',
 };
 // a carta que ela monta, um pedaço por morador (a ordem é a ordem dos capítulos)
@@ -959,7 +978,7 @@ const CARTA = [
 // um capítulo por fase, na ordem da jornada (emo = ícone do pedaço no topo da tela)
 const CAPITULOS = [
   { emo: '🎨', cena: 'fogueira', jogo: 'grafite', titulo: 'O Grafite do ROS',
-    fala: `E aí, irmã! Bem-vinda ao Velho Oeste. Aqui toda parede boa leva a marca ROS 😎. O seu escudeiro passou por aqui e deixou um pedaço da carta comigo, mas só entrego pra quem assinar uma obra junto comigo. Pega a lata e pinta por cima do molde! 🎨` },
+    fala: `Bom dia, irmã! Acordou cedo, hein? Aqui na Muralha da Cidade toda parede boa leva a marca ROS 😎. O seu escudeiro passou por aqui e deixou um pedaço da carta comigo, mas só entrego pra quem assinar uma obra junto comigo. Pega a lata e pinta por cima do molde! 🎨` },
   { emo: '🖌️', cena: 'atelie', jogo: 'theo', titulo: 'O Pequeno Pintor',
     fala: `Irmã!! Socorro! 😂 O Theo pegou os meus pincéis e está se escondendo atrás dos cavaletes do bosque. Pega ele 10 vezes antes que ele pinte a floresta inteira! Cuidado com as latas de tinta... e se o Snow aparecer, vale em dobro! 🐶` },
   { emo: '🌷', cena: 'jardim', jogo: 'forca', titulo: 'As Palavras do Jardim',
@@ -1064,7 +1083,7 @@ const PARES = [['presente', 'presente'], ['festa', 'festa'], ['flor', 'flor'], [
 // créditos no final: quem faz o quê nesta aventura
 const CREDITOS = [
   ['O escudeiro desaparecido', 'Lucas Junior', 'escudeiro'],
-  ['O grafiteiro do Velho Oeste (marca ROS)', 'Randerson', 'npc-randerson'],
+  ['O grafiteiro da Muralha (marca ROS)', 'Randerson', 'npc-randerson'],
   ['A pintora do Bosque', 'Rad', 'npc-radmila'],
   ['Os jardineiros', 'Rangel e Ciane', 'npc-rangel-ciane'],
   ['O craque do Palmeiras', 'Henrique', 'goleiro-henrique'],
@@ -1326,31 +1345,31 @@ const mini = document.getElementById('minimapa');
 // ================= O MUNDO: mapa maior que a tela, câmera, controles e colisão =================
 // moradores na ordem dos capítulos (NPCS[i] dá o capítulo i); a = artigo ("falar com o/a ...")
 const NPCS = [
-  { nome: 'Randerson', a: 'o', img: 'npc-randerson', fase: 0, x: 40, y: 70 },
-  { nome: 'Rad', a: 'a', img: 'npc-radmila', fase: 1, x: 18, y: 52 },
-  { nome: 'Rangel e Ciane', a: '', img: 'npc-rangel-ciane', fase: 2, x: 80, y: 50 },
-  { nome: 'Henrique', a: 'o', img: 'npc-henrique', fase: 3, x: 58, y: 28 },
-  { nome: 'Isabella', a: 'a', img: 'amb-bel', fase: 4, x: 80, y: 47 },
-  { nome: 'Diego e Fran', a: '', img: 'npc-diego-fran', fase: 5, x: 66, y: 66 },
-  { nome: 'Cayo', a: 'o', img: 'npc-cayo', fase: 6, x: 32, y: 46 },
-  { nome: 'Luzia', a: 'a', img: 'npc-luzia', fase: 7, x: 30, y: 52 },
-  { nome: 'Lucas', a: 'o', img: 'npc-pastor', fase: 7, x: 19, y: 50 },
+  { nome: 'Randerson', a: 'o', img: 'npc-randerson', fase: 0, x: 32, y: 67 },
+  { nome: 'Rad', a: 'a', img: 'npc-radmila', fase: 1, x: 38, y: 60 },
+  { nome: 'Rangel e Ciane', a: '', img: 'npc-rangel-ciane', fase: 2, x: 66, y: 74 },
+  { nome: 'Henrique', a: 'o', img: 'npc-henrique', fase: 3, x: 52, y: 34 },
+  { nome: 'Isabella', a: 'a', img: 'amb-bel', fase: 4, x: 74, y: 70 },
+  { nome: 'Diego e Fran', a: '', img: 'npc-diego-fran', fase: 5, x: 68, y: 66 },
+  { nome: 'Cayo', a: 'o', img: 'npc-cayo', fase: 6, x: 46, y: 54 },
+  { nome: 'Luzia', a: 'a', img: 'npc-luzia', fase: 7, x: 32, y: 58 },
+  { nome: 'Lucas', a: 'o', img: 'npc-pastor', fase: 7, x: 24, y: 62 },
 ];
 // o último capítulo de cada fase (o caminho abre depois dele)
 const ultimoCap = f => NPCS.reduce((m, n, i) => (n.fase === f ? i : m), -1);
 const com = n => (n.a ? `${n.a} ${n.nome}` : n.nome);
 // quem anda sozinho pela vila (h = altura em % da altura do mapa; casa = onde passeia)
 const BICHOS = [
-  { img: 'amb-theo', nome: 'Theo', fase: 1, h: 5.6, casa: { x: 50, y: 65 }, raio: 9, vel: .09, diz: ['Títia! 🥰', 'Amo também! ❤️'] },
-  { img: 'amb-snow', nome: 'Snow', fase: 7, h: 5.4, casa: { x: 34, y: 66 }, raio: 12, vel: .13, diz: ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*pede carinho*'] },
-  { img: 'amb-snow', nome: 'Snow', fase: 8, h: 5.4, casa: { x: 50, y: 34 }, raio: 8, vel: .12, diz: ['Au au! ❤️', '*fica de guarda com o Cayo* 🐾', '*abana o rabo*'] },
-  { img: 'amb-manu', nome: 'Manu', fase: 4, h: 6.2, casa: { x: 36, y: 72 }, raio: 5, vel: .07, diz: ['Oi, tia! 👋'] },
-  { img: 'amb-rebeca', nome: 'Rebeca', fase: 2, h: 5.8, casa: { x: 25, y: 55 }, raio: 6, vel: .07, diz: ['Olha as minhas flores! 🌸'] },
-  { img: 'amb-anna', nome: 'Anna Isabel', fase: 5, h: 8.4, casa: { x: 74, y: 90 }, raio: 3, vel: .05, missao: true, diz: ['Feliz aniversário, tia! 💜'] },
-  { img: 'amb-gabriela', nome: 'Gabriela', fase: 6, h: 8.4, casa: { x: 62, y: 60 }, raio: 4, vel: .05, missao: true, diz: ['Alguém falou em bolo? 🍰'] },
-  { img: 'amb-sthefany', nome: 'Sthefany', fase: 6, h: 8.4, casa: { x: 42, y: 74 }, raio: 4, vel: .05, missao: true, diz: ['Bora fazer chover pétalas? 🌸'] },
-  { img: 'amb-isabela', nome: 'Isabela', fase: 4, h: 6.4, casa: { x: 30, y: 70 }, raio: 5, vel: .07, diz: ['Eu e a Manu amamos flores! 🌷'] },
-  { img: 'npc-cayo', nome: 'Cayo', fase: 8, h: 9.4, casa: { x: 40, y: 22 }, raio: 0, vel: 0, porta: true, diz: ['Atenção, reino: a aniversariante chegou! 📯', 'Pode entrar, o escudeiro tá te esperando! 🏰', 'Que show foi aquele, hein? 🎸'] },
+  { img: 'amb-theo', nome: 'Theo', fase: 1, h: 5.6, casa: { x: 56, y: 64 }, raio: 9, vel: .09, diz: ['Títia! 🥰', 'Amo também! ❤️'] },
+  { img: 'amb-snow', nome: 'Snow', fase: 7, h: 5.4, casa: { x: 46, y: 66 }, raio: 12, vel: .13, diz: ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*pede carinho*'] },
+  { img: 'amb-snow', nome: 'Snow', fase: 8, h: 5.4, casa: { x: 60, y: 62 }, raio: 6, vel: .12, diz: ['Au au! ❤️', '*fica de guarda com o Cayo* 🐾', '*abana o rabo*'] },
+  { img: 'amb-manu', nome: 'Manu', fase: 4, h: 6.2, casa: { x: 46, y: 54 }, raio: 5, vel: .07, diz: ['Oi, tia! 👋'] },
+  { img: 'amb-rebeca', nome: 'Rebeca', fase: 2, h: 5.8, casa: { x: 44, y: 64 }, raio: 6, vel: .07, diz: ['Olha as minhas flores! 🌸'] },
+  { img: 'amb-anna', nome: 'Anna Isabel', fase: 5, h: 8.4, casa: { x: 64, y: 82 }, raio: 3, vel: .05, missao: true, diz: ['Feliz aniversário, tia! 💜'] },
+  { img: 'amb-gabriela', nome: 'Gabriela', fase: 6, h: 8.4, casa: { x: 76, y: 60 }, raio: 4, vel: .05, missao: true, diz: ['Alguém falou em bolo? 🍰'] },
+  { img: 'amb-sthefany', nome: 'Sthefany', fase: 6, h: 8.4, casa: { x: 62, y: 66 }, raio: 4, vel: .05, missao: true, diz: ['Bora fazer chover pétalas? 🌸'] },
+  { img: 'amb-isabela', nome: 'Isabela', fase: 4, h: 6.4, casa: { x: 56, y: 57 }, raio: 5, vel: .07, diz: ['Eu e a Manu amamos flores! 🌷'] },
+  { img: 'npc-cayo', nome: 'Cayo', fase: 8, h: 9.4, casa: { x: 38, y: 41 }, raio: 0, vel: 0, porta: true, diz: ['Atenção, reino: a aniversariante chegou! 📯', 'Pode entrar, o escudeiro tá te esperando! 🏰', 'Que show foi aquele, hein? 🎸'] },
 ];
 const INICIO = { x: 50, y: 89.5 };
 // áreas bloqueadas da vila, em % (x0, y0, x1, y1): castelo, morros, loja, barraca, tenda, torre e bordas
@@ -1358,33 +1377,43 @@ const BLOQUEIOS_VILA = [[0, 0, 100, 29], [78, 0, 100, 36], [0, 8, 13, 36], [0, 5
   [43, 62, 57, 76], [76, 53, 100, 94], [0, 96.5, 100, 100]];
 const BORDAS = [[0, 0, 100, 1.5], [0, 98.5, 100, 100], [0, 0, 1.5, 100], [98.5, 0, 100, 100]];
 // as fases: cada morador no seu mapa, com o seu tema e a sua direção (w/h = tamanho do desenho; notas = onde ficam as notas da fase)
-const FASES = [
-  { nome: 'O Velho Oeste', mapa: 'img/mapas/oeste.webp', w: 768, h: 1376, inicio: { x: 45, y: 21 }, npc: { x: 40, y: 70 }, saida: { x: 55, y: 97 }, notas: [[25, 40], [70, 60]] },
-  { nome: 'O Bosque das Pinturas', mapa: 'img/mapas/bosque.webp', w: 1376, h: 768, inicio: { x: 96, y: 52 }, npc: { x: 14, y: 52 }, saida: { x: 3, y: 52 }, notas: [[55, 75], [30, 30]] },
-  { nome: 'O Jardim Florido', mapa: 'img/mapas/jardim.webp', w: 1376, h: 768, inicio: { x: 4, y: 48 }, npc: { x: 86, y: 50 }, saida: { x: 90, y: 48 }, notas: [[40, 20], [60, 80]] },
-  { nome: 'A Estrada do Craque', mapa: 'img/mapas/estrada.webp', w: 768, h: 1376, inicio: { x: 48, y: 96 }, npc: { x: 58, y: 28 }, saida: { x: 52, y: 3 }, notas: [[25, 60], [75, 40]] },
-  { nome: 'O Vale do Tempo', mapa: 'img/mapas/vale.webp', w: 1376, h: 768, inicio: { x: 4, y: 52 }, npc: { x: 88, y: 47 }, saida: { x: 90, y: 52 }, notas: [[30, 75], [70, 25]] },
-  { nome: 'A Vila', mapa: 'img/mapas/vila-nova.webp', w: 1376, h: 768, inicio: { x: 4, y: 48 }, npc: { x: 64, y: 58 }, saida: { x: 96, y: 47 }, notas: [[28, 44], [42, 60]] },  // mapa novo (Flow, no estilo do Bosque)
-  { nome: 'A Colina da Música', mapa: 'img/mapas/colina.webp', w: 768, h: 1376, inicio: { x: 50, y: 9 }, npc: { x: 32, y: 46 }, saida: { x: 50, y: 97 }, notas: [[76, 11], [76, 87]] },
-  { nome: 'O Lago da Paz', mapa: 'img/mapas/lago.webp', w: 1376, h: 768, inicio: { x: 96, y: 52 }, npc: { x: 14, y: 50 }, saida: { x: 3, y: 50 }, notas: [[60, 80], [35, 70]] },
-  { nome: 'O Caminho do Castelo', mapa: 'img/mapas/castelo.webp', w: 768, h: 1376, inicio: { x: 55, y: 95 }, npc: { x: 38, y: 24 }, saida: { x: 52, y: 12 }, notas: [] },
+const FASES = [  // um reino só, um dia só: do amanhecer na muralha até a noite estrelada no castelo
+  { nome: 'A Muralha da Cidade', hora: 'Amanhecer', mapa: 'img/mapas/muralha.webp', w: 768, h: 1376, inicio: { x: 46, y: 23 }, npc: { x: 32, y: 67 }, saida: { x: 44, y: 97 }, notas: [[16, 30], [80, 82]],
+    bloq: [[0, 0, 100, 18], [0, 40, 36, 61], [70, 33, 100, 51]] },
+  { nome: 'O Bosque das Pinturas', hora: 'Manhã', mapa: 'img/mapas/bosque.webp', w: 1376, h: 768, inicio: { x: 96, y: 57 }, npc: { x: 38, y: 60 }, saida: { x: 3, y: 64 }, notas: [[57, 32], [24, 66]],
+    bloq: [[12, 20, 37, 51]] },
+  { nome: 'O Jardim do Reino', hora: 'Manhã de sol', mapa: 'img/mapas/jardim.webp', w: 1376, h: 768, inicio: { x: 3, y: 50 }, npc: { x: 66, y: 74 }, saida: { x: 57, y: 41 }, notas: [[36, 62], [12, 50]],
+    bloq: [[72, 14, 100, 66], [8, 60, 31, 88]] },
+  { nome: 'O Campo do Torneio', hora: 'Meio-dia', mapa: 'img/mapas/torneio.webp', w: 768, h: 1376, inicio: { x: 46, y: 96 }, npc: { x: 52, y: 34 }, saida: { x: 64, y: 12 }, notas: [[18, 56], [72, 60]],
+    bloq: [[0, 20, 26, 40], [80, 24, 100, 46], [16, 12, 42, 22], [68, 12, 100, 24], [66, 62, 92, 79]] },
+  { nome: 'O Vale do Tempo', hora: 'Começo da tarde', mapa: 'img/mapas/vale.webp', w: 1376, h: 768, inicio: { x: 3, y: 40 }, npc: { x: 74, y: 70 }, saida: { x: 97, y: 80 }, notas: [[20, 62], [62, 40]],
+    bloq: [[79, 0, 100, 66], [38, 18, 62, 38]] },
+  { nome: 'A Vila do Reino', hora: 'Tarde', mapa: 'img/mapas/vila.webp', w: 1376, h: 768, inicio: { x: 3, y: 54 }, npc: { x: 68, y: 66 }, saida: { x: 97, y: 47 }, notas: [[30, 45], [56, 40]],
+    bloq: [[0, 0, 48, 37], [70, 8, 100, 35], [78, 52, 100, 84]] },
+  { nome: 'A Colina da Música', hora: 'Pôr do sol', mapa: 'img/mapas/colina.webp', w: 768, h: 1376, inicio: { x: 52, y: 10 }, npc: { x: 46, y: 54 }, saida: { x: 5, y: 85 }, notas: [[28, 20], [50, 68]],
+    bloq: [[14, 24, 48, 49], [58, 74, 100, 100], [0, 91, 100, 100]] },
+  { nome: 'O Lago da Paz', hora: 'Anoitecer', mapa: 'img/mapas/lago.webp', w: 1376, h: 768, inicio: { x: 97, y: 37 }, npc: { x: 32, y: 58 }, saida: { x: 3, y: 73 }, notas: [[50, 70], [82, 62]],
+    bloq: [[0, 0, 100, 15], [16, 15, 78, 44], [6, 22, 24, 54]] },
+  { nome: 'O Caminho do Castelo', hora: 'Noite estrelada', mapa: 'img/mapas/castelo.webp', w: 768, h: 1376, inicio: { x: 50, y: 96 }, npc: { x: 38, y: 41 }, saida: { x: 50, y: 37 }, notas: [],
+    bloq: [[0, 0, 100, 34], [0, 43, 40, 53], [68, 43, 100, 53]] },
 ];
+FASES.forEach(f => { f.bloq = [...BORDAS, ...f.bloq]; });
 // as 16 notas: [x, y, fase]
 const NOTAS_POS = FASES.flatMap((f, fi) => f.notas.map(([x, y]) => [x, y, fi]));
 // onde o Theo se esconde (no Bosque das Pinturas)
-const ESCONDERIJOS = [[8, 85], [92, 85], [50, 90], [90, 15], [30, 15], [60, 20]];
+const ESCONDERIJOS = [[30, 73], [73, 70], [74, 42], [12, 58], [50, 90], [90, 66]];
 // cantinhos do reino
 const LUGARES = [
   // cantinhos: cada um tem uma brincadeirinha e dá uma lembrança (que fica no diário)
-  { id: 'rancho', nome: 'Rancho', ic: '🤠', x: 74, y: 38, fase: 0, cena: 'fogueira', tipo: 'mira', t: 'Laçar o chapéu!', d: 'O chapéu de caubói do rancho está pendurado na cerca. Jogue o laço quando a corda passar na faixa dourada!', bt: '🪢 Jogar o laço', premio: ['🤠', 'Chapéu de caubói'], txt: 'Laçou! O Randerson jura que o chapéu ficou melhor em você. 🤠' },
-  { id: 'cavalete', nome: 'Poça de tinta', ic: '🎨', x: 22, y: 78, fase: 1, cena: 'atelie', tipo: 'toque', t: 'As pegadinhas do Theo', d: 'O Theo pisou na tinta e saiu correndo pelo bosque! Toque nas pegadinhas antes que elas sequem.', item: '🐾', meta: 8, tempo: 12, premio: ['🖌️', 'Pincel da Rad'], txt: 'Achou todas! A Rad te deu um pincel de lembrança. 🎨' },
-  { id: 'fonte', nome: 'Fonte', ic: '⛲', x: 34, y: 76, fase: 2, cena: 'jardim', tipo: 'mira', t: 'A moedinha da fonte', d: 'Jogue a moedinha bem no meio da fonte, quando a seta passar na faixa dourada.', bt: '🪙 Jogar a moedinha', premio: ['🪙', 'Moedinha da fonte'], txt: 'Plim! Caiu bem no meio. Mais do que um desejo, fica um agradecimento: obrigada, Deus, por mais um ano. 🙏' },
-  { id: 'barraca', nome: 'Barraquinha', ic: '🛍️', x: 70, y: 62, fase: 3, cena: 'futebol', tipo: 'roleta', t: 'A roleta da barraquinha', d: 'Gire a roleta e veja o que você ganha!', premios: [['❤️', 'Chaveiro do Mengão'], ['💚', 'Chaveiro do Palmeiras (o Henrique que deu 😂)'], ['⚽', 'Bola autografada pelo Henrique'], ['🧣', 'Cachecol rubro-negro'], ['🎟️', 'Ingresso pro próximo jogo'], ['🍫', 'Barra de chocolate']] },
-  { id: 'relogio', nome: 'Relógio de sol', ic: '🕰️', x: 50, y: 30, fase: 4, cena: 'torre', tipo: 'mira', t: 'A hora certa', d: 'O ponteiro de sombra está girando! Pare o relógio bem na hora de ser feliz.', bt: '⏸️ Parar o relógio', premio: ['⏳', 'Ampulheta do Vale'], txt: 'Hora certa: hora de ser feliz! E ela dura o dia inteiro. ⏳' },
-  { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 12, y: 84, fase: 5, cena: 'festa', tipo: 'toque', t: 'Estoura a pipoca!', d: 'A pipoqueira está a mil! Toque nas pipocas antes que elas caiam no chão.', item: '🍿', meta: 12, tempo: 12, premio: ['🍿', 'Saquinho de pipoca'], txt: 'Saquinho cheio! A Fran grita lá de longe: “Pega mais, filha, hoje pode!” 🍿' },
-  { id: 'cinema', nome: 'Cineminha', ic: '🎬', x: 50, y: 86, fase: 5, cena: 'festa', tipo: 'trailer', t: 'Sessão especial', d: 'Hoje só passa um filme: “Vitória & Junior, a aventura”. Classificação livre, com muito amor.', premio: ['🎬', 'Ingresso da sessão especial'] },
-  { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 84, y: 43, fase: 5, cena: 'portao', tipo: 'raspa', t: 'Raspadinha da lojinha', d: 'Hoje é aniversário, então a raspadinha é por conta da casa! Raspe com o dedo.', premios: [['💐', 'Buquê de flores'], ['🧁', 'Cupcake de aniversário'], ['💍', 'Anel de brilhante (de mentirinha 😂)'], ['🎀', 'Laço de cabelo'], ['🕯️', 'Vela perfumada'], ['📔', 'Caderninho de anotações']] },
-  { id: 'barco', nome: 'Barquinho', ic: '🛶', x: 58, y: 26, fase: 7, cena: 'palco', tipo: 'remar', t: 'O barquinho “Vitória”', d: 'Um barquinho com o seu nome pintado à mão! Reme até o meio do lago: toque nos remos, um de cada vez.', premio: ['🛶', 'Remo do barquinho'], txt: 'No meio do lago, tudo fica em silêncio... e dá pra ouvir a Luzia cantando lá da margem. 🎶' },
+  { id: 'rancho', nome: 'Estrebaria', ic: '🤠', x: 64, y: 45, fase: 0, cena: 'fogueira', tipo: 'mira', t: 'Laçar o chapéu!', d: 'O chapéu do cavalariço ficou pendurado na cerca da estrebaria. Jogue o laço quando a corda passar na faixa dourada!', bt: '🪢 Jogar o laço', premio: ['🤠', 'Chapéu da estrebaria'], txt: 'Laçou! O Randerson jura que o chapéu ficou melhor em você. 🤠' },
+  { id: 'cavalete', nome: 'Poça de tinta', ic: '🎨', x: 62, y: 72, fase: 1, cena: 'atelie', tipo: 'toque', t: 'As pegadinhas do Theo', d: 'O Theo pisou na tinta e saiu correndo pelo bosque! Toque nas pegadinhas antes que elas sequem.', item: '🐾', meta: 8, tempo: 12, premio: ['🖌️', 'Pincel da Rad'], txt: 'Achou todas! A Rad te deu um pincel de lembrança. 🎨' },
+  { id: 'fonte', nome: 'Fonte dos desejos', ic: '⛲', x: 34, y: 76, fase: 2, cena: 'jardim', tipo: 'arremesso', t: 'A fonte dos desejos', d: 'Segure o botão para encher a força e solte na hora certa: a moedinha tem que cair dentro da fonte, que muda de lugar. Acerte 2!', premio: ['🪙', 'Moedinha da fonte'], txt: 'Plim! Caiu bem no meio. Mais do que um desejo, fica um agradecimento: obrigada, Deus, por mais um ano. 🙏' },
+  { id: 'barraca', nome: 'Barraca da feira', ic: '🛍️', x: 64, y: 82, fase: 3, cena: 'futebol', tipo: 'roleta', t: 'A roleta da barraquinha', d: 'Gire a roleta e veja o que você ganha!', premios: [['❤️', 'Chaveiro do Mengão'], ['💚', 'Chaveiro do Palmeiras (o Henrique que deu 😂)'], ['⚽', 'Bola autografada pelo Henrique'], ['🧣', 'Cachecol rubro-negro'], ['🎟️', 'Ingresso pro próximo jogo'], ['🍫', 'Barra de chocolate']] },
+  { id: 'relogio', nome: 'Relógio de sol', ic: '🕰️', x: 50, y: 41, fase: 4, cena: 'torre', tipo: 'estrelas', t: 'As estrelas do relógio', d: 'O relógio de sol do Vale guarda um desenho de estrelas. Ligue de 1 a 10 arrastando o dedo (ou tocando), antes que o sol se ponha.', premio: ['⏳', 'Ampulheta do Vale'], txt: 'Um coração no céu do Vale: a hora certa de ser feliz é hoje, e dura o dia inteiro. ⏳' },
+  { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 19, y: 74, fase: 5, cena: 'festa', tipo: 'pegar', t: 'Pega a pipoca!', d: 'A pipoqueira está a mil e as pipocas pulam pra todo lado! Arraste o balde e pegue 12. Cuidado com o milho queimado!', meta: 12, premio: ['🍿', 'Saquinho de pipoca'], txt: 'Saquinho cheio! A Fran grita lá de longe: “Pega mais, filha, hoje pode!” 🍿' },
+  { id: 'cinema', nome: 'Teatrinho da praça', ic: '🎬', x: 52, y: 80, fase: 5, cena: 'festa', tipo: 'trailer', t: 'Sessão especial', d: 'Hoje o teatrinho da praça só apresenta uma história: “Vitória & Junior, a aventura”. Classificação livre, com muito amor.', premio: ['🎬', 'Ingresso da sessão especial'] },
+  { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 78, y: 41, fase: 5, cena: 'portao', tipo: 'raspa', t: 'Raspadinha da lojinha', d: 'Hoje é aniversário, então a raspadinha é por conta da casa! Raspe com o dedo.', premios: [['💐', 'Buquê de flores'], ['🧁', 'Cupcake de aniversário'], ['💍', 'Anel de brilhante (de mentirinha 😂)'], ['🎀', 'Laço de cabelo'], ['🕯️', 'Vela perfumada'], ['📔', 'Caderninho de anotações']] },
+  { id: 'barco', nome: 'Barquinho', ic: '🛶', x: 66, y: 47, fase: 7, cena: 'palco', tipo: 'remar', t: 'O barquinho “Vitória”', d: 'Um barquinho com o seu nome pintado à mão! Reme até o meio do lago: toque nos remos, um de cada vez.', premio: ['🛶', 'Remo do barquinho'], txt: 'No meio do lago, tudo fica em silêncio... e dá pra ouvir a Luzia cantando lá da margem. 🎶' },
 ];
 let fase = 0, BLOQUEIOS = BLOQUEIOS_VILA, PORTAO = FASES[0].saida;
 const U = () => Math.min(W, H);  // medida base: a mesma em mapa em pé ou deitado
@@ -1433,6 +1462,16 @@ function desenharFase() {
   medir(); desenharMundo(); hud();
 }
 // troca de fase com uma cortina e a faixa com o nome do lugar
+// o rastro do escudeiro: o que ela encontra ao chegar em cada parte do reino
+const CHEGADA = [null,
+  'Pegadas de tinta no chão do bosque... o escudeiro passou por aqui. Siga até a cabana da Rad. 🎨',
+  'Uma pétala de rosa presa no portão do jardim. O Rangel e a Ciane estão na estufa. 🌹',
+  'Meio-dia no campo do torneio! Alguém escreveu na trave: “Vitória 1 x 0 Saudade”. O Henrique está no gol. ⚽',
+  'No Vale do Tempo, o relógio da torre parou na hora de ser feliz. A Bel está perto da torre. ⏳',
+  'A tarde chegou na vila, e o cheiro de pipoca também. Seus pais estão na praça. 🏡',
+  'O sol se põe na Colina da Música... dá pra ouvir uma guitarra lá no coreto. 🎸',
+  'As primeiras estrelas aparecem no lago. Na capelinha, uma luz acesa te espera. 🕯️',
+  'Noite estrelada e fogos no céu: o castelo está aberto. O escudeiro está lá dentro! 🏰'];
 function irParaFase(f) {
   if (cena) return; cena = true;
   const c = document.createElement('div'); c.className = 'troca'; document.body.append(c);
@@ -1441,9 +1480,10 @@ function irParaFase(f) {
     Object.assign(heroi, FASES[f].inicio); alvo = null; aoChegar = null;
     desenharFase(); camera(true);
     const fx = document.createElement('div'); fx.className = 'faixa';
-    fx.innerHTML = `<small>Fase ${f + 1} de ${FASES.length}</small><b>${FASES[f].nome}</b>`;
+    fx.innerHTML = `<small>Fase ${f + 1} de ${FASES.length} · ${FASES[f].hora}</small><b>${FASES[f].nome}</b>`;
     document.body.append(fx); setTimeout(() => fx.remove(), 1800);
     canal(`🗺️ <b>${ELA}</b> chegou à fase ${f + 1}: <b>${FASES[f].nome}</b>!`, 'sis');
+    if (CHEGADA[f]) setTimeout(() => { if (fase === f) aviso(CHEGADA[f]); }, 2000);
   }, reduz ? 0 : 450);
   setTimeout(() => { c.remove(); cena = false; }, reduz ? 50 : 1000);
 }
@@ -1759,8 +1799,8 @@ function abrirLugar(l) {
 function mapaJornada() {
   cenaAtual = null;
   const max = NPCS[Math.max(cap, 0)]?.fase ?? FASES.length - 1;
-  view(`<p class="kicker">Mapa da jornada</p><h2>As fases</h2><div class="fases">${FASES.map((f, i) => `<button class="fase${i === fase ? ' aqui' : ''}" data-v="${i}" ${i > max ? 'disabled' : ''} style="background-image:url(${f.mapa})">
-      <b>${i + 1}. ${f.nome}</b><small>${esc(NPCS.filter(n => n.fase === i).map(n => n.nome).join(' e ') || 'Cayo na porta')} ${i < max ? '✅' : i <= max ? '⭐' : '🔒'}</small>${i === fase ? '<em class="aqui-tag">📍 Você está aqui</em>' : ''}</button>`).join('')}</div><button class="primary" id="voltar">Voltar para a vila</button>`, topoLivre('🗺️'));
+  view(`<p class="kicker">Mapa do reino</p><h2>A estrada do aniversário</h2><div class="fases">${FASES.map((f, i) => `<button class="fase${i === fase ? ' aqui' : ''}" data-v="${i}" ${i > max ? 'disabled' : ''} style="background-image:url(${f.mapa})">
+      <b>${i + 1}. ${f.nome}</b><small>${f.hora} · ${esc(NPCS.filter(n => n.fase === i).map(n => n.nome).join(' e ') || 'Cayo na porta')} ${i < max ? '✅' : i <= max ? '⭐' : '🔒'}</small>${i === fase ? '<em class="aqui-tag">📍 Você está aqui</em>' : ''}</button>`).join('')}</div><button class="primary" id="voltar">Voltar ao mapa</button>`, topoLivre('🗺️'));
   on('.fase', v => { fecharPainel(); if (+v !== fase) irParaFase(+v); }); on('#voltar', fecharPainel);
 }
 // diário: conquistas e as canções da família
@@ -2500,6 +2540,84 @@ const JOGOS = {
       });
       timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
         if (tempo <= 0) { acabou = true; msg.innerHTML = 'O barco voltou pra margem!<br><button class="primary" id="de-novo">Remar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
+      return;
+    }
+    if (l.tipo === 'arremesso') {  // segure para encher a força e solte: a moedinha precisa cair dentro da fonte (que muda de lugar)
+      let moedas = 5, acertos = 0, alvoY = 0, forca = 0, dirF = 1, carregando = false, voando = false, ult = 0;
+      view(`<p class="kicker">🪙 <span id="moe">${moedas}</span> moedas · acertos <span id="ace">0</span>/2</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <div class="arremesso"><div class="arr-alvo" id="alvoA">${icoLugar(l)}</div><span class="arr-moeda" id="moeda">🪙</span><div class="arr-forca"><i id="forca"></i></div></div>
+        <button class="primary" id="segura" style="touch-action:none">✋ Segure e solte</button><p class="note" id="msg" role="status"></p>`, topo);
+      const alvoEl = app.querySelector('#alvoA'), moeda = app.querySelector('#moeda'), barra = app.querySelector('#forca'), msg = app.querySelector('#msg'), bt = app.querySelector('#segura');
+      const novoAlvo = () => { alvoY = 30 + Math.random() * 52; alvoEl.style.bottom = `${alvoY}%`; alvoEl.style.left = `${30 + Math.random() * 40}%`; moeda.style.left = alvoEl.style.left; moeda.style.bottom = '2%'; moeda.style.scale = 1; };
+      novoAlvo();
+      const loop = t => { const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t;
+        if (carregando) { forca += dirF * dt * 95; if (forca > 100) { forca = 100; dirF = -1; } if (forca < 0) { forca = 0; dirF = 1; } barra.style.height = `${forca}%`; }
+        quadro = requestAnimationFrame(loop); };
+      quadro = requestAnimationFrame(loop);
+      bt.addEventListener('pointerdown', e => { e.preventDefault(); if (voando || !moedas) return; carregando = true; forca = 0; dirF = 1; msg.textContent = ''; });
+      const soltar = () => {
+        if (!carregando) return; carregando = false; voando = true; moedas--; app.querySelector('#moe').textContent = moedas;
+        const chega = 2 + forca * .9; moeda.style.bottom = `${chega}%`; moeda.style.scale = .7;
+        const a = som(); if (a) tom(500 + forca * 4, a.currentTime, .15, 'sine', .06);
+        depois(650, () => {
+          const ok = Math.abs(chega - (alvoY + 4)) <= 8;
+          if (ok) { acertos++; app.querySelector('#ace').textContent = acertos; plim(); msg.textContent = 'Plim! Caiu dentro! ✨'; }
+          else { erroSom(); msg.textContent = chega < alvoY + 4 ? 'Faltou força!' : 'Passou da fonte!'; }
+          if (acertos >= 2) { pararJogo(); return depois(600, () => fecho(l.premio)); }
+          if (!moedas) { msg.innerHTML = 'Acabaram as moedinhas!<br><button class="primary" id="de-novo">Tentar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); return; }
+          depois(500, () => { voando = false; novoAlvo(); });
+        });
+      };
+      bt.addEventListener('pointerup', soltar); bt.addEventListener('pointercancel', soltar); bt.addEventListener('pointerleave', soltar);
+      return;
+    }
+    if (l.tipo === 'estrelas') {  // ligue as estrelas na ordem (arrastando ou tocando) e descubra o desenho escondido
+      const N = 10, pts = [], tempoMax = 25; let prox = 0, tempo = tempoMax, acabou = false;
+      for (let k = 0; k < N; k++) { const t = Math.PI + k / N * Math.PI * 2;  // coração, começando pela ponta de baixo
+        pts.push([50 + 2.6 * 16 * Math.sin(t) ** 3 + (Math.random() * 3 - 1.5), 46 - 2.6 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) + (Math.random() * 3 - 1.5)]); }
+      const falsas = Array.from({ length: 7 }, () => [8 + Math.random() * 84, 8 + Math.random() * 84]).filter(([x, y]) => pts.every(([a, b]) => Math.hypot(a - x, b - y) > 12));
+      view(`<p class="kicker">⭐ <span id="pts">0</span>/${N} · ⏱ <span id="tmp">${tempo}</span>s</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <div class="ceu-estrelas" style="touch-action:none"><svg viewBox="0 0 100 100" id="ceu"><polyline id="linha" points="" /><polygon id="desenho" points="${pts.map(p => p.join(',')).join(' ')}" />
+        ${falsas.map(([x, y]) => `<circle class="falsa" cx="${x}" cy="${y}" r="1.6" />`).join('')}
+        ${pts.map(([x, y], k) => `<g class="estrela" data-k="${k}"><circle cx="${x}" cy="${y}" r="5.5" class="alvo" /><text x="${x}" y="${y + 1.8}">${k + 1}</text></g>`).join('')}</svg></div>
+        <p class="note" id="msg" role="status">Comece pela estrela 1.</p>`, topo);
+      const ceu = app.querySelector('#ceu'), linha = app.querySelector('#linha'), msg = app.querySelector('#msg'), feitos = [];
+      const tocar = e => { if (acabou) return; const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.estrela'); if (!el) return;
+        const k = +el.dataset.k; if (k !== prox) { if (k > prox) msg.textContent = `Agora é a estrela ${prox + 1}!`; return; }
+        el.classList.add('ok'); feitos.push(pts[k].join(',')); linha.setAttribute('points', feitos.join(' ')); prox++; app.querySelector('#pts').textContent = prox; msg.textContent = '';
+        const a = som(); if (a) tom(523 * 2 ** (prox / 12), a.currentTime, .14, 'triangle', .07);
+        if (prox >= N) { acabou = true; pararJogo(); feitos.push(pts[0].join(',')); linha.setAttribute('points', feitos.join(' ')); ceu.classList.add('pronto'); msg.textContent = 'Um coração no céu! 💛'; depois(1300, () => fecho(l.premio)); } };
+      let dedo = false;
+      ceu.addEventListener('pointerdown', e => { dedo = true; try { ceu.setPointerCapture(e.pointerId); } catch {} tocar(e); });
+      ceu.addEventListener('pointermove', e => { if (dedo) tocar(e); });
+      ceu.addEventListener('pointerup', () => { dedo = false; });
+      timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
+        if (tempo <= 0) { acabou = true; msg.innerHTML = 'O sol se pôs antes do desenho!<br><button class="primary" id="de-novo">Tentar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
+      return;
+    }
+    if (l.tipo === 'pegar') {  // arraste o saquinho para pegar as pipocas que pulam; fuja do milho queimado
+      let pegou = 0, tempo = 20, acabou = false, bx = 50, ult = 0, prox = 0;
+      const itens = [];
+      view(`<p class="kicker">🍿 <span id="pts">0</span>/${l.meta} · ⏱ <span id="tmp">${tempo}</span>s</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <div class="campo-pegar" id="campo" style="touch-action:none"><span class="saquinho" id="saco">${icoLugar(l)}</span></div><p class="note" id="msg" role="status">Arraste o dedo para mover o balde.</p>`, topo);
+      const campo = app.querySelector('#campo'), saco = app.querySelector('#saco'), msg = app.querySelector('#msg');
+      const mover = e => { const r = campo.getBoundingClientRect(); bx = Math.max(8, Math.min(92, (e.clientX - r.left) / r.width * 100)); saco.style.left = `${bx}%`; };
+      campo.addEventListener('pointerdown', e => { try { campo.setPointerCapture(e.pointerId); } catch {} mover(e); });
+      campo.addEventListener('pointermove', e => { if (e.buttons || e.pointerType !== 'mouse') mover(e); });
+      const loop = t => { const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t; if (acabou) return;
+        if ((prox -= dt) <= 0) { prox = .45 + Math.random() * .35; const ruim = Math.random() < .2;
+          const el = document.createElement('span'); el.className = 'cai'; el.textContent = ruim ? '🔥' : '🍿'; campo.append(el);
+          itens.push({ el, x: 8 + Math.random() * 84, y: -8, v: 38 + Math.random() * 22 + pegou * 1.5, ruim }); }
+        for (let q = itens.length - 1; q >= 0; q--) { const it = itens[q]; it.y += it.v * dt; it.el.style.left = `${it.x}%`; it.el.style.top = `${it.y}%`;
+          if (it.y > 78 && it.y < 92 && Math.abs(it.x - bx) < 10) { it.el.remove(); itens.splice(q, 1);
+            if (it.ruim) { pegou = Math.max(0, pegou - 2); erroSom(); msg.textContent = 'Ui, milho queimado! −2'; } else { pegou++; msg.textContent = ''; const a = som(); if (a) tom(700 + pegou * 25, a.currentTime, .08, 'triangle', .06); }
+            app.querySelector('#pts').textContent = pegou;
+            if (pegou >= l.meta) { acabou = true; pararJogo(); return depois(400, () => fecho(l.premio)); } }
+          else if (it.y > 104) { it.el.remove(); itens.splice(q, 1); } }
+        quadro = requestAnimationFrame(loop); };
+      quadro = requestAnimationFrame(loop);
+      timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
+        if (tempo <= 0) { acabou = true; msg.innerHTML = 'A pipoqueira esfriou!<br><button class="primary" id="de-novo">Tentar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
       return;
     }
     if (l.tipo === 'trailer') {  // cineminha: um "trailer" com as cenas da aventura

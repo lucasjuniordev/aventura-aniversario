@@ -805,6 +805,43 @@
   .elenco img { height:86px; width:auto; max-width:100%; object-fit:contain; filter:drop-shadow(0 3px 3px #0004); }
   .elenco b { font:800 15px/1.15 Alegreya, Georgia, serif; color:var(--ink); }
   .elenco small { font:700 11px/1.2 'Alegreya Sans', sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--ruby); }
+  /* notas musicais: maiores, com halo e brilho, fáceis de achar */
+  .nota { width:max(38px, 4.8cqh) !important; height:max(38px, 4.8cqh) !important; font-size:max(20px, 2.6cqh) !important; background:radial-gradient(circle at 40% 32%, #fffbe0, #ffd86b 55%, #c98a22) !important;
+    border:3px solid #fff4da !important; box-shadow:0 0 0 2px #8a5a1c, 0 0 18px 6px #ffe08add, 0 6px 10px #0006 !important; overflow:visible; }
+  .nota span { display:block; line-height:1; }
+  .nota::before { content:''; position:absolute; inset:-3px; border-radius:50%; border:3px solid #fff3b0; animation:halo 1.6s ease-out infinite; pointer-events:none; }
+  .nota::after { content:''; position:absolute; left:50%; bottom:100%; width:6px; height:max(60px, 8cqh); translate:-50% 0; background:linear-gradient(transparent, #fff6c899); filter:blur(2px); pointer-events:none; }
+  .disco { width:112px; height:112px; margin:6px auto 10px; border-radius:50%; display:grid; place-items:center; animation:girar 3s linear infinite;
+    background:radial-gradient(circle, #ffe08a 0 16%, #1b1b22 17% 30%, #2b2b36 31% 33%, #1b1b22 34% 46%, #2b2b36 47% 49%, #1b1b22 50% 70%); box-shadow:0 0 0 4px var(--gold), 0 10px 20px #0007; }
+  .disco span { font-size:30px; animation:girar 3s linear infinite reverse; }
+  @keyframes girar { to { rotate:360deg } }
+  .msg-cancao { font:italic 500 17px/1.45 Alegreya, Georgia, serif; color:var(--ink); }
+  /* cantinhos: miras, campos de toque, roleta, raspadinha, lago e trailer */
+  .mira-barra { position:relative; height:34px; margin:14px auto 16px; max-width:320px; border-radius:999px; background:linear-gradient(#5a3a1c, #3a2410); border:3px solid var(--gold3); box-shadow:inset 0 3px 8px #000a; }
+  .mira-barra .zona { position:absolute; top:3px; bottom:3px; border-radius:999px; background:linear-gradient(#fff2bf, #f0c45c); box-shadow:0 0 12px #ffd36e; }
+  .mira-barra .seta { position:absolute; top:-10px; bottom:-10px; width:6px; translate:-50% 0; border-radius:3px; background:#fff; box-shadow:0 0 0 2px #a8323f, 0 0 10px #fff; }
+  .campo-toque { position:relative; height:min(42vh, 300px); margin:8px -4px; border-radius:14px; overflow:hidden; background:linear-gradient(#fff8e6, #f3e2bf); border:2px solid var(--gold3); box-shadow:inset 0 0 14px #0002; }
+  .item-toque { position:absolute; translate:-50% -50%; border:0; background:none; font-size:36px; line-height:1; padding:6px; cursor:pointer; animation:pop .2s ease; touch-action:manipulation; }
+  .roleta-caixa { position:relative; width:240px; height:240px; margin:10px auto 14px; }
+  .roleta { width:100%; height:100%; border-radius:50%; border:6px solid var(--gold); box-shadow:0 0 0 4px var(--wood), 0 10px 20px #0007; transition:transform 4s cubic-bezier(.15,.85,.2,1); position:relative; }
+  .roleta span { position:absolute; left:50%; top:50%; width:0; height:50%; transform-origin:0 0; }
+  .roleta span b { position:absolute; left:-18px; top:62%; width:36px; text-align:center; font-size:26px; rotate:180deg; }
+  .roleta-seta { position:absolute; left:50%; top:-14px; translate:-50% 0; z-index:2; border:13px solid transparent; border-top:24px solid #a8323f; filter:drop-shadow(0 2px 2px #0007); }
+  .raspa { position:relative; width:300px; max-width:100%; aspect-ratio:300 / 170; margin:10px auto 6px; border-radius:14px; overflow:hidden; border:3px solid var(--gold3); background:#fff8e6; }
+  .raspa canvas { position:absolute; inset:0; width:100%; height:100%; cursor:pointer; }
+  .raspa-premio { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:8px; text-align:center; }
+  .raspa-premio span { font-size:46px; line-height:1; } .raspa-premio b { font:800 16px 'Alegreya Sans', sans-serif; color:var(--ink); }
+  .lago { position:relative; height:120px; margin:12px 0; border-radius:14px; overflow:hidden; background:repeating-linear-gradient(170deg, #7cc6e8 0 10px, #6bb6dc 10px 20px); border:3px solid var(--gold3); }
+  .lago .barco { position:absolute; left:6%; top:50%; translate:-50% -50%; font-size:44px; transition:left .25s ease, rotate .2s; }
+  .lago .boia { position:absolute; right:10%; top:50%; translate:50% -50%; font-size:28px; font-style:normal; }
+  .remos { display:flex !important; gap:10px; } .remos button { flex:1; font:800 17px 'Alegreya Sans', sans-serif !important; padding:16px 0 !important; border-radius:14px !important; border:2px solid var(--gold3) !important; background:linear-gradient(#fffaf0, #f3e2bf) !important; color:#3a2416 !important; text-decoration:none !important; box-shadow:0 4px 0 #8b6532; touch-action:manipulation; }
+  .remos button:active { transform:translateY(3px); box-shadow:0 1px 0 #8b6532; }
+  .trailer { height:min(44vh, 300px); margin:8px -4px 12px; border-radius:12px; background:center / cover; border:3px solid var(--gold3); display:flex; align-items:flex-end; overflow:hidden; animation:in .5s ease; }
+  .trailer p { margin:0; width:100%; padding:30px 14px 12px; background:linear-gradient(transparent, #000c); color:#fff4da; font:italic 600 17px/1.35 Alegreya, Georgia, serif; text-align:center; }
+  .lembrancas { display:flex; flex-wrap:wrap; gap:6px; }
+  .lembrancas span { padding:4px 10px; border-radius:999px; background:#fff8e6; border:1.5px solid var(--gold3); font-weight:700; font-size:14px; }
+  /* conquista aparece no alto, sem tampar os botões dos cartões */
+  .conquista { top:calc(max(10px, env(safe-area-inset-top)) + 4px) !important; bottom:auto !important; z-index:8000; }
 </style>
 </head>
 <body>
@@ -1264,16 +1301,16 @@ const NOTAS_POS = FASES.flatMap((f, fi) => f.notas.map(([x, y]) => [x, y, fi]));
 const ESCONDERIJOS = [[8, 85], [92, 85], [50, 90], [90, 15], [30, 15], [60, 20]];
 // cantinhos do reino
 const LUGARES = [
-  // cantinhos: cada fase tem pelo menos um, com a sua surpresa
-  { id: 'rancho', nome: 'Rancho', ic: '🤠', x: 74, y: 38, fase: 0, txt: '🤠 No rancho tem um chapéu de caubói do seu tamanho. O Randerson jura que ficou melhor em você!' },
-  { id: 'cavalete', nome: 'Poça de tinta', ic: '🎨', x: 22, y: 78, fase: 1, txt: '🎨 Pegadinhas de tinta no chão... são do Theo! Ele passou correndo por aqui.' },
-  { id: 'fonte', nome: 'Fonte', ic: '⛲', x: 34, y: 76, fase: 2, txt: '⛲ Você jogou uma moedinha na fonte e agradeceu a Deus por mais um ano. 🙏' },
-  { id: 'barraca', nome: 'Barraquinha', ic: '🛍️', x: 70, y: 62, fase: 3, txt: '🛍️ Você ganhou um chaveiro do Mengão! ❤️🖤 (o Henrique tentou trocar por um do Palmeiras 💚)' },
-  { id: 'relogio', nome: 'Relógio de sol', ic: '🕰️', x: 50, y: 30, fase: 4, txt: '🕰️ O relógio do Vale do Tempo marca: hora de ser feliz!' },
-  { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 19, y: 51, fase: 5, txt: '🍿 Pipoca quentinha! A Fran grita lá de longe: “Pega mais, filha, hoje pode!”' },
-  { id: 'cinema', nome: 'Cineminha', ic: '🎬', x: 22, y: 81, fase: 5, txt: '🎬 Sessão especial de hoje: “Vitória & Lucas, a aventura”. Classificação: livre, com muito amor.' },
-  { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 72, y: 39.5, fase: 5, txt: '🏪 Lojinha da vila: hoje tudo tem desconto de aniversário!' },
-  { id: 'barco', nome: 'Barquinho', ic: '🛶', x: 58, y: 26, fase: 7, txt: '🛶 Um barquinho com o nome “Vitória” pintado à mão. Alguém andou caprichando...' },
+  // cantinhos: cada um tem uma brincadeirinha e dá uma lembrança (que fica no diário)
+  { id: 'rancho', nome: 'Rancho', ic: '🤠', x: 74, y: 38, fase: 0, cena: 'fogueira', tipo: 'mira', t: 'Laçar o chapéu!', d: 'O chapéu de caubói do rancho está pendurado na cerca. Jogue o laço quando a corda passar na faixa dourada!', bt: '🪢 Jogar o laço', premio: ['🤠', 'Chapéu de caubói'], txt: 'Laçou! O Randerson jura que o chapéu ficou melhor em você. 🤠' },
+  { id: 'cavalete', nome: 'Poça de tinta', ic: '🎨', x: 22, y: 78, fase: 1, cena: 'atelie', tipo: 'toque', t: 'As pegadinhas do Theo', d: 'O Theo pisou na tinta e saiu correndo pelo bosque! Toque nas pegadinhas antes que elas sequem.', item: '🐾', meta: 8, tempo: 12, premio: ['🖌️', 'Pincel da Rad'], txt: 'Achou todas! A Rad te deu um pincel de lembrança. 🎨' },
+  { id: 'fonte', nome: 'Fonte', ic: '⛲', x: 34, y: 76, fase: 2, cena: 'jardim', tipo: 'mira', t: 'A moedinha da fonte', d: 'Jogue a moedinha bem no meio da fonte, quando a seta passar na faixa dourada.', bt: '🪙 Jogar a moedinha', premio: ['🪙', 'Moedinha da fonte'], txt: 'Plim! Caiu bem no meio. Mais do que um desejo, fica um agradecimento: obrigada, Deus, por mais um ano. 🙏' },
+  { id: 'barraca', nome: 'Barraquinha', ic: '🛍️', x: 70, y: 62, fase: 3, cena: 'futebol', tipo: 'roleta', t: 'A roleta da barraquinha', d: 'Gire a roleta e veja o que você ganha!', premios: [['❤️', 'Chaveiro do Mengão'], ['💚', 'Chaveiro do Palmeiras (o Henrique que deu 😂)'], ['⚽', 'Bola autografada pelo Henrique'], ['🧣', 'Cachecol rubro-negro'], ['🎟️', 'Ingresso pro próximo jogo'], ['🍫', 'Barra de chocolate']] },
+  { id: 'relogio', nome: 'Relógio de sol', ic: '🕰️', x: 50, y: 30, fase: 4, cena: 'torre', tipo: 'mira', t: 'A hora certa', d: 'O ponteiro de sombra está girando! Pare o relógio bem na hora de ser feliz.', bt: '⏸️ Parar o relógio', premio: ['⏳', 'Ampulheta do Vale'], txt: 'Hora certa: hora de ser feliz! E ela dura o dia inteiro. ⏳' },
+  { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 19, y: 51, fase: 5, cena: 'festa', tipo: 'toque', t: 'Estoura a pipoca!', d: 'A pipoqueira está a mil! Toque nas pipocas antes que elas caiam no chão.', item: '🍿', meta: 12, tempo: 12, premio: ['🍿', 'Saquinho de pipoca'], txt: 'Saquinho cheio! A Fran grita lá de longe: “Pega mais, filha, hoje pode!” 🍿' },
+  { id: 'cinema', nome: 'Cineminha', ic: '🎬', x: 22, y: 81, fase: 5, cena: 'festa', tipo: 'trailer', t: 'Sessão especial', d: 'Hoje só passa um filme: “Vitória & Lucas, a aventura”. Classificação livre, com muito amor.', premio: ['🎬', 'Ingresso da sessão especial'] },
+  { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 72, y: 39.5, fase: 5, cena: 'portao', tipo: 'raspa', t: 'Raspadinha da lojinha', d: 'Hoje é aniversário, então a raspadinha é por conta da casa! Raspe com o dedo.', premios: [['💐', 'Buquê de flores'], ['🧁', 'Cupcake de aniversário'], ['💍', 'Anel de brilhante (de mentirinha 😂)'], ['🎀', 'Laço de cabelo'], ['🕯️', 'Vela perfumada'], ['📔', 'Caderninho de anotações']] },
+  { id: 'barco', nome: 'Barquinho', ic: '🛶', x: 58, y: 26, fase: 7, cena: 'palco', tipo: 'remar', t: 'O barquinho “Vitória”', d: 'Um barquinho com o seu nome pintado à mão! Reme até o meio do lago: toque nos remos, um de cada vez.', premio: ['🛶', 'Remo do barquinho'], txt: 'No meio do lago, tudo fica em silêncio... e dá pra ouvir a Luzia cantando lá da margem. 🎶' },
 ];
 let fase = 0, BLOQUEIOS = BLOQUEIOS_VILA, PORTAO = FASES[0].saida;
 const U = () => Math.min(W, H);  // medida base: a mesma em mapa em pé ou deitado
@@ -1412,7 +1449,7 @@ function desenharNotas() {
   mundoEl.querySelectorAll('.nota').forEach(n => n.remove());
   NOTAS_POS.forEach(([x, y, f], i) => {
     if (extra.notas.includes(i) || f !== fase) return;
-    mundoEl.insertAdjacentHTML('beforeend', `<button class="nota" data-n="${i}" style="left:${x}%;top:${y}%;z-index:${Math.round(y * 10)};animation-delay:${-i * .3}s" aria-label="Nota musical escondida">♪</button>`);
+    mundoEl.insertAdjacentHTML('beforeend', `<button class="nota" data-n="${i}" style="left:${x}%;top:${y}%;z-index:${Math.round(y * 10)};animation-delay:${-i * .3}s" aria-label="Nota musical escondida"><span>🎵</span></button>`);
   });
   mundoEl.querySelectorAll('.nota').forEach(b => b.onclick = e => { e.stopPropagation(); const [x, y] = NOTAS_POS[+b.dataset.n]; irAte({ x, y }, () => {}); });
 }
@@ -1422,7 +1459,13 @@ function pegarNota(i) {
   const el = mundoEl.querySelector(`.nota[data-n="${i}"]`); el?.classList.add('pegou'); setTimeout(() => el?.remove(), 700);
   plim();
   const t = TRILHA[i], n = extra.notas.length;
-  aviso(`🎵 ${t.m} (${n}/${TRILHA.length})`);
+  if (!pausado()) {  // cartão da canção encontrada: disco girando, nome e a mensagem dela
+    cenaAtual = null;
+    view(`<p class="kicker">Canção ${n} de ${TRILHA.length} encontrada!</p><div class="disco" aria-hidden="true"><span>🎵</span></div><h2>${esc(t.m)}</h2>
+      ${t.trecho ? `<p class="ref">“${esc(t.trecho)}”</p>` : ''}<p class="msg-cancao">${esc(t.s)}</p><span class="xp">+15 XP</span>
+      <button class="primary" id="ok">Guardar no diário</button>`, topoLivre('🎼'), true);
+    app.querySelector('#ok').onclick = fecharPainel;
+  } else aviso(`🎵 ${t.m} (${n}/${TRILHA.length})`);
   canal(`🎵 <b>${ELA}</b> achou <b>${esc(t.m)}</b>: ${esc(t.s)}`, 'sis');
   conquistar('nota1');
   if (n >= TRILHA.length) { conquistar('notas'); fanfarra(); confete(); }
@@ -1614,11 +1657,14 @@ function mochila() {
 // lugares com joguinho
 function abrirLugar(l) {
   if (pausado()) return;
-  if (l.txt) {
-    aviso(l.txt); plim();
-    mundoEl.querySelector(`.lugar[data-l="${LUGARES.indexOf(l)}"]`)?.classList.add('visto');
-    if (!extra.cantinhos.includes(l.id)) { extra.cantinhos.push(l.id); ganharXp(5); if (LUGARES.filter(x => x.txt).every(x => extra.cantinhos.includes(x.id))) conquistar('curiosa'); salvar(); }
-    return;
+  if (l.tipo) {
+    cenaAtual = l.cena;
+    return JOGOS.cantinho(l, premio => {
+      if (premio) { extra.lembrancas ||= []; if (!extra.lembrancas.some(p => p[1] === premio[1])) extra.lembrancas.push(premio); }
+      mundoEl.querySelector(`.lugar[data-l="${LUGARES.indexOf(l)}"]`)?.classList.add('visto');
+      if (!extra.cantinhos.includes(l.id)) { extra.cantinhos.push(l.id); ganharXp(15); if (LUGARES.every(x => extra.cantinhos.includes(x.id))) conquistar('curiosa'); }
+      salvar();
+    });
   }
   if (false) {
     const n = NPCS.findIndex(x => x.nome === 'Cayo');
@@ -1638,6 +1684,8 @@ function mapaJornada() {
 function diario() {
   view(`<p class="kicker">Diário da aventureira</p><h2>${ELA} · Nível ${lvl()}</h2><div class="diario">
     <p><b>🎒 Mochila:</b> ${mochila().join(' · ') || 'vazia por enquanto'}</p>
+    <h3>Lembranças dos cantinhos (${(extra.lembrancas || []).length})</h3>
+    <p class="lembrancas">${(extra.lembrancas || []).map(p => `<span title="${esc(p[1])}">${p[0]} ${esc(p[1])}</span>`).join('') || 'Visite os cantinhos com 📍 dourado pelos mapas!'}</p>
     <h3>Missões extras (${MISSOES.filter(m => estado(m) === 'feita').length}/${MISSOES.length})</h3>
     <ol class="trilha">${MISSOES.map(m => `<li class="${estado(m) === 'feita' ? '' : 'nao'}">${estado(m) === 'feita' ? '✅' : estado(m) ? '⏳' : '❔'} <b>${m.quem}</b>${estado(m) ? `<small>${esc(m.pedido)}</small>` : '<small>Fale com ela pela vila</small>'}</li>`).join('')}</ol>
     <h3>Conquistas (${extra.conq.length}/${CONQUISTAS.length})</h3>
@@ -2182,6 +2230,116 @@ const JOGOS = {
       sel = null;
       if (ok(ordem)) { tela.classList.add('pronto'); app.querySelector('#msg').textContent = 'Que quadro lindo! Vocês dois no jardim.'; depois(1600, fim); }
     });
+  },
+
+  // cantinhos: abre a brincadeira do lugar e, no fim, mostra a lembrança ganha
+  cantinho(l, ganhou) {
+    const fecho = premio => {
+      ganhou(premio); plim(); confete();
+      view(`<p class="kicker">${esc(l.nome)}</p><div class="reward"><span class="reward-emo">${premio ? premio[0] : l.ic}</span></div><h2>${premio ? esc(premio[1]) : esc(l.t)}</h2>
+        ${l.txt ? `<p>${l.txt}</p>` : ''}${premio ? '<p class="note">Guardado nas suas lembranças, no diário 📖</p>' : ''}
+        <div class="actions"><button class="primary" id="ok">Voltar ao mapa</button><button class="ghost" id="denovo">Brincar de novo</button></div>`, topoLivre(l.ic), true);
+      app.querySelector('#ok').onclick = fecharPainel; app.querySelector('#denovo').onclick = () => JOGOS.cantinho(l, ganhou);
+    };
+    const sorteio = () => l.premios[Math.random() * l.premios.length | 0];
+    const topo = topoLivre(l.ic);
+    if (l.tipo === 'mira') {  // uma seta passa pela barra; toque quando ela estiver na faixa dourada (3 chances)
+      let tent = 3, x = 0, dir = 1, vel = 70 + Math.random() * 45, ult = 0, parado = false;
+      const z0 = 18 + Math.random() * 56, zl = 13 + Math.random() * 6;
+      view(`<p class="kicker">${esc(l.nome)} · chances: <span id="tent">${tent}</span></p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <div class="mira-barra"><i class="zona" style="left:${z0}%;width:${zl}%"></i><i class="seta" id="seta"></i></div>
+        <button class="primary" id="vai">${l.bt}</button><p class="note" id="msg" role="status"></p>`, topo);
+      const seta = app.querySelector('#seta'), msg = app.querySelector('#msg');
+      const loop = t => { const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t; if (!parado) { x += dir * vel * dt; if (x > 100) { x = 100; dir = -1; } if (x < 0) { x = 0; dir = 1; } seta.style.left = `${x}%`; } quadro = requestAnimationFrame(loop); };
+      quadro = requestAnimationFrame(loop);
+      app.querySelector('#vai').onclick = () => {
+        if (parado) return; parado = true;
+        if (x >= z0 - 1.5 && x <= z0 + zl + 1.5) { msg.textContent = 'Na mosca! ✨'; return depois(700, () => fecho(l.premio)); }
+        erroSom(); tent--; app.querySelector('#tent').textContent = tent;
+        msg.textContent = tent ? (x < z0 ? 'Cedo demais! Tenta de novo.' : 'Passou! Tenta de novo.') : 'Quase! Bora mais uma vez?';
+        depois(800, () => { if (!tent) return JOGOS.cantinho(l, ganhou); parado = false; vel *= 1.12; });
+      };
+      return;
+    }
+    if (l.tipo === 'toque') {  // os itens aparecem em lugares sorteados; toque neles antes de sumirem
+      let pegou = 0, tempo = l.tempo, acabou = false;
+      view(`<p class="kicker">${l.item} <span id="pts">0</span>/${l.meta} · ⏱ <span id="tmp">${tempo}</span>s</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <div class="campo-toque" id="campo"></div><p class="note" id="msg" role="status"></p>`, topo);
+      const campo = app.querySelector('#campo');
+      const surgir = () => {
+        if (acabou) return;
+        const b = document.createElement('button'); b.className = 'item-toque'; b.textContent = l.item; b.setAttribute('aria-label', 'Pegar');
+        b.style.left = `${8 + Math.random() * 78}%`; b.style.top = `${8 + Math.random() * 74}%`; b.style.rotate = `${Math.random() * 50 - 25}deg`;
+        b.onpointerdown = e => { e.preventDefault(); if (acabou) return; b.remove(); pegou++; app.querySelector('#pts').textContent = pegou;
+          const a = som(); if (a) tom(660 + pegou * 30, a.currentTime, .1, 'triangle', .07);
+          if (pegou >= l.meta) { acabou = true; pararJogo(); depois(400, () => fecho(l.premio)); } };
+        campo.append(b); depois(1300 - Math.min(500, pegou * 40), () => b.remove());
+        depois(380 + Math.random() * 380, surgir);
+      };
+      surgir();
+      timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
+        if (tempo <= 0) { acabou = true; pararJogo(); app.querySelector('#msg').innerHTML = 'O tempo acabou!<br><button class="primary" id="de-novo">Tentar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
+      return;
+    }
+    if (l.tipo === 'roleta') {  // a roleta gira e para num prêmio sorteado
+      const P = l.premios, n = P.length, cores = ['#ff6b8b', '#ffd36b', '#6bc5ff', '#8ff0b4', '#c77dff', '#ff9f43'];
+      view(`<p class="kicker">${esc(l.nome)}</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <div class="roleta-caixa"><i class="roleta-seta"></i><div class="roleta" id="roda" style="background:conic-gradient(${P.map((_, k) => `${cores[k % cores.length]} ${k * 360 / n}deg ${(k + 1) * 360 / n}deg`).join(',')})">${P.map((p, k) => `<span style="rotate:${(k + .5) * 360 / n}deg"><b>${p[0]}</b></span>`).join('')}</div></div>
+        <button class="primary" id="girar">🎡 Girar a roleta</button>`, topo);
+      app.querySelector('#girar').onclick = e => {
+        e.target.disabled = true; const k = Math.random() * n | 0, roda = app.querySelector('#roda');
+        roda.style.transform = `rotate(${360 * (5 + Math.random() * 2 | 0) - (k + .5) * 360 / n}deg)`;
+        const a = som(); if (a) for (let q = 0; q < 24; q++) tom(900 + (q % 2) * 200, a.currentTime + q * q * .006, .03, 'square', .03);
+        depois(4200, () => fecho(P[k]));
+      };
+      return;
+    }
+    if (l.tipo === 'raspa') {  // raspadinha: raspe a camada dourada para ver o prêmio sorteado
+      const p = sorteio(); let feito = false;
+      view(`<p class="kicker">${esc(l.nome)}</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <div class="raspa"><div class="raspa-premio"><span>${p[0]}</span><b>${esc(p[1])}</b></div><canvas width="300" height="170" style="touch-action:none" aria-label="Raspe com o dedo"></canvas></div>
+        <p class="note" id="msg" role="status">Passe o dedo por cima da raspadinha.</p>`, topo);
+      const cv = app.querySelector('.raspa canvas'), g = cv.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 300, 170); grad.addColorStop(0, '#d9b45a'); grad.addColorStop(.5, '#fff2bf'); grad.addColorStop(1, '#b9802a');
+      g.fillStyle = grad; g.fillRect(0, 0, 300, 170); g.fillStyle = '#8a5a1c'; g.font = '800 22px "Alegreya Sans", sans-serif'; g.textAlign = 'center'; g.fillText('RASPE AQUI ✨', 150, 92);
+      let raspando = false, conta = 0;
+      const raspar = e => { if (feito) return; const r = cv.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 300, y = (e.clientY - r.top) / r.height * 170;
+        g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(x, y, 20, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over';
+        if (++conta % 8 === 0) { const d = g.getImageData(0, 0, 300, 170).data; let vazio = 0; for (let q = 3; q < d.length; q += 64) if (!d[q]) vazio++; if (vazio / (d.length / 64) > .55) { feito = true; cv.style.transition = 'opacity .5s'; cv.style.opacity = 0; depois(900, () => fecho(p)); } } };
+      cv.addEventListener('pointerdown', e => { raspando = true; cv.setPointerCapture(e.pointerId); raspar(e); });
+      cv.addEventListener('pointermove', e => { if (raspando) raspar(e); });
+      cv.addEventListener('pointerup', () => { raspando = false; });
+      return;
+    }
+    if (l.tipo === 'remar') {  // toque nos remos alternando esquerda e direita; o barco vai até o meio do lago
+      let prog = 0, lado = null, tempo = 15, acabou = false;
+      view(`<p class="kicker">⏱ <span id="tmp">${tempo}</span>s</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <div class="lago"><span class="barco" id="barco">🛶</span><i class="boia">🌸</i></div>
+        <div class="actions remos"><button class="ghost" data-v="e">⬅️ Remo</button><button class="ghost" data-v="d">Remo ➡️</button></div><p class="note" id="msg" role="status"></p>`, topo);
+      const barco = app.querySelector('#barco'), msg = app.querySelector('#msg');
+      on('.remos button', v => {
+        if (acabou) return;
+        if (v === lado) { msg.textContent = 'Alterna os remos! Um de cada vez.'; return; }
+        lado = v; prog = Math.min(100, prog + 6.5); barco.style.left = `${6 + prog * .78}%`; barco.style.rotate = v === 'e' ? '-6deg' : '6deg'; msg.textContent = '';
+        const a = som(); if (a) tom(v === 'e' ? 330 : 392, a.currentTime, .12, 'sine', .06);
+        if (prog >= 100) { acabou = true; pararJogo(); depois(600, () => fecho(l.premio)); }
+      });
+      timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
+        if (tempo <= 0) { acabou = true; msg.innerHTML = 'O barco voltou pra margem!<br><button class="primary" id="de-novo">Remar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
+      return;
+    }
+    if (l.tipo === 'trailer') {  // cineminha: um "trailer" com as cenas da aventura
+      const CENAS = embaralhar([['quarto', 'Uma manhã de aniversário... e um escudeiro desaparecido.'], ['fogueira', 'Um muro, uma lata de spray e um irmão grafiteiro.'], ['jardim', 'Flores, palavras escondidas e um regador perdido.'], ['futebol', 'Um pênalti decisivo contra o craque do Palmeiras.'], ['festa', 'Um show inesquecível na Colina da Música.'], ['biblioteca', 'E uma carta escrita com todo o amor do mundo.']]).slice(0, 4);
+      let k = 0;
+      const quadroT = () => {
+        const [c, frase] = CENAS[k];
+        view(`<p class="kicker">🎬 ${esc(l.t)} · cena ${k + 1} de ${CENAS.length}</p><div class="trailer" style="background-image:url(img/cenas/${c}.webp)"><p>${esc(frase)}</p></div>
+          <button class="primary" id="prox">${k + 1 < CENAS.length ? 'Próxima cena ▶' : 'Fim do trailer 🍿'}</button>`, topo);
+        app.querySelector('#prox').onclick = () => (++k < CENAS.length ? quadroT() : fecho(l.premio));
+      };
+      view(`<p class="kicker">${esc(l.nome)}</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p><button class="primary" id="ver">🍿 Assistir ao trailer</button>`, topo);
+      app.querySelector('#ver').onclick = quadroT;
+    }
   },
   // Lucas: monte os versículos de 1 Coríntios 13, palavra por palavra (3 sorteados, com palavras intrusas)
   versiculos(fim, k = 0, lista = embaralhar(VERSOS).slice(0, 3)) {

@@ -911,6 +911,10 @@
   .lugar span::after { bottom:-5px; width:62%; height:9px; border:0; border-radius:50%; background:#0006; z-index:-1; }
   .lugar::before { top:max(29px, 3.8cqh); width:max(58px, 7.6cqh); height:max(58px, 7.6cqh); }
   .lugar.visto span { background:none !important; } .lugar.visto span .ico-img { filter:saturate(.45) brightness(.95); }
+  .nota:not(.flor-m) { background:none !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; width:max(44px, 5.6cqh) !important; height:max(44px, 5.6cqh) !important;
+    filter:drop-shadow(0 0 6px #fff3b0) drop-shadow(0 4px 4px #0008); }
+  .nota:not(.flor-m) span, .nota .ico-img { width:100%; height:100%; }
+  .nota:not(.flor-m)::before { inset:6%; border-radius:50%; }
 </style>
 </head>
 <body>
@@ -1360,7 +1364,7 @@ const FASES = [
   { nome: 'O Jardim Florido', mapa: 'img/mapas/jardim.webp', w: 1376, h: 768, inicio: { x: 4, y: 48 }, npc: { x: 86, y: 50 }, saida: { x: 90, y: 48 }, notas: [[40, 20], [60, 80]] },
   { nome: 'A Estrada do Craque', mapa: 'img/mapas/estrada.webp', w: 768, h: 1376, inicio: { x: 48, y: 96 }, npc: { x: 58, y: 28 }, saida: { x: 52, y: 3 }, notas: [[25, 60], [75, 40]] },
   { nome: 'O Vale do Tempo', mapa: 'img/mapas/vale.webp', w: 1376, h: 768, inicio: { x: 4, y: 52 }, npc: { x: 88, y: 47 }, saida: { x: 90, y: 52 }, notas: [[30, 75], [70, 25]] },
-  { nome: 'A Vila', mapa: 'img/mapas/vila-nova.webp', w: 1376, h: 768, inicio: { x: 4, y: 48 }, npc: { x: 64, y: 58 }, saida: { x: 96, y: 47 }, notas: [[28, 44], [70, 86]] },  // mapa novo (Flow, no estilo do Bosque)
+  { nome: 'A Vila', mapa: 'img/mapas/vila-nova.webp', w: 1376, h: 768, inicio: { x: 4, y: 48 }, npc: { x: 64, y: 58 }, saida: { x: 96, y: 47 }, notas: [[28, 44], [42, 60]] },  // mapa novo (Flow, no estilo do Bosque)
   { nome: 'A Colina da Música', mapa: 'img/mapas/colina.webp', w: 768, h: 1376, inicio: { x: 50, y: 9 }, npc: { x: 32, y: 46 }, saida: { x: 50, y: 97 }, notas: [[76, 11], [76, 87]] },
   { nome: 'O Lago da Paz', mapa: 'img/mapas/lago.webp', w: 1376, h: 768, inicio: { x: 96, y: 52 }, npc: { x: 14, y: 50 }, saida: { x: 3, y: 50 }, notas: [[60, 80], [35, 70]] },
   { nome: 'O Caminho do Castelo', mapa: 'img/mapas/castelo.webp', w: 768, h: 1376, inicio: { x: 55, y: 95 }, npc: { x: 38, y: 24 }, saida: { x: 52, y: 12 }, notas: [] },
@@ -1529,7 +1533,7 @@ function desenharNotas() {
   mundoEl.querySelectorAll('.nota').forEach(n => n.remove());
   NOTAS_POS.forEach(([x, y, f], i) => {
     if (extra.notas.includes(i) || f !== fase) return;
-    mundoEl.insertAdjacentHTML('beforeend', `<button class="nota" data-n="${i}" style="left:${x}%;top:${y}%;z-index:${Math.round(y * 10)};animation-delay:${-i * .3}s" aria-label="Nota musical escondida"><span>🎵</span></button>`);
+    mundoEl.insertAdjacentHTML('beforeend', `<button class="nota" data-n="${i}" style="left:${x}%;top:${y}%;z-index:${Math.round(y * 10)};animation-delay:${-i * .3}s" aria-label="Nota musical escondida"><span><img class="ico-img" src="img/icones/extra-nota.webp" alt="🎵" draggable="false"></span></button>`);
   });
   mundoEl.querySelectorAll('.nota').forEach(b => b.onclick = e => { e.stopPropagation(); const [x, y] = NOTAS_POS[+b.dataset.n]; irAte({ x, y }, () => {}); });
 }
@@ -2045,7 +2049,8 @@ function castelo() {
 // ================= MINIJOGOS =================
 let timers = [], quadro = null, limpar = [];
 function pararJogo() { timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = []; cancelAnimationFrame(quadro); limpar.forEach(f => f()); limpar = []; }
-const topoLivre = ic => `<div class="crest"><span style="font-size:46px;line-height:1">${ic}</span></div>`;
+const ICO_EXTRA = { '🎼': 'nota', '🏰': 'castelo', '🍰': 'bolo', '🌸': 'petalas', '💜': 'memoria', '🪜': 'escada', '🖼️': 'quadro', '💃': 'danca', '👑': 'coroa' };
+const topoLivre = ic => `<div class="crest"><span style="font-size:46px;line-height:1">${ICO_EXTRA[ic] ? `<img class="ico-img" src="img/icones/extra-${ICO_EXTRA[ic]}.webp" alt="${ic}" draggable="false">` : ic}</span></div>`;
 const ganharXp = n => { const antes = lvl(); xp += n; salvar(); hud(true); return lvl() > antes; };
 const depois = (ms, fn) => timers.push(setTimeout(fn, ms));
 const erroSom = () => { const a = som(); if (a) tom(196, a.currentTime, .22, 'sawtooth', .05); };

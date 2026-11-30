@@ -26,7 +26,7 @@ A jornada é um reino só, atravessado num dia: cada fase tem a sua hora (`FASES
 
 Cada fase tem cantinhos para tocar (lista `LUGARES`), notas musicais escondidas e quem passeia pela vila (lista `BICHOS`), além das missões extras (`MISSOES`).
 
-O progresso fica salvo no navegador dela (`aventura-v5`; trocar o número zera tudo de todo mundo, como foi feito em 30/11). Dá pra instalar como app pelo menu do navegador ("Adicionar à tela inicial" / "Instalar app"): abre em tela cheia, sem barra (`manifest.webmanifest`). Artes: Google Flow (mapas, personagens, retratos e cenas). Emojis 3D: Fluent Emoji (jsDelivr; sem internet fica o emoji do sistema). Som: tudo sintetizado no navegador em estilo 8-bit (ondas de pulso, triângulo e ruído), com melodias originais: tema do mapa, fanfarra de vitória, moedinha, power-up das conquistas e erro.
+O progresso fica salvo no navegador dela (`aventura-v5`; trocar o número zera tudo de todo mundo, como foi feito em 30/11). Dá pra instalar como app pelo menu do navegador ("Adicionar à tela inicial" / "Instalar app"): abre em tela cheia, sem barra (`manifest.webmanifest`). Artes: Google Flow (mapas, personagens, retratos e cenas). Emojis 3D: Fluent Emoji (jsDelivr; sem internet fica o emoji do sistema). Som: tudo sintetizado no navegador em estilo 8-bit (ondas de pulso, triângulo e ruído), com melodias originais: tema do mapa (savana em 12/8, kalimba, tambor e chocalho), fanfarra de vitória, moedinha, power-up das conquistas e erro.
 
 ## Prêmios e teatrinho
 

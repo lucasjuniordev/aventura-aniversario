@@ -1399,7 +1399,7 @@ function fanfarra() {
 }
 function bumbo(t0, vol = .5) {
   const a = som(); if (!a || mudo) return;
-  const o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(140, t0); o.frequency.exponentialRampToValueAtTime(42, t0 + .14);
+  const o = a.createOscillator(), g = a.createGain(); g.gain.value = 0; o.frequency.setValueAtTime(140, t0); o.frequency.exponentialRampToValueAtTime(42, t0 + .14);
   g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .22); o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + .25);
 }
 function chimbal(t0, vol = .08) {
@@ -1412,11 +1412,13 @@ function chimbal(t0, vol = .08) {
 const aplauso = () => { const a = som(); if (!a || mudo) return; for (let k = 0; k < 14; k++) { const t = a.currentTime + k * .05 + Math.random() * .03, n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * .03, a.sampleRate), d = b.getChannelData(0);
   for (let q = 0; q < d.length; q++) d[q] = (Math.random() * 2 - 1) * (1 - q / d.length); n.buffer = b; const g = a.createGain(); g.gain.value = .12; n.connect(g).connect(a.destination); n.start(t); } };
 const plim = () => { const a = som(); if (a) [[DO(19), .05], [DO(24), .05], [DO(31), .28]].forEach(([f, d], k) => tom(f, a.currentTime + k * .05, d + .04, 'square', .07)); };
-// música do mapa: chiptune original em Dó maior (melodia em pulso, baixo em triângulo, chimbal de ruído), 150 bpm em colcheias
+// música do mapa: tema original de savana em 12/8 (melodia de kalimba com pergunta e resposta, tambor grave e chocalho), Ré maior pentatônico
 const ESCALA = n => 392 * 2 ** (n / 12), _p = null, TEMA = [
-  0, _p, 4, 7, 9, 7, 4, _p, 5, _p, 9, 12, 11, 9, 7, _p, 4, _p, 7, 12, 14, 12, 9, 7, 5, 7, 9, 5, 7, _p, _p, _p,
-  9, _p, 9, 7, 5, 4, 2, _p, 4, _p, 4, 5, 7, _p, 12, _p, 11, 9, 7, 5, 4, 2, 0, 2, 4, _p, 2, _p, 0, _p, _p, _p],
-  ACORDES = [0, 5, 0, 7, 5, 0, 7, 0], PASSO = .2;
+  21, _p, _p, 18, _p, 16, 14, _p, _p, _p, _p, _p,   11, _p, 14, 9, _p, _p, 6, _p, 9, _p, _p, _p,
+  21, _p, _p, 23, _p, 21, 18, _p, 16, _p, 14, _p,   16, _p, _p, 14, _p, 11, 14, _p, _p, _p, _p, _p,
+  14, _p, 16, 18, _p, _p, 21, _p, 18, 16, _p, _p,   14, _p, 11, 9, _p, _p, 11, _p, 14, _p, _p, _p,
+  18, _p, _p, 16, _p, 14, 16, _p, 18, 21, _p, _p,   16, _p, _p, _p, _p, _p, 14, _p, _p, _p, _p, _p],
+  ACORDES = [2, -1, 7, 9, 2, 7, 9, 2], PASSO = .2;   // um compasso = 12 colcheias de tercina
 let musicaT = null, musicaK = 0, musicaProx = 0;
 function musica(ligar) {
   clearInterval(musicaT); musicaT = null;
@@ -1425,14 +1427,20 @@ function musica(ligar) {
     const a = som(); if (!a) return;
     if (!painel.hidden || !document.getElementById('final').hidden || !document.getElementById('yt').hidden) { musicaProx = 0; return; }  // os joguinhos e o final têm o próprio som
     if (musicaProx < a.currentTime) musicaProx = a.currentTime + .05;
-    while (musicaProx < a.currentTime + .25) {
-      const k = musicaK % TEMA.length, t = musicaProx, n = TEMA[k], r = ACORDES[k / 8 | 0];
-      if (n != null) tom(DO(n + 12), t, PASSO * (TEMA[(k + 1) % TEMA.length] == null ? 1.8 : .9), 'sine', .045);
-      if (k % 2 === 0) tom(DO(r - 12 + (k % 4 === 2 ? 7 : 0)), t, PASSO * .9, 'triangle', .07);
-      if (k % 2 === 1) ruido(t, .03, .012, 8000);
+    agendarTema(a.currentTime + .25);
+  }, 60);
+}
+function agendarTema(ate) {
+    while (musicaProx < ate) {
+      const k = musicaK % TEMA.length, t = musicaProx, n = TEMA[k], r = ACORDES[k / 12 | 0], c = k % 12;
+      if (n != null) { let soa = 1; while (soa < 6 && TEMA[(k + soa) % TEMA.length] == null) soa++;
+        tom(DO(n), t, PASSO * soa + .15, 'triangle', .065); tom(DO(n + 12), t, .12, 'sine', .008); }   // kalimba: corpo + brilho curtinho
+      if (c === 0 || c === 6) tom(DO(r - 12), t, PASSO * 5, 'triangle', .045);
+      if (c === 9) tom(DO(r - 5), t, PASSO * 2.5, 'triangle', .028);
+      if (c === 0) bumbo(t, .12); else if (c === 6) bumbo(t, .08); else if (c === 9 || c === 10) bumbo(t, .04);
+      ruido(t, c % 3 === 0 ? .05 : .03, c % 3 === 0 ? .01 : .005, 5000);   // chocalho
       musicaK++; musicaProx += PASSO;
     }
-  }, 60);
 }
 function confete() {
   if (reduz) return;

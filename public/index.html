@@ -244,8 +244,6 @@
   /* relógio */
   .relogio { display:block; width:min(240px, 72%); margin:4px auto 16px; cursor:pointer; filter:drop-shadow(0 6px 10px #0004); }
 
-  /* bolo: ingredientes que aparecem */
-    background:radial-gradient(circle at 50% 60%, #3a2414 0%, #5a3820 55%, #8b6532 100%); box-shadow:inset 0 6px 12px #0009; }
 
   /* memória */
   .memoria { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; max-width:380px; margin:0 auto 8px; }
@@ -972,6 +970,28 @@
   }
   .bussola.portal span { place-items:center; } .bussola span img.portal-ic { height:36px; width:36px; margin:0; object-fit:contain; }
   body:has(#painel:not([hidden])) .conquista { top:auto !important; bottom:calc(max(14px, env(safe-area-inset-bottom)) + 14px) !important; }
+  /* QA em vários celulares */
+  body:has(#yt:not([hidden])) .conquista { top:calc(max(10px, env(safe-area-inset-top)) + 236px) !important; }
+  body:has(#painel:not([hidden])) .conquista { top:auto !important; bottom:calc(max(14px, env(safe-area-inset-bottom)) + 14px) !important; }
+  .potes { display:grid !important; grid-template-columns:repeat(3, 52px); justify-content:center; gap:16px 14px !important; }
+  .ceu-estrelas { max-width:min(300px, 36vh) !important; }
+  .bolo-cv { width:auto !important; max-width:100%; height:max(260px, min(400px, calc(100dvh - 330px))) !important; }
+  @media (max-height:760px) {
+    .painel .card { margin-top:52px; }
+    .crest { width:92px; height:92px; margin-left:-46px; top:-48px; }
+    .crest img { width:70px; height:70px; } .crest img.npc-rosto { width:86px; height:86px; }
+    .crest .ico-img { width:1.15em; height:1.15em; }
+    .cena-img { height:84px !important; margin-top:-56px !important; }
+    .card-corpo h2 { font-size:21px; margin:4px 0 6px; } .card-corpo > p:not(.kicker) { font-size:15px; margin:6px 0; }
+  }
+  .girar-cel { display:none; }
+  @media (orientation:landscape) and (max-height:500px) and (pointer:coarse) {
+    .girar-cel { display:grid; position:fixed; inset:0; z-index:99999; place-items:center; align-content:center; gap:14px; padding:24px; text-align:center;
+      background:radial-gradient(circle at 50% 40%, #2c366e, #121833); color:#fff4da; font:600 18px 'Alegreya Sans', sans-serif; }
+    .girar-cel b { font:700 26px Alegreya, Georgia, serif; color:var(--gold2); }
+    .girar-cel svg { width:64px; height:64px; animation:girar-cel 2.4s ease-in-out infinite; }
+    @keyframes girar-cel { 0%, 30% { rotate:-90deg; } 60%, 100% { rotate:0deg; } }
+  }
 </style>
 </head>
 <body>
@@ -986,6 +1006,7 @@
 <div class="canal" id="canal" aria-live="polite" aria-label="Canal do reino"></div>
 <p class="aviso" id="aviso" role="status" hidden></p>
 <div class="fala" id="fala" hidden></div>
+<div class="girar-cel" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Vire o celular em pé</b><span>A aventura foi feita para jogar com o celular na vertical.</span></div>
 <div class="painel" id="painel" hidden><div id="app" aria-live="polite"></div></div>
 <div class="final" id="final" hidden aria-live="polite"></div>
 <script>
@@ -1015,7 +1036,7 @@ const CARTA = [
 ];
 // um capítulo por fase, na ordem da jornada (emo = ícone do pedaço no topo da tela)
 const CAPITULOS = [
-  { emo: '🎨', cena: 'fogueira', jogo: 'grafite', titulo: 'O Grafite do ROS',
+  { emo: '🎨', cena: 'muralha', jogo: 'grafite', titulo: 'O Grafite do ROS',
     fala: `Bom dia, irmã! Acordou cedo, hein? Aqui na Muralha da Cidade toda parede boa leva a marca ROS 😎. O seu escudeiro passou por aqui e deixou um pedaço da carta comigo, mas só entrego pra quem assinar uma obra junto comigo. Pega a lata e pinta por cima do molde! 🎨` },
   { emo: '🖌️', cena: 'atelie', jogo: 'theo', titulo: 'O Pequeno Pintor',
     fala: `Irmã!! Socorro! 😂 O Theo pegou os meus pincéis e está se escondendo atrás dos cavaletes do bosque. Pega ele 10 vezes antes que ele pinte a floresta inteira! Cuidado com as latas de tinta... e se o Snow aparecer, vale em dobro! 🐶` },
@@ -1443,12 +1464,12 @@ const ESCONDERIJOS = [[30, 73], [73, 70], [74, 42], [12, 58], [50, 90], [90, 66]
 // cantinhos do reino
 const LUGARES = [
   // cantinhos: cada um tem uma brincadeirinha e dá uma lembrança (que fica no diário)
-  { id: 'rancho', nome: 'Estrebaria', ic: '🤠', x: 64, y: 45, fase: 0, cena: 'fogueira', tipo: 'mira', t: 'Laçar o chapéu!', d: 'O chapéu do cavalariço ficou pendurado na cerca da estrebaria. Jogue o laço quando a corda passar na faixa dourada!', bt: '🪢 Jogar o laço', premio: ['🤠', 'Chapéu da estrebaria'], txt: 'Laçou! O Randerson jura que o chapéu ficou melhor em você. 🤠' },
-  { id: 'cavalete', nome: 'Potes de tinta', ic: '🎨', x: 62, y: 72, fase: 1, cena: 'atelie', tipo: 'potes', t: 'As tintas da Rad', d: 'O Theo misturou os potes de tinta da Rad! Leve cada pote até o cavalete da mesma cor, antes que a tinta seque.', premio: ['🖌️', 'Pincel da Rad'], txt: 'Tudo no lugar! A Rad te deu um pincel de lembrança. 🎨' },
-  { id: 'fonte', nome: 'Fonte dos desejos', ic: '⛲', x: 34, y: 76, fase: 2, cena: 'jardim', tipo: 'peixes', t: 'Os peixinhos dos desejos', d: 'Na fonte dos desejos, cada peixinho amarelinho guarda um desejo. Conte quantos 🐠 amarelinhos passam nadando (os 🐟 azuis não contam). Acerte 2 rodadas!', premio: ['🪙', 'Moedinha da fonte'], txt: 'Plim! Você jogou a moedinha. Mais do que um desejo, fica um agradecimento: obrigada, Deus, por mais um ano. 🙏' },
+  { id: 'rancho', nome: 'Estrebaria', ic: '🤠', x: 64, y: 45, fase: 0, cena: 'muralha', tipo: 'mira', t: 'Laçar o chapéu!', d: 'O chapéu do cavalariço ficou pendurado na cerca da estrebaria. Jogue o laço quando a corda passar na faixa dourada!', bt: '🪢 Jogar o laço', premio: ['🤠', 'Chapéu da estrebaria'], txt: 'Laçou! O Randerson jura que o chapéu ficou melhor em você. 🤠' },
+  { id: 'cavalete', nome: 'Potes de tinta', ic: '🎨', x: 62, y: 72, fase: 1, cena: 'atelie', tipo: 'potes', t: 'As tintas da Rad', d: 'O Theo misturou as tintas da Rad! Leve cada pote ao cavalete da mesma cor.', premio: ['🖌️', 'Pincel da Rad'], txt: 'Tudo no lugar! A Rad te deu um pincel de lembrança. 🎨' },
+  { id: 'fonte', nome: 'Fonte dos desejos', ic: '⛲', x: 34, y: 76, fase: 2, cena: 'jardim', tipo: 'peixes', t: 'Os peixinhos dos desejos', d: 'Cada 🐠 amarelinho guarda um desejo. Conte quantos passam (os 🐟 azuis não contam). Acerte 2 rodadas!', premio: ['🪙', 'Moedinha da fonte'], txt: 'Plim! Você jogou a moedinha. Mais do que um desejo, fica um agradecimento: obrigada, Deus, por mais um ano. 🙏' },
   { id: 'barraca', nome: 'Barraca da feira', ic: '🛍️', x: 64, y: 82, fase: 3, cena: 'futebol', tipo: 'roleta', t: 'A roleta da barraquinha', d: 'Gire a roleta e veja o que você ganha!', premios: [['❤️', 'Chaveiro do Mengão'], ['💚', 'Chaveiro do Palmeiras (o Henrique que deu 😂)'], ['⚽', 'Bola autografada pelo Henrique'], ['🧣', 'Cachecol rubro-negro'], ['🎟️', 'Ingresso pro próximo jogo'], ['🍫', 'Barra de chocolate']] },
-  { id: 'relogio', nome: 'Relógio de sol', ic: '🕰️', x: 50, y: 41, fase: 4, cena: 'torre', tipo: 'estrelas', t: 'As estrelas do relógio', d: 'O relógio de sol do Vale guarda um desenho de estrelas. Ligue de 1 a 10 arrastando o dedo (ou tocando), antes que o sol se ponha.', premio: ['⏳', 'Ampulheta do Vale'], txt: 'Um coração no céu do Vale: a hora certa de ser feliz é hoje, e dura o dia inteiro. ⏳' },
-  { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 19, y: 74, fase: 5, cena: 'festa', tipo: 'ponto', t: 'O ponto da pipoca', d: 'Segure o botão para esquentar e solte para esfriar. Mantenha o fogo na faixa verde (ela anda!) até o saquinho encher.', premio: ['🍿', 'Saquinho de pipoca'], txt: 'Saquinho cheio! A Fran grita lá de longe: “Pega mais, filha, hoje pode!” 🍿' },
+  { id: 'relogio', nome: 'Relógio de sol', ic: '🕰️', x: 50, y: 41, fase: 4, cena: 'torre', tipo: 'estrelas', t: 'As estrelas do relógio', d: 'Ligue as estrelas de 1 a 10, arrastando ou tocando, antes que o sol se ponha.', premio: ['⏳', 'Ampulheta do Vale'], txt: 'Um coração no céu do Vale: a hora certa de ser feliz é hoje, e dura o dia inteiro. ⏳' },
+  { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 19, y: 74, fase: 5, cena: 'festa', tipo: 'ponto', t: 'O ponto da pipoca', d: 'Segure para esquentar e solte para esfriar. Deixe o fogo na faixa verde (ela anda!) até encher.', premio: ['🍿', 'Saquinho de pipoca'], txt: 'Saquinho cheio! A Fran grita lá de longe: “Pega mais, filha, hoje pode!” 🍿' },
   { id: 'cinema', nome: 'Teatrinho da praça', ic: '🎬', x: 52, y: 80, fase: 5, cena: 'festa', tipo: 'trailer', t: 'Sessão especial', d: 'Hoje o teatrinho da praça só apresenta uma história: “Vitória & Junior, a aventura”. Classificação livre, com muito amor.', premio: ['🎬', 'Ingresso da sessão especial'] },
   { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 78, y: 41, fase: 5, cena: 'portao', tipo: 'raspa', t: 'Raspadinha da lojinha', d: 'Hoje é aniversário, então a raspadinha é por conta da casa! Raspe com o dedo.', premios: [['💐', 'Buquê de flores'], ['🧁', 'Cupcake de aniversário'], ['💍', 'Anel de brilhante (de mentirinha 😂)'], ['🎀', 'Laço de cabelo'], ['🕯️', 'Vela perfumada'], ['📔', 'Caderninho de anotações']] },
   { id: 'barco', nome: 'Barquinho', ic: '🛶', x: 66, y: 47, fase: 7, cena: 'palco', tipo: 'remar', t: 'O barquinho “Vitória”', d: 'Um barquinho com o seu nome pintado à mão! Reme até o meio do lago: toque nos remos, um de cada vez.', premio: ['🛶', 'Remo do barquinho'], txt: 'No meio do lago, tudo fica em silêncio... e dá pra ouvir a Luzia cantando lá da margem. 🎶' },
@@ -2066,7 +2087,7 @@ function start() {
     return aviso(`Bem-vinda de volta! Fase ${fase + 1}: ${FASES[fase].nome}.`); }
   cenaAtual = 'quarto';
   view(`<p class="kicker">${PROLOGO.kicker}</p><h1>${PROLOGO.titulo}</h1>${PROLOGO.texto}
-    <div class="dica-jogo"><b>Como jogar:</b> use o controle no canto da tela (ou as setas do teclado) para andar, ou toque no mapa. Chegou perto de alguém, toque em <b>Falar</b>. Quem tem um desafio pra você mostra um <b>!</b> dourado.</div>
+
     <div class="actions"><button class="primary">${PROLOGO.botao}</button></div>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt="${ELA}"></div>`);
   const comecar = () => { cap = 0; xp = 0; salvar(); fecharPainel(); boasVindas(); musica(true); aviso(`Toque no mapa para andar (ou segure e arraste). Comece pelo seu irmão, o ${NPCS[0].nome}!`); };
   on('.primary', comecar); aoFechar = comecar;
@@ -2667,7 +2688,7 @@ const JOGOS = {
       return;
     }
     if (l.tipo === 'trailer') {  // cineminha: um "trailer" com as cenas da aventura
-      const CENAS = embaralhar([['quarto', 'Uma manhã de aniversário... e um escudeiro desaparecido.'], ['fogueira', 'Um muro, uma lata de spray e um irmão grafiteiro.'], ['jardim', 'Flores, palavras escondidas e um regador perdido.'], ['futebol', 'Um pênalti decisivo contra o craque do Palmeiras.'], ['festa', 'Um show inesquecível na Colina da Música.'], ['biblioteca', 'E uma carta escrita com todo o amor do mundo.']]).slice(0, 4);
+      const CENAS = embaralhar([['quarto', 'Uma manhã de aniversário... e um escudeiro desaparecido.'], ['muralha', 'Um muro, uma lata de spray e um irmão grafiteiro.'], ['jardim', 'Flores, palavras escondidas e um regador perdido.'], ['futebol', 'Um pênalti decisivo contra o craque do Palmeiras.'], ['festa', 'Um show inesquecível na Colina da Música.'], ['biblioteca', 'E uma carta escrita com todo o amor do mundo.']]).slice(0, 4);
       let k = 0;
       const quadroT = () => {
         const [c, frase] = CENAS[k];
@@ -2952,7 +2973,7 @@ const JOGOS = {
       fim(pct);
       view(`<p class="kicker">Fim da música!</p><h2>${pct >= 70 ? 'Rainha da pista! 👑' : pct >= 50 ? 'Arrasou na pista! 💃' : 'A pista é sua, é só treinar! 🕺'}</h2>
         <div class="xp">${acertos}/${notas.length} passos · ${pct}%</div><div class="xp">Maior combo: ${maior}</div><div class="xp">+${Math.max(10, Math.round(pct / 2))} XP${subiu ? ` · ${ICO.subir} Nível ${lvl()}!` : ''}</div>
-        <div class="actions"><button class="primary" id="denovo">Dançar de novo</button><button class="ghost" id="sair">Voltar à vila</button></div>`, topoLivre(pct >= 70 ? '👑' : '💃'), true);
+        <div class="actions"><button class="primary" id="denovo">Dançar de novo</button><button class="ghost" id="sair">Voltar ao mapa</button></div>`, topoLivre(pct >= 70 ? '👑' : '💃'), true);
       if (pct >= 50) { fanfarra(); confete(); }
       app.querySelector('#denovo').onclick = () => JOGOS.danca(fim);
       app.querySelector('#sair').onclick = fecharPainel;
@@ -3026,7 +3047,7 @@ function final() {
         <p class="despedida">${FINAL.despedida}</p>
         <div class="epilogo"><h3>Epílogo</h3><p>${FINAL.epilogo}</p></div>
         <div class="creditos"><h3>Os moradores desta aventura</h3><ul class="elenco">${CREDITOS.map(([a, b, im], k) => `<li style="animation-delay:${k * .12}s"><span class="fotos">${im.split(',').map(x => `<img src="img/${x}.webp" alt="">`).join('')}</span><b>${esc(b)}</b><small>${esc(a)}</small></li>`).join('')}</ul><p class="creditos-fim">nada acontece por acaso</p></div>
-        <div class="actions"><button class="primary" id="vila-de-novo">Voltar à vila</button><button class="ghost" id="recomecar">Jogar a aventura de novo</button></div>
+        <div class="actions"><button class="primary" id="vila-de-novo">Passear pelo reino</button><button class="ghost" id="recomecar">Jogar a aventura de novo</button></div>
       </div>
       ${reduz ? '' : Array.from({ length: 16 }, () => `<i class="coracao" style="left:${Math.random() * 100}%;animation-delay:${Math.random() * 6}s;animation-duration:${5 + Math.random() * 4}s">${Math.random() < .5 ? '❤️' : '💛'}</i>`).join('')}`;
     f.hidden = false; f.scrollTop = 0;

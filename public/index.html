@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Aventura da Aniversariante</title>
-<meta name="description" content="Uma aventura pela vila para encontrar o escudeiro. Feliz aniversário, Vitória!">
+<meta name="description" content="Uma aventura pelo reino para encontrar o escudeiro. Feliz aniversário, Vitória!">
 <!-- site pessoal: o link funciona e a prévia aparece, mas fica fora das buscas -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://aniversario.lucasjrdev.com/">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="A Aventura da Aniversariante">
 <meta property="og:title" content="🎂 A Aventura da Aniversariante">
-<meta property="og:description" content="O escudeiro sumiu e deixou pistas pela vila. Encontre os 9 pedaços da carta e descubra o seu presente!">
+<meta property="og:description" content="O escudeiro sumiu e deixou pistas pelo reino. Encontre os 9 pedaços da carta e descubra o seu presente!">
 <meta property="og:url" content="https://aniversario.lucasjrdev.com/">
 <meta property="og:image" content="https://aniversario.lucasjrdev.com/img/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -787,7 +787,8 @@
   .final-cena img { max-height:none !important; }
   .final-carta { overflow:visible !important; max-width:520px; margin:16px auto 0 !important; flex:none !important; padding:22px 16px 22px !important; text-align:center; }
   .final .carta { padding:22px 18px 46px; margin:0 0 18px; background:linear-gradient(#fffaf0, #fbefd4); }
-  .final .carta .abre { text-align:left; margin:0 0 14px; opacity:0; animation:surgir .8s ease forwards; }
+  .final .carta .abre { text-align:left; margin:0 0 12px; }
+  .final .carta { animation:surgir .9s ease .3s backwards; }
   @keyframes surgir { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:none } }
   .final .carta .abre:last-of-type { text-align:center; font-weight:700; }
   .ouvir { display:block; margin:14px auto 0; padding:10px 18px; border-radius:999px; border:2px solid var(--gold3); background:linear-gradient(#ffe79a, var(--gold)); color:#3e2405; font:800 15px 'Alegreya Sans', sans-serif; box-shadow:0 4px 0 #8a5a1c, 0 8px 16px #0007; cursor:pointer; }
@@ -969,6 +970,8 @@
     .fonte-agua .peixe { animation-name:nadar !important; animation-timing-function:linear !important; animation-fill-mode:forwards !important; }
     .panela.pulando, .cav.pinta { animation:none !important; scale:1 !important; }
   }
+  .bussola.portal span { place-items:center; } .bussola span img.portal-ic { height:36px; width:36px; margin:0; object-fit:contain; }
+  body:has(#painel:not([hidden])) .conquista { top:auto !important; bottom:calc(max(14px, env(safe-area-inset-bottom)) + 14px) !important; }
 </style>
 </head>
 <body>
@@ -978,9 +981,9 @@
 <div class="controles"><div class="stick" id="stick" aria-hidden="true"><i></i></div><button class="acao" id="acao" hidden></button></div>
 <p class="missao" id="missao" role="status" hidden></p>
 <div class="bussola" id="bussola" hidden aria-hidden="true"><i></i><span>!</span></div>
-<div class="lado" id="lado"><button id="bt-diario" aria-label="Diário: conquistas e canções da família">📖</button><button id="bt-canal" aria-label="Canal da vila">💬<b id="nao-lidas" hidden></b></button><button id="bt-mapa" aria-label="Mapa da vila">🗺️</button><button id="emo-bt" aria-label="Mandar um coração (tecla H)">❤️</button><div class="minimapa" id="minimapa" role="img" aria-label="Mapa da vila" hidden></div></div>
+<div class="lado" id="lado"><button id="bt-diario" aria-label="Diário: conquistas e canções da família">📖</button><button id="bt-canal" aria-label="Canal do reino">💬<b id="nao-lidas" hidden></b></button><button id="bt-mapa" aria-label="Mapa da vila">🗺️</button><button id="emo-bt" aria-label="Mandar um coração (tecla H)">❤️</button><div class="minimapa" id="minimapa" role="img" aria-label="Mapa da vila" hidden></div></div>
 <div class="yt" id="yt" hidden></div>
-<div class="canal" id="canal" aria-live="polite" aria-label="Canal da vila"></div>
+<div class="canal" id="canal" aria-live="polite" aria-label="Canal do reino"></div>
 <p class="aviso" id="aviso" role="status" hidden></p>
 <div class="fala" id="fala" hidden></div>
 <div class="painel" id="painel" hidden><div id="app" aria-live="polite"></div></div>
@@ -1109,7 +1112,7 @@ const PIADAS = [
 const FAMILIA_QUIZ = [
   { p: 'Quantos anos tem o Theo?', o: ['1 ano e 7 meses', '3 anos', '5 anos'], c: 0 },
   { p: 'Quem é a mamãe do Theo?', o: ['A Rad', 'A Ciane', 'A Isabella'], c: 0 },
-  { p: 'Quando o Theo te vê na vila, ele grita...', o: ['“Títia!”', '“Cadê o bolo?”', '“Boa noite!”'], c: 0 },
+  { p: 'Quando o Theo te vê, ele grita...', o: ['“Títia!”', '“Cadê o bolo?”', '“Boa noite!”'], c: 0 },
   { p: 'Qual é a brincadeira preferida do Theo aqui no bosque?', o: ['Esconde-esconde', 'Dormir cedo', 'Ficar paradinho'], c: 0 },
 ];
 // Henrique: jogo da memória com coisas da vila (arquivo em img/ e nome lido pelo leitor de tela)
@@ -1144,27 +1147,27 @@ const FINAL = {
     '🤗 Beijinhos e abraços ilimitados, sem prazo de validade',
   ],
   despedida: 'Te amo mil milhões. Até o infinito e amém!',
-  epilogo: 'E assim a aventureira encontrou o seu escudeiro. De mãos dadas, os dois voltaram para a vila, onde a família inteira esperava com bolo, música e muitos abraços. Não era o fim da aventura: era só o começo de mais um ano lindo juntos.',
+  epilogo: 'E assim a aventureira encontrou o seu escudeiro. De mãos dadas, os dois voltaram pela estrada do reino, onde a família inteira esperava com bolo, música e muitos abraços. Não era o fim da aventura: era só o começo de mais um ano lindo juntos.',
 };
 // As canções da família: uma nota escondida para cada canção, com a mensagem de cada uma
 // (trecho: espaço para o trecho da letra, se quiser colocar)
-const TRILHA = [  // significado de cada música, a partir do "Roteiro Explicado" do casamento que o Lucas passou (sem os trechos das letras)
-  { m: 'Eu Te Vejo Em Tudo', momento: 'Entradas · a Bíblia', trecho: '', s: 'A Bíblia entrou primeiro, mostrando que Jesus era o convidado de honra. É a voz de Deus que dá direção e vida, e é ela o alicerce da nossa história.' },
-  { m: 'Move Your Heart', momento: 'Entradas · o noivo', trecho: '', s: 'Na minha entrada, antes de fazer aliança com você, eu entreguei a Deus a minha vida: os sonhos, os planos e o futuro.' },
-  { m: "You'll Be In My Heart", momento: 'Entradas · a florista', trecho: '', s: 'A florista trouxe pureza, alegria e beleza: um momento de ternura, de um amor que cuida e permanece.' },
-  { m: 'Amigo, Estou Aqui', momento: 'Entradas · os padrinhos', trecho: '', s: 'A música da cumplicidade e da lealdade: os amigos de verdade, que caminham com a gente. O nosso amor também é parceria pra todos os momentos.' },
-  { m: 'Nesta Noite o Amor Chegou', momento: 'Entradas · as demoiselles', trecho: '', s: 'As demoiselles anunciaram a celebração do amor: alegria, harmonia e uma história linda prestes a começar.' },
-  { m: 'From This Moment On', momento: 'Entradas · a placa', trecho: '', s: 'A placa anunciou que uma nova história ia começar: o amor, a escolha e a promessa de caminhar lado a lado a partir daquele dia.' },
-  { m: 'A Thousand Years', momento: 'Entradas · a noiva', trecho: '', s: 'A SUA entrada: o momento mais esperado e sonhado. Um amor que atravessa o tempo e a promessa de caminhar juntos por toda a vida.' },
-  { m: 'Bondade de Deus', momento: 'Celebração · o começo', trecho: '', s: 'A cerimônia começou reconhecendo que Deus foi fiel em cada etapa da nossa história, e que Ele continua sendo o fundamento da nossa família.' },
-  { m: 'Touch Of Heaven', momento: 'Celebração · os votos', trecho: '', s: 'O fundo dos nossos votos. Antes de prometer fidelidade um ao outro, a gente prometeu caminhar cada vez mais perto do Senhor.' },
-  { m: 'Take All of Me', momento: 'Celebração · as alianças', trecho: '', s: 'As alianças são mais que um símbolo: são entrega completa. Assim como a gente se entrega a Deus, a gente se entregou um ao outro.' },
-  { m: 'Jesus Meu Primeiro Amor', momento: 'Celebração · marido e mulher', trecho: '', s: 'O nosso primeiro ato como marido e mulher foi lembrar que Cristo é o centro da nossa casa. A nossa família nasce da comunhão com Ele.' },
-  { m: 'Grace to Grace', momento: 'Celebração · a assinatura', trecho: '', s: 'A aliança ficou oficial. Mais do que um documento, ela é sustentada todos os dias pela graça de Deus.' },
-  { m: 'Touch The Sky', momento: 'Celebração · a entrega', trecho: '', s: 'O amor que sustenta a nossa aliança nasce primeiro do amor de Deus. Começamos a caminhada entregando a Ele os nossos planos e sonhos.' },
-  { m: 'Relentless', momento: 'Celebração · as fotos', trecho: '', s: 'Mais do que um registro, as fotos lembram que a nossa família é sustentada por um amor que não desiste e permanece em todos os momentos.' },
-  { m: 'Only Wanna Sing', momento: 'Celebração · a saída do cortejo', trecho: '', s: 'Na saída, pura alegria e gratidão: toda celebração nossa tem um propósito maior, honrar a Deus, a razão da nossa história.' },
-  { m: 'A Bênção', momento: 'Celebração · a saída dos noivos', trecho: '', s: 'Saímos do altar debaixo de uma bênção: que Deus acompanhe a nossa família hoje e por todas as gerações que virão.' },
+const TRILHA = [  // mensagem de cada música copiada do "Roteiro Explicado" do casamento que o Junior passou (sem os trechos das letras)
+  { m: 'Eu Te Vejo Em Tudo', momento: 'Entradas · a Bíblia', trecho: '', s: 'A entrada da Bíblia representa Jesus como o convidado de honra e a Palavra que conduz essa celebração. O trecho relembra que a voz de Deus traz direção e vida, sendo o fundamento desta nova história.' },
+  { m: 'Move Your Heart', momento: 'Entradas · o noivo', trecho: '', s: 'A entrada do noivo representa uma vida rendida a Deus. Antes da aliança com a noiva, existe uma entrega ao Senhor, colocando sonhos, planos e futuro diante d\'Ele.' },
+  { m: "You'll Be In My Heart", momento: 'Entradas · a florista', trecho: '', s: 'A entrada da florista representa a pureza, a alegria e a beleza do amor. A música transmite a ideia de cuidado e amor que permanece, trazendo um momento de ternura antes da aliança ser celebrada.' },
+  { m: 'Amigo, Estou Aqui', momento: 'Entradas · os padrinhos', trecho: '', s: 'A música celebra a cumplicidade, a lealdade e as amizades verdadeiras que acompanham a jornada do casal, mostrando que o amor também é feito de parceria para todos os momentos.' },
+  { m: 'Nesta Noite o Amor Chegou', momento: 'Entradas · as demoiselles', trecho: '', s: 'A entrada das demoiselles anuncia um momento de celebração do amor. A música transmite a alegria, a harmonia e a beleza de uma história que está prestes a começar.' },
+  { m: 'From This Moment On', momento: 'Entradas · a placa', trecho: '', s: 'A entrada da placa anuncia o momento em que uma nova história está prestes a começar. A música representa o amor, a escolha e a promessa de caminhar lado a lado a partir daquele dia.' },
+  { m: 'A Thousand Years', momento: 'Entradas · a noiva', trecho: '', s: 'A entrada da noiva representa a chegada de um momento aguardado e sonhado. A música expressa um amor que atravessa o tempo, simbolizando a promessa de caminhar juntos por toda a vida.' },
+  { m: 'Bondade de Deus', momento: 'Celebração · o começo', trecho: '', s: 'A cerimônia começa reconhecendo que Deus foi fiel em cada etapa da história dos noivos e continuará sendo o fundamento da nova família.' },
+  { m: 'Touch Of Heaven', momento: 'Celebração · os votos', trecho: '', s: 'Enquanto os noivos fazem seus votos, o instrumental lembra que o casamento cristão nasce do desejo de permanecer no amor de Deus. Antes de prometerem fidelidade um ao outro, eles reafirmam que desejam caminhar cada vez mais perto do Senhor.' },
+  { m: 'Take All of Me', momento: 'Celebração · as alianças', trecho: '', s: 'As alianças representam muito mais que um símbolo: representam uma entrega completa. Assim como a música fala de entregar tudo a Deus, os noivos entregam suas vidas um ao outro sob essa mesma aliança.' },
+  { m: 'Jesus Meu Primeiro Amor', momento: 'Celebração · marido e mulher', trecho: '', s: 'O primeiro ato do casal como marido e mulher é lembrar que Cristo permanece sendo o centro da nova família. O casamento nasce da comunhão com Ele.' },
+  { m: 'Grace to Grace', momento: 'Celebração · a assinatura', trecho: '', s: 'A aliança agora é oficializada. Mais do que um documento, ela é sustentada diariamente pela graça de Deus.' },
+  { m: 'Touch The Sky', momento: 'Celebração · a entrega', trecho: '', s: 'O amor que sustenta essa nova aliança nasce primeiro do amor de Deus. O casal inicia essa caminhada entregando seus planos e sonhos ao Senhor.' },
+  { m: 'Relentless', momento: 'Celebração · as fotos', trecho: '', s: 'Durante as fotos, a música celebra o amor de Deus que permanece constante. Mais do que um momento de registro, é uma lembrança de que essa nova família será sustentada por um amor que não desiste e permanece em todos os momentos.' },
+  { m: 'Only Wanna Sing', momento: 'Celebração · a saída do cortejo', trecho: '', s: 'Após a aliança ser celebrada, a saída do cortejo representa uma resposta de alegria e gratidão. A música reforça que toda celebração tem um propósito maior: honrar a Deus, que é a razão dessa história.' },
+  { m: 'A Bênção', momento: 'Celebração · a saída dos noivos', trecho: '', s: 'Os noivos deixam o altar debaixo de uma declaração de bênção sobre sua nova família. A canção representa o desejo de que Deus acompanhe essa união, não apenas neste dia, mas em todas as gerações que virão.' },
 ];
 // mensagens de músicas que não são notas do mapa (a do Cayo)
 const MSG_EXTRA = { "I'm a Believer": 'A música da festa! Quando ela toca, ninguém fica parado, e eu sempre acabo olhando pra você dançando. 🕺' };
@@ -1188,10 +1191,10 @@ const FRASES = {
   'Gabriela': ['Alguém falou em bolo? 🍰', 'Hoje é dia de festa!', 'Tia, você está linda!'],
   'Sthefany': ['Bora fazer chover pétalas? 🌸', 'Feliz aniversário, tia! 🎉', 'Você tá linda hoje!'],
 };
-const DICAS = ['💡 Há 16 notas musicais escondidas pela vila: cada uma é uma canção da família.', '💡 Toque no Theo para brincar de esconde-esconde.', '💡 Toque no Snow e jogue a sandália: é a brincadeira preferida dele.', '💡 A Gabi, a Sthefany e a Anna Isabel têm um desafio extra pra você: procure o ! nelas.', '💡 Na Vila, a pipoqueira e os outros cantinhos têm surpresas.', '💡 O botão ❤️ manda um coração pra quem estiver perto.'];
+const DICAS = ['💡 Há 16 notas musicais escondidas pelo reino: cada uma é uma canção da família.', '💡 Toque no Theo para brincar de esconde-esconde.', '💡 Toque no Snow e jogue a sandália: é a brincadeira preferida dele.', '💡 A Gabi, a Sthefany e a Anna Isabel têm um desafio extra pra você: procure o ! nelas.', '💡 Na Vila, a pipoqueira e os outros cantinhos têm surpresas.', '💡 O botão ❤️ manda um coração pra quem estiver perto.'];
 // conquistas (aparecem no diário 📖)
 const CONQUISTAS = [
-  { id: 'passos', ic: '👣', t: 'Primeiros passos', d: 'Entrou na vila' },
+  { id: 'passos', ic: '👣', t: 'Primeiros passos', d: 'Entrou no reino' },
   { id: 'carta', ic: '💌', t: 'Carta completa', d: 'Juntou os 9 pedaços' },
   { id: 'nota1', ic: '🎵', t: 'Primeira canção', d: 'Achou uma nota musical' },
   { id: 'notas', ic: '🎼', t: 'Todas as canções', d: 'Achou as 16 notas do reino' },
@@ -1201,8 +1204,8 @@ const CONQUISTAS = [
   { id: 'flores', ic: '💐', t: 'Memória das flores', d: 'Jogou a memória das lembranças com a Anna Isabel' },
   { id: 'abracos', ic: '🤗', t: 'Abraço coletivo', d: 'Mandou corações e fez carinho na família e nos bichos' },
   { id: 'ajudante', ic: '🎒', t: 'Amiga de todas', d: 'Venceu os desafios da Anna Isabel, da Gabi e da Sthefany' },
-  { id: 'curiosa', ic: '🔎', t: 'Curiosa da vila', d: 'Visitou todos os cantinhos do reino' },
-  { id: 'todos', ic: '👨‍👩‍👧‍👦', t: 'A família toda', d: 'Conversou com todos da vila' },
+  { id: 'curiosa', ic: '🔎', t: 'Curiosa do reino', d: 'Visitou todos os cantinhos do reino' },
+  { id: 'todos', ic: '👨‍👩‍👧‍👦', t: 'A família toda', d: 'Conversou com a família toda' },
 ];
 // desafios extras: Anna Isabel, Gabi e Sthefany (cada uma com o seu minijogo; o ! aparece nelas até vencer)
 const MISSOES = [
@@ -1348,7 +1351,7 @@ function missao() {
   if (cap < 0) return el.hidden = true;
   el.hidden = false;
   el.innerHTML = cap < CAPITULOS.length
-    ? `${ICO.mapa} <b>${fase + 1}/${FASES.length}</b> ${ICO.chevron} ${NPCS[cap]?.aqui ? esc(NPCS[cap].nome) : cap > ultimoCap(fase) && FASES[fase + 1] ? esc(FASES[fase + 1].nome) : 'Castelo'} · ${ICO.musica} ${extra.notas.length}/${TRILHA.length}`
+    ? `${ICO.mapa} <b>${fase + 1}/${FASES.length}</b> ${ICO.chevron} ${NPCS[cap]?.aqui ? esc(NPCS[cap].nome) : 'Siga para o portal'} · ${ICO.musica} ${extra.notas.length}/${TRILHA.length}`
     : `${ICO.castelo} ${ICO.chevron} <b>Castelo</b> · ${ICO.musica} ${extra.notas.length}/${TRILHA.length}`;
 }
 // ---- canal da vila (mensagens no canto, estilo MMO) ----
@@ -1618,9 +1621,9 @@ function pegarNota(i) {
   const el = mundoEl.querySelector(`.nota[data-n="${i}"]`); el?.classList.add('pegou'); setTimeout(() => el?.remove(), 700);
   plim();
   const t = TRILHA[i], n = extra.notas.length;
-  if (!pausado()) {  // cartão da canção encontrada: disco girando, nome e a mensagem dela
+  if (!pausado()) {  // cartão da canção encontrada: nome, momento do casamento e a mensagem dela
     cenaAtual = null;
-    view(`<p class="kicker">Canção ${n} de ${TRILHA.length} encontrada!</p><div class="disco" aria-hidden="true"><span>🎵</span></div><h2>${esc(t.m)}</h2><p class="momento">${esc(t.momento || '')}</p>
+    view(`<p class="kicker">Canção ${n} de ${TRILHA.length} encontrada!</p><h2>${esc(t.m)}</h2><p class="momento">${esc(t.momento || '')}</p>
       ${t.trecho ? `<p class="ref">“${esc(t.trecho)}”</p>` : ''}<p class="msg-cancao">${esc(t.s)}</p><span class="xp">+15 XP</span>
       <button class="primary" id="ok">Guardar no diário</button>`, topoLivre('🎼'), true);
     app.querySelector('#ok').onclick = fecharPainel;
@@ -1668,14 +1671,15 @@ document.getElementById('bt-canal').onclick = () => { const b = document.getElem
 function bussolaEMapa() {
   const a = alvoMissao();
   if (a) {
-    const sx = a.x * W / 100 + camX, sy = a.y * H / 100 + camY - H * .04, vw = innerWidth, vh = innerHeight, m = 46;
-    const fora = sx < 0 || sx > vw || sy < 60 || sy > vh;
+    const sx = a.x * W / 100 + camX, sy = a.y * H / 100 + camY - H * .04, vw = innerWidth, vh = innerHeight;
+    const fora = sx < 4 || sx > vw - 4 || sy < 4 || sy > vh - 4;
     bussolaEl.hidden = !fora;
     if (fora) {
-      const rosto = NPCS[cap]?.aqui ? `<img src="img/${NPCS[cap].img}.webp" alt="">` : '✨';
-      if (bussolaEl.dataset.r !== rosto) { bussolaEl.dataset.r = rosto; bussolaEl.querySelector('span').innerHTML = rosto; }
-      const cx = vw / 2, cy = vh / 2, ang = Math.atan2(sy - cy, sx - cx);
-      const k = Math.min((vw / 2 - m) / Math.abs(Math.cos(ang) || 1e-6), (vh / 2 - m - 40) / Math.abs(Math.sin(ang) || 1e-6));
+      const npc = NPCS[cap]?.aqui, rosto = npc ? `<img src="img/${NPCS[cap].img}.webp" alt="">` : '<img class="portal-ic" src="img/icones/extra-castelo.webp" alt="">';
+      if (bussolaEl.dataset.r !== rosto) { bussolaEl.dataset.r = rosto; bussolaEl.querySelector('span').innerHTML = rosto; bussolaEl.classList.toggle('portal', !npc); }
+      // fica dentro da área livre: depois da coluna dos pedaços (esq.), antes dos botões (dir.), abaixo do topo e acima do botão de ação
+      const x0 = 96, x1 = vw - 84, y0 = 150, y1 = vh - 130, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, ang = Math.atan2(sy - cy, sx - cx);
+      const k = Math.min((x1 - cx) / Math.abs(Math.cos(ang) || 1e-6), (y1 - cy) / Math.abs(Math.sin(ang) || 1e-6));
       bussolaEl.style.left = `${cx + Math.cos(ang) * k}px`; bussolaEl.style.top = `${cy + Math.sin(ang) * k}px`;
       bussolaEl.querySelector('i').style.transform = `rotate(${ang * 180 / Math.PI + 90}deg)`;
     }
@@ -1843,14 +1847,14 @@ function diario() {
   view(`<p class="kicker">Diário da aventureira</p><h2>${ELA} · Nível ${lvl()}</h2><div class="diario">
     <p><b>🎒 Mochila:</b> ${mochila().join(' · ') || 'vazia por enquanto'}</p>
     <h3>Lembranças dos cantinhos (${(extra.lembrancas || []).length})</h3>
-    <p class="lembrancas">${(extra.lembrancas || []).map(p => `<span title="${esc(p[1])}">${p[0]} ${esc(p[1])}</span>`).join('') || 'Visite os cantinhos com 📍 dourado pelos mapas!'}</p>
+    <p class="lembrancas">${(extra.lembrancas || []).map(p => `<span title="${esc(p[1])}">${p[0]} ${esc(p[1])}</span>`).join('') || '<i class="vazio">Ainda nenhuma. Toque nos cantinhos ilustrados espalhados pelos mapas.</i>'}</p>
     <h3>Missões extras (${MISSOES.filter(m => estado(m) === 'feita').length}/${MISSOES.length})</h3>
-    <ol class="trilha">${MISSOES.map(m => `<li class="${estado(m) === 'feita' ? '' : 'nao'}">${estado(m) === 'feita' ? '✅' : estado(m) ? '⏳' : '❔'} <b>${m.quem}</b>${estado(m) ? `<small>${esc(m.pedido)}</small>` : '<small>Fale com ela pela vila</small>'}</li>`).join('')}</ol>
+    <ol class="trilha">${MISSOES.map(m => `<li class="${estado(m) === 'feita' ? '' : 'nao'}">${estado(m) === 'feita' ? '✅' : estado(m) ? '⏳' : '❔'} <b>${m.quem}</b>${estado(m) ? `<small>${esc(m.pedido)}</small>` : '<small>Fale com ela no mapa dela</small>'}</li>`).join('')}</ol>
     <h3>Conquistas (${extra.conq.length}/${CONQUISTAS.length})</h3>
     <div class="conqs">${CONQUISTAS.map(q => `<div class="${extra.conq.includes(q.id) ? '' : 'nao'}"><span>${q.ic}</span><div><b>${q.t}</b><br>${q.d}</div></div>`).join('')}</div>
     <h3>As canções da família (${extra.notas.length}/${TRILHA.length})</h3>
-    <ol class="trilha">${TRILHA.map((t, i) => extra.notas.includes(i) ? `<li><b>🎵 ${t.m}</b> <small>${t.momento || ''}</small><br>${t.s}</li>` : `<li class="nao">🎵 ??? · ache a nota escondida pela vila</li>`).join('')}</ol>
-    </div><button class="primary">Voltar para a vila</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`);
+    <ol class="trilha">${TRILHA.map((t, i) => extra.notas.includes(i) ? `<li><b>🎵 ${t.m}</b> <small>${t.momento || ''}</small><br>${t.s}</li>` : `<li class="nao">🎵 Canção ainda escondida no reino</li>`).join('')}</ol>
+    </div><button class="primary">Voltar ao mapa</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`);
   on('.primary', fecharPainel);
 }
 // menino, cachorro e gato passeiam sozinhos: escolhem um ponto livre perto de casa, andam, param um pouco
@@ -2036,7 +2040,7 @@ function view(html, topo, brilho) {
   const fundo = cenaAtual ? `url(img/cenas/${cenaAtual}.webp)` : '';
   painel.style.setProperty('--cena', fundo || 'none'); painel.classList.toggle('com-cena', !!fundo);
   html = html.replace(/<p class="kicker"([^>]*)>([\s\S]*?)<\/p>/, (m, at, k) => { const partes = k.split(' · '); return partes.length > 1 ? `<p class="kicker chips"${at}>${partes.map(x => `<span class="chip">${x}</span>`).join('')}</p>` : m; });
-  app.innerHTML = `<div class="card" role="dialog" aria-modal="true">${fundo ? `<div class="cena-img" style="background-image:${fundo}"></div>` : ''}${topo}<button class="fechar" aria-label="Voltar para a vila">✕</button><div class="card-corpo">${html}</div></div>`;
+  app.innerHTML = `<div class="card" role="dialog" aria-modal="true">${fundo ? `<div class="cena-img" style="background-image:${fundo}"></div>` : ''}${topo}<button class="fechar" aria-label="Voltar ao mapa">✕</button><div class="card-corpo">${html}</div></div>`;
   app.querySelector('.fechar').onclick = () => (aoFechar || fecharPainel)();
   painel.hidden = false; hud(brilho); painel.scrollTop = 0;
   const h = app.querySelector('.card h1, .card h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -2047,7 +2051,7 @@ const on = (sel, fn) => app.querySelectorAll(sel).forEach(b => b.onclick = () =>
 addEventListener('pointerdown', () => { if (!musicaT) musica(true); }, { once: true });
 addEventListener('keydown', () => { if (!musicaT) musica(true); }, { once: true });
 function boasVindas() {
-  canal(`🟢 <b>${ELA}</b> entrou na vila. A família toda está online!`, 'sis');
+  canal(`🟢 <b>${ELA}</b> entrou no reino. A família toda está online!`, 'sis');
   setTimeout(() => canal('<b>Cayo:</b> Chegou a aniversariante! 🎉'), 1500);
   setTimeout(() => canal(DICAS[0], 'sis'), 4000);
   setTimeout(() => conquistar('passos'), 1500);
@@ -3016,7 +3020,7 @@ function final() {
         <div class="final-titulo"><p class="kicker">${FINAL.kicker}</p><h1>${FINAL.titulo}</h1></div></div>
       <button class="ouvir" id="ouvir">🎵 Tocar “A Bênção”</button>
       <div class="card final-carta">
-        <div class="carta"><h2 class="title">A carta do escudeiro</h2>${CARTA.map((t, k) => `<p class="abre" style="animation-delay:${.4 + k * .35}s">${t}</p>`).join('')}<div class="selo" aria-hidden="true">♥</div></div>
+        <div class="carta"><h2 class="title">A carta do escudeiro</h2>${CARTA.map(t => `<p class="abre">${t}</p>`).join('')}<div class="selo" aria-hidden="true">♥</div></div>
         <p class="premio">${FINAL.premio}</p>
         <ul class="vales">${FINAL.vales.map(v => `<li>${v}</li>`).join('')}</ul>
         <p class="despedida">${FINAL.despedida}</p>
@@ -3030,7 +3034,7 @@ function final() {
     const ouvir = f.querySelector('#ouvir'); ouvir.onclick = () => { pararMusica(); tocarMusica('final', true); ouvir.textContent = '🎵 Tocando “A Bênção”'; };
     setTimeout(() => { if (!mudo) ouvir.click(); }, 1800);  // ainda dentro do toque que abriu o final, para o celular deixar tocar
     extra.fim = true; salvar();
-    f.querySelector('#vila-de-novo').onclick = () => { f.hidden = true; chamarEscudeiro(); canal(`💞 <b>${ELE}</b> agora passeia pela vila com <b>${ELA}</b>!`, 'conq'); };
+    f.querySelector('#vila-de-novo').onclick = () => { f.hidden = true; chamarEscudeiro(); canal(`💞 <b>${ELE}</b> agora passeia pelo reino com <b>${ELA}</b>!`, 'conq'); };
     f.querySelector('#recomecar').onclick = () => { try { localStorage.removeItem(CHAVE); } catch {} for (let k = BICHOS.length - 1; k >= 0; k--) if (BICHOS[k].segue) BICHOS.splice(k, 1); f.hidden = true; cap = -1; xp = 0; extra = novoExtra(); fase = 0; Object.assign(heroi, FASES[0].inicio); desenharFase(); start(); };
     f.querySelector('#vila-de-novo').focus({ preventScroll: true });
   }, reduz ? 0 : 450);

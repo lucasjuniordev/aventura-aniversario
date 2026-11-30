@@ -843,6 +843,26 @@
   /* conquista aparece no alto, sem tampar os botões dos cartões */
   .conquista { top:calc(max(10px, env(safe-area-inset-top)) + 4px) !important; bottom:auto !important; z-index:8000; }
   .momento { margin:-4px 0 10px; font:800 12px 'Alegreya Sans', sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--ruby); }
+  .elenco .fotos { display:flex; justify-content:center; align-items:flex-end; }
+  .elenco .fotos img + img { margin-left:-14px; }
+  .elenco .fotos img:not(:only-child) { height:72px; }
+  .ico { width:1.1em; height:1.1em; vertical-align:-.18em; flex:none; }
+  #assinar { display:block; margin:10px auto 0; } #assinar[hidden] { display:none; } #assinar b { margin-left:6px; color:#ffe08a; letter-spacing:1px; }
+  .kicker.ok, .kicker .ok { color:var(--emerald); }
+  /* portal entre as fases: anel mágico girando quando abre; pedra com cadeado quando fechado */
+  .portao.saida { width:max(70px, 9cqh) !important; height:max(70px, 9cqh) !important; border-radius:50% !important; display:grid; place-items:center; animation:none !important;
+    background:radial-gradient(circle, #5d6070 0 52%, #3c3f4a 53% 64%, transparent 66%) !important; box-shadow:0 8px 12px -4px #0007; }
+  .portao.saida .balao { display:none !important; }
+  .portao.saida::before { content:'' !important; position:absolute; inset:4% !important; border-radius:50%; z-index:0; animation:none !important; background:none !important; }
+  .portao.saida::after { content:'' !important; position:relative; z-index:1; width:40% !important; height:40% !important; background:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20color%3D%22%23fff%22%20height%3D%2224%22%20width%3D%2224%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2218%22%20height%3D%2211%22%20x%3D%223%22%20y%3D%2211%22%20rx%3D%222%22%20ry%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M7%2011V7a5%205%200%200%201%2010%200v4%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / contain no-repeat !important; opacity:.85; filter:none !important; }
+  .portao.saida.aberto { background:radial-gradient(circle, #fffbe8 0 20%, #ffe9a8 32%, #c9a7ff 52%, #6a4bd2 63%, transparent 66%) !important; box-shadow:0 0 26px 8px #ffe08a99, 0 0 60px 16px #c9a7ff55 !important; }
+  .portao.saida.aberto::before { background:conic-gradient(from 0deg, #ffe08a, #ff8fc8, #c9a7ff, #7fd3ff, #8ff0b4, #ffe08a) !important; -webkit-mask:radial-gradient(circle, transparent 58%, #000 60% 70%, transparent 72%); mask:radial-gradient(circle, transparent 58%, #000 60% 70%, transparent 72%); animation:girar 2.4s linear infinite !important; inset:-6% !important; }
+  .portao.saida.aberto::after { background-image:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20color%3D%22%23fff%22%20height%3D%2224%22%20width%3D%2224%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M13%204h3a2%202%200%200%201%202%202v14%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M2%2020h3%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13%2020h9%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M10%2012v.01%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13%204.562v16.157a1%201%200%200%201-1.242.97L5%2020V5.562a2%202%200%200%201%201.515-1.94l4-1A2%202%200%200%201%2013%204.561Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") !important; filter:drop-shadow(0 0 4px #6a4bd2) !important; opacity:1; }
+  /* botão de ação: ícone + duas linhas (o que é / para onde) */
+  .acao { display:flex; align-items:center; gap:10px; text-align:left; }
+  .acao .ico { width:26px; height:26px; flex:none; }
+  .acao span { display:flex; flex-direction:column; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .acao small { font:800 11px/1.1 'Alegreya Sans', sans-serif; letter-spacing:.08em; text-transform:uppercase; opacity:.75; }
 </style>
 </head>
 <body>
@@ -862,6 +882,8 @@
 <script>
 // ================= ROTEIRO (edite à vontade: textos, charadas, carta e vales) =================
 const ELA = 'Vitória', ELE = 'Lucas';
+// ícones de interface (Lucide, licença ISC), no lugar de setinhas e emojis de botão
+const ICO = {"fala": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"></path></svg>", "subir": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"></polyline><polyline points=\"16 7 22 7 22 13\"></polyline></svg>", "seta": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg>", "esq": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path></svg>", "dir": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg>", "play": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"6 3 20 12 6 21 6 3\"></polygon></svg>", "mapa": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"></path><path d=\"M15 5.764v15\"></path><path d=\"M9 3.236v15\"></path></svg>", "musica": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg>", "porta": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M13 4h3a2 2 0 0 1 2 2v14\"></path><path d=\"M2 20h3\"></path><path d=\"M13 20h9\"></path><path d=\"M10 12v.01\"></path><path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\"></path></svg>", "check": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20 6 9 17l-5-5\"></path></svg>", "estrela": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"></path></svg>", "pincel": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m14.622 17.897-10.68-2.913\"></path><path d=\"M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z\"></path><path d=\"M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15\"></path></svg>", "caminho": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"></path><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"></path><path d=\"M16 17h4\"></path><path d=\"M4 13h4\"></path></svg>", "brilho": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg>", "castelo": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M22 20v-9H2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2Z\"></path><path d=\"M18 11V4H6v7\"></path><path d=\"M15 22v-4a3 3 0 0 0-3-3a3 3 0 0 0-3 3v4\"></path><path d=\"M22 11V9\"></path><path d=\"M2 11V9\"></path><path d=\"M6 4V2\"></path><path d=\"M18 4V2\"></path><path d=\"M10 4V2\"></path><path d=\"M14 4V2\"></path></svg>", "cadeado": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"></rect><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path></svg>", "chevron": "<svg class=\"ico\" aria-hidden=\"true\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m9 18 6-6-6-6\"></path></svg>"};
 const PROLOGO = {
   kicker: 'Manhã do seu aniversário',
   titulo: 'A Aventura da Aniversariante',
@@ -875,7 +897,7 @@ const CARTA = [
   `${ELA}, minha aventureira preferida: nada acontece por acaso, e você nunca foi acaso na minha vida.`,
   'Você tem o abraço mais gostoso do mundo: quem chega perto não quer mais sair.',
   'Você deixa tudo mais bonito por onde passa, como um jardim depois da chuva.',
-  'Com você eu aprendi que dá pra torcer pra times diferentes e continuar no mesmo time: o nosso.',
+  'Na arquibancada ou no sofá, com o Mengão em campo e você do meu lado, eu já ganhei o jogo.',
   'Se eu pudesse voltar no tempo, escolheria você de novo, em cada dia, mil vezes.',
   'Com você, até os dias comuns viram festa, e até as piadas sem graça viram as melhores da vida.',
   'Você é a música mais bonita da minha vida, e eu quero cantar ela com você até a gente ficar velhinho.',
@@ -1002,8 +1024,8 @@ const CREDITOS = [
   ['A guardiã das lembranças', 'Anna Isabel', 'amb-anna'],
   ['A confeiteira da Colina', 'Gabriela', 'amb-gabriela'],
   ['A rainha das pétalas', 'Sthefany', 'amb-sthefany'],
-  ['As floristas', 'Rebeca, Manu e Isabela', 'amb-rebeca'],
-  ['O pequeno furacão', 'Theo', 'amb-theo'],
+  ['As floristas', 'Rebeca, Manu e Isabela', 'amb-rebeca,amb-manu,amb-isabela'],
+  ['O sobrinho mais fofo', 'Theo', 'amb-theo'],
   ['O mascote', 'Snow', 'amb-snow'],
 ];
 const FINAL = {
@@ -1220,8 +1242,8 @@ function missao() {
   if (cap < 0) return el.hidden = true;
   el.hidden = false;
   el.innerHTML = cap < CAPITULOS.length
-    ? `🗺️ <b>${fase + 1}/${FASES.length}</b> → ${NPCS[cap]?.aqui ? esc(NPCS[cap].nome) : cap > ultimoCap(fase) && FASES[fase + 1] ? esc(FASES[fase + 1].nome) : 'Castelo'} · 🎵 ${extra.notas.length}/${TRILHA.length}`
-    : `🏰 → <b>Castelo</b> · 🎵 ${extra.notas.length}/${TRILHA.length}`;
+    ? `${ICO.mapa} <b>${fase + 1}/${FASES.length}</b> ${ICO.chevron} ${NPCS[cap]?.aqui ? esc(NPCS[cap].nome) : cap > ultimoCap(fase) && FASES[fase + 1] ? esc(FASES[fase + 1].nome) : 'Castelo'} · ${ICO.musica} ${extra.notas.length}/${TRILHA.length}`
+    : `${ICO.castelo} ${ICO.chevron} <b>Castelo</b> · ${ICO.musica} ${extra.notas.length}/${TRILHA.length}`;
 }
 // ---- canal da vila (mensagens no canto, estilo MMO) ----
 function canal(html, tipo = '') {
@@ -1272,7 +1294,7 @@ const BICHOS = [
   { img: 'amb-snow', nome: 'Snow', fase: 8, h: 5.4, casa: { x: 50, y: 34 }, raio: 8, vel: .12, diz: ['Au au! ❤️', '*fica de guarda com o Cayo* 🐾', '*abana o rabo*'] },
   { img: 'amb-manu', nome: 'Manu', fase: 4, h: 6.2, casa: { x: 36, y: 72 }, raio: 5, vel: .07, diz: ['Oi, tia! 👋'] },
   { img: 'amb-rebeca', nome: 'Rebeca', fase: 2, h: 5.8, casa: { x: 25, y: 55 }, raio: 6, vel: .07, diz: ['Olha as minhas flores! 🌸'] },
-  { img: 'amb-anna', nome: 'Anna Isabel', fase: 7, h: 8.4, casa: { x: 62, y: 78 }, raio: 4, vel: .05, missao: true, diz: ['Feliz aniversário, tia! 💜'] },
+  { img: 'amb-anna', nome: 'Anna Isabel', fase: 5, h: 7.6, casa: { x: 50, y: 86 }, raio: 3, vel: .05, missao: true, diz: ['Feliz aniversário, tia! 💜'] },
   { img: 'amb-gabriela', nome: 'Gabriela', fase: 6, h: 8.4, casa: { x: 62, y: 60 }, raio: 4, vel: .05, missao: true, diz: ['Alguém falou em bolo? 🍰'] },
   { img: 'amb-sthefany', nome: 'Sthefany', fase: 6, h: 8.4, casa: { x: 42, y: 74 }, raio: 4, vel: .05, missao: true, diz: ['Bora fazer chover pétalas? 🌸'] },
   { img: 'amb-isabela', nome: 'Isabela', fase: 4, h: 6.4, casa: { x: 30, y: 70 }, raio: 5, vel: .07, diz: ['Eu e a Manu amamos flores! 🌷'] },
@@ -1760,9 +1782,10 @@ function vizinho() {
   mundoEl.querySelectorAll('.npc').forEach(b => b.classList.toggle('perto', perto?.tipo === 'npc' && perto.i === +b.dataset.i));
   mundoEl.querySelectorAll('.lugar').forEach(b => b.classList.toggle('perto', perto?.tipo === 'lugar' && perto.i === +b.dataset.l));
   acaoEl.hidden = !perto;
-  if (perto) acaoEl.innerHTML = perto.tipo === 'npc' ? `💬 Falar com ${com(NPCS[perto.i])}` : perto.tipo === 'lugar' ? `${LUGARES[perto.i].ic} ${LUGARES[perto.i].nome.split(' ·')[0]}`
-    : fase === FASES.length - 1 ? (cap >= CAPITULOS.length ? '🏰 Entrar no castelo' : '🔒 Portão trancado')
-    : cap > ultimoCap(fase) ? `✨ Ir para ${FASES[fase + 1].nome}` : `🔒 Fale com ${com(NPCS[cap])} primeiro`;
+  const bt = (ic, de, txt) => `${ic}<span><small>${de}</small>${txt}</span>`;
+  if (perto) acaoEl.innerHTML = perto.tipo === 'npc' ? bt(ICO.fala, 'Conversar', `Falar com ${esc(com(NPCS[perto.i]))}`) : perto.tipo === 'lugar' ? bt(ICO.brilho, 'Cantinho', esc(LUGARES[perto.i].nome))
+    : fase === FASES.length - 1 ? (cap >= CAPITULOS.length ? bt(ICO.castelo, 'Portão do castelo', 'Entrar') : bt(ICO.cadeado, 'Portão trancado', `Faltam ${CAPITULOS.length - Math.max(cap, 0)} pedaços`))
+    : cap > ultimoCap(fase) ? bt(ICO.porta, 'Seguir viagem', esc(FASES[fase + 1].nome)) : bt(ICO.cadeado, 'Caminho fechado', `Fale com ${esc(com(NPCS[cap]))}`);
 }
 function agir() { if (!perto || pausado()) return; perto.tipo === 'npc' ? falarCom(perto.i) : perto.tipo === 'lugar' ? abrirLugar(LUGARES[perto.i]) : irAoPortao(); }
 acaoEl.onclick = agir;
@@ -1929,7 +1952,7 @@ function capituloCompleto() {
   cap++; xp += 100; salvar(); fanfarra(); confete();
   const ultimo = cap >= CAPITULOS.length;
   view(`<p class="kicker">Pedaço ${i + 1} de ${CAPITULOS.length} encontrado!</p><div class="reward"><span class="reward-emo">${CAPITULOS[i].emo}</span></div>
-    <p class="pedaco">“${CARTA[i]}”</p><div><span class="xp">+100 XP</span>${lvl() > antes ? `<span class="xp">⬆ Nível ${lvl()}!</span>` : ''}</div>
+    <p class="pedaco">“${CARTA[i]}”</p><div><span class="xp">+100 XP</span>${lvl() > antes ? `<span class="xp">${ICO.subir} Nível ${lvl()}!</span>` : ''}</div>
     <button class="primary">${ultimo ? 'A carta está completa! Ir ao castelo' : 'Guardar na mochila'}</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`, true);
   canal(`📜 <b>${esc(NPCS[i].nome)}</b> entregou o pedaço ${i + 1} da carta para <b>${ELA}</b>!`, 'sis');
   const voltar = () => { fecharPainel(); voar(i); aviso(ultimo ? 'O caminho para o castelo se abriu! ✨' : NPCS[cap].fase === fase ? `Agora fale com ${com(NPCS[cap])}!` : `✨ O caminho para ${FASES[fase + 1].nome} se abriu!`);
@@ -1987,12 +2010,14 @@ const JOGOS = {
     const molde = MOLDES[Math.random() * MOLDES.length | 0], [muro, junta] = MUROS[Math.random() * MUROS.length | 0];
     const CORES = embaralhar(['#ff5fa2', '#5fd3ff', '#ffe08a', '#8ff0b4', '#c77dff', '#ff9f43']).slice(0, 5);
     const META = 80, TEMPO = 40;
-    let cor = 0, pintando = false, feito = false, tempo = TEMPO, tinta = 100, sacudidas = 0;
+    let cor = 0, pintando = false, feito = false, tempo = TEMPO, tinta = 100, sacudidas = 0, metaOk = false;
     view(`<p class="kicker">⏱ <span id="tmp">${tempo}</span>s · <span id="pct">0</span>% de ${META}%</p><h2>Grafite o muro!</h2>
       <canvas class="petalas" width="320" height="240" style="aspect-ratio:4/3;touch-action:none" aria-label="Passe o dedo por cima do molde para pintar"></canvas>
+      <button class="primary" id="assinar" hidden>${ICO.pincel} Assinar a obra <b>★☆☆</b></button>
       <div class="lata"><span aria-hidden="true">🥫</span><div class="bar"><i id="tinta" style="width:100%"></i></div><button class="ghost" id="sacudir">Sacudir a lata</button></div>
       <div class="cores" role="group" aria-label="Cor da lata">${CORES.map((c, i) => `<button data-v="${i}" class="${i ? '' : 'on'}" style="--c:${c}" aria-label="Cor ${i + 1}" aria-pressed="${!i}"></button>`).join('')}</div>
       <p class="note" id="msg" role="status">Pinte por cima do molde antes do tempo acabar. A tinta acabou? Sacuda a lata!</p>`, topoJogo());
+    const btAss = app.querySelector('#assinar');
     const cv = app.querySelector('canvas'), g = cv.getContext('2d'), msg = app.querySelector('#msg'), barra = app.querySelector('#tinta'), btS = app.querySelector('#sacudir');
     if (MURO.complete && MURO.naturalWidth) { const vira = Math.random() < .5; g.save(); if (vira) { g.translate(320, 0); g.scale(-1, 1); } g.drawImage(MURO, 0, 0, 320, 240); g.restore(); }  // muro pintado (Flow)
     else { g.fillStyle = muro; g.fillRect(0, 0, 320, 240); g.strokeStyle = junta; g.lineWidth = 2;  // reserva: muro de tijolos desenhado
@@ -2030,14 +2055,22 @@ const JOGOS = {
       if (!dentro && tinta > 0) msg.textContent = 'Fora do molde gasta tinta! Capricha no traço 🎯';
       alvos.forEach(a => { if (!a.ok && Math.hypot(a.x - x, a.y - y) < 15) a.ok = true; });
       const pct = Math.round(alvos.filter(a => a.ok).length / alvos.length * 100); app.querySelector('#pct').textContent = pct;
-      if (pct >= META) { feito = true; pararJogo(); const est = tempo > TEMPO * .5 ? 3 : tempo > TEMPO * .25 ? 2 : 1;
-        msg.textContent = `Obra-prima! ${'⭐'.repeat(est)} Assinada: ${molde.t && molde.t !== '30' && molde.t !== 'V♥L' ? molde.t : 'ROS'} ✍️`; plim(); confete(); depois(1300, fim); }
+      if (pct >= META && !metaOk) { metaOk = true; plim();
+        msg.textContent = 'Meta batida! O relógio parou: continua caprichando e assina quando quiser.';
+        btAss.hidden = false; app.querySelector('#tmp').parentElement.classList.add('ok'); }
+      if (metaOk) btAss.querySelector('b').textContent = pct >= 95 ? '★★★' : pct >= 88 ? '★★☆' : '★☆☆';
     };
     cv.addEventListener('pointerdown', e => { pintando = true; cv.setPointerCapture(e.pointerId); pintar(e); });
     cv.addEventListener('pointermove', e => { if (pintando) pintar(e); });
     cv.addEventListener('pointerup', () => { pintando = false; });
+    btAss.onclick = () => {
+      if (feito) return; feito = true; pararJogo();
+      const nome = molde.t && molde.t !== '30' && molde.t !== 'V♥L' ? molde.t : 'ROS';
+      g.save(); g.font = 'italic 900 22px "Alegreya", Georgia, serif'; g.fillStyle = '#fff'; g.strokeStyle = '#0008'; g.lineWidth = 3; g.textAlign = 'right'; g.strokeText(`${nome} & ${ELA}`, 310, 228); g.fillText(`${nome} & ${ELA}`, 310, 228); g.restore();
+      msg.textContent = `Obra assinada: ${nome} & ${ELA} ✍️`; btAss.disabled = true; plim(); confete(); depois(1800, fim);
+    };
     timers.push(setInterval(() => {
-      if (feito) return;
+      if (feito || metaOk) return;
       tempo--; app.querySelector('#tmp').textContent = tempo;
       if (tempo <= 0) { feito = true; pararJogo(); msg.innerHTML = 'O tempo acabou! O Randerson tem outro muro pra você.<br><button class="primary" id="denovo">Pintar outro muro</button>'; app.querySelector('#denovo').onclick = () => JOGOS.grafite(fim); }
     }, 1000));
@@ -2084,7 +2117,7 @@ const JOGOS = {
   penaltis(fim) {
     let gols = 0, chutes = 0, etapa = 0, mx = 50, pw = 0, t0 = performance.now(), vel = 2.4, fi = 0, vento = 0;
     const sortear = () => { vel = 1.9 + Math.random() * 1.6; fi = Math.random() * 6; vento = [-2, -1, 0, 0, 1, 2][Math.random() * 6 | 0];
-      const v = app.querySelector('#vento'); if (v) v.textContent = vento ? `💨 Vento ${vento < 0 ? '←'.repeat(-vento) : '→'.repeat(vento)}` : '💨 Sem vento'; };
+      const v = app.querySelector('#vento'); if (v) v.innerHTML = vento ? `Vento ${vento < 0 ? ICO.esq.repeat(-vento) : ICO.dir.repeat(vento)}` : 'Sem vento'; };
     view(`<p class="kicker">Gols: <span id="gols">0</span>/3 · Chutes: <span id="chutes">0</span>/5</p><h2>Bate o pênalti!</h2>
       <div class="campo"><span class="vento" id="vento"></span><div class="gol"></div><img class="goleiro" src="img/goleiro-henrique.webp" alt="Henrique no gol"><i class="mira" aria-hidden="true"></i><i class="bola">⚽</i>
         <div class="forca-bar" aria-hidden="true"><i></i></div><div class="juizo" id="juizo" aria-live="polite"></div></div>
@@ -2314,7 +2347,7 @@ const JOGOS = {
       let prog = 0, lado = null, tempo = 15, acabou = false;
       view(`<p class="kicker">⏱ <span id="tmp">${tempo}</span>s</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
         <div class="lago"><span class="barco" id="barco">🛶</span><i class="boia">🌸</i></div>
-        <div class="actions remos"><button class="ghost" data-v="e">⬅️ Remo</button><button class="ghost" data-v="d">Remo ➡️</button></div><p class="note" id="msg" role="status"></p>`, topo);
+        <div class="actions remos"><button class="ghost" data-v="e">${ICO.esq} Remo</button><button class="ghost" data-v="d">Remo ${ICO.dir}</button></div><p class="note" id="msg" role="status"></p>`, topo);
       const barco = app.querySelector('#barco'), msg = app.querySelector('#msg');
       on('.remos button', v => {
         if (acabou) return;
@@ -2333,7 +2366,7 @@ const JOGOS = {
       const quadroT = () => {
         const [c, frase] = CENAS[k];
         view(`<p class="kicker">🎬 ${esc(l.t)} · cena ${k + 1} de ${CENAS.length}</p><div class="trailer" style="background-image:url(img/cenas/${c}.webp)"><p>${esc(frase)}</p></div>
-          <button class="primary" id="prox">${k + 1 < CENAS.length ? 'Próxima cena ▶' : 'Fim do trailer 🍿'}</button>`, topo);
+          <button class="primary" id="prox">${k + 1 < CENAS.length ? `Próxima cena ${ICO.play}` : 'Fim do trailer 🍿'}</button>`, topo);
         app.querySelector('#prox').onclick = () => (++k < CENAS.length ? quadroT() : fecho(l.premio));
       };
       view(`<p class="kicker">${esc(l.nome)}</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p><button class="primary" id="ver">🍿 Assistir ao trailer</button>`, topo);
@@ -2509,7 +2542,7 @@ const JOGOS = {
     pararMusica();
     const faixa = o.m || FESTA[Math.random() * FESTA.length | 0];
     view(`<p class="kicker">${o.show ? '🎸 No palco' : '🎶 Tocando na festa'}: ${esc(faixa)}</p><h2>${o.show ? 'O Show do Cayo!' : 'Pista de dança!'}</h2>
-      ${o.v ? `<div class="show-yt" style="background-image:url(https://i.ytimg.com/vi/${o.v}/hqdefault.jpg)"><div id="ytshow"></div></div><button class="primary" id="tocar" hidden>▶ Toque para começar o show</button>` : ''}
+      ${o.v ? `<div class="show-yt" style="background-image:url(https://i.ytimg.com/vi/${o.v}/hqdefault.jpg)"><div id="ytshow"></div></div><button class="primary" id="tocar" hidden>${ICO.play} Toque para começar o show</button>` : ''}
       <div class="pista" style="grid-template-columns:repeat(${NF}, 1fr)"><i class="luz"></i>${[...Array(NF).keys()].map(f => `<div class="faixa-n" data-f="${f}"><button class="bt-d" data-f="${f}" style="background:${CORES[f]}66" aria-label="Faixa ${f + 1}">${ROT[f]}</button></div>`).join('')}<i class="linha"></i><div class="juizo" aria-live="polite"></div><b class="combo" aria-hidden="true"></b></div>
       <p class="note" id="msg">${o.v ? 'Toque junto com a música! ✌️' : 'A batida é da vila; a música, na nossa memória. 😉'}</p>`, o.show ? topoJogo() : topoLivre('💃'));
     app.querySelector('.card').classList.add('ritmo');
@@ -2560,7 +2593,7 @@ const JOGOS = {
       const subiu = ganharXp(Math.max(10, Math.round(pct / 2)));
       fim(pct);
       view(`<p class="kicker">Fim da música!</p><h2>${pct >= 70 ? 'Rainha da pista! 👑' : pct >= 50 ? 'Arrasou na pista! 💃' : 'A pista é sua, é só treinar! 🕺'}</h2>
-        <div class="xp">${acertos}/${notas.length} passos · ${pct}%</div><div class="xp">Maior combo: ${maior}</div><div class="xp">+${Math.max(10, Math.round(pct / 2))} XP${subiu ? ` · ⬆ Nível ${lvl()}!` : ''}</div>
+        <div class="xp">${acertos}/${notas.length} passos · ${pct}%</div><div class="xp">Maior combo: ${maior}</div><div class="xp">+${Math.max(10, Math.round(pct / 2))} XP${subiu ? ` · ${ICO.subir} Nível ${lvl()}!` : ''}</div>
         <div class="actions"><button class="primary" id="denovo">Dançar de novo</button><button class="ghost" id="sair">Voltar à vila</button></div>`, topoLivre(pct >= 70 ? '👑' : '💃'), true);
       if (pct >= 50) { fanfarra(); confete(); }
       app.querySelector('#denovo').onclick = () => JOGOS.danca(fim);
@@ -2634,7 +2667,7 @@ function final() {
         <ul class="vales">${FINAL.vales.map(v => `<li>${v}</li>`).join('')}</ul>
         <p class="despedida">${FINAL.despedida}</p>
         <div class="epilogo"><h3>Epílogo</h3><p>${FINAL.epilogo}</p></div>
-        <div class="creditos"><h3>Os moradores desta aventura</h3><ul class="elenco">${CREDITOS.map(([a, b, im], k) => `<li style="animation-delay:${k * .12}s"><img src="img/${im}.webp" alt=""><b>${esc(b)}</b><small>${esc(a)}</small></li>`).join('')}</ul><p class="creditos-fim">nada acontece por acaso</p></div>
+        <div class="creditos"><h3>Os moradores desta aventura</h3><ul class="elenco">${CREDITOS.map(([a, b, im], k) => `<li style="animation-delay:${k * .12}s"><span class="fotos">${im.split(',').map(x => `<img src="img/${x}.webp" alt="">`).join('')}</span><b>${esc(b)}</b><small>${esc(a)}</small></li>`).join('')}</ul><p class="creditos-fim">nada acontece por acaso</p></div>
         <div class="actions"><button class="primary" id="vila-de-novo">Voltar à vila</button><button class="ghost" id="recomecar">Jogar a aventura de novo</button></div>
       </div>
       ${reduz ? '' : Array.from({ length: 16 }, () => `<i class="coracao" style="left:${Math.random() * 100}%;animation-delay:${Math.random() * 6}s;animation-duration:${5 + Math.random() * 4}s">${Math.random() < .5 ? '❤️' : '💛'}</i>`).join('')}`;

@@ -10,7 +10,7 @@ Nasceu como cópia da [Jornada da Aniversariante](https://github.com/lucasjunior
 
 Tudo o que aparece na história fica no topo do `<script>` de `public/index.html`, no bloco **ROTEIRO**: prólogo, carta (`CARTA`), falas dos capítulos (`CAPITULOS`), palavras da forca (`FORCA`), versículos (`VERSOS`), piadas (`PIADAS`), enigmas do castelo (`ENIGMAS_POOL`), músicas (`MUSICAS`, `SHOW`, `TRILHA`) e o final (`FINAL`, com os vales).
 
-A jornada é um reino só, atravessado num dia: cada fase tem a sua hora (`FASES[].hora`, do amanhecer na muralha à noite estrelada no castelo) e uma chegada com o rastro do escudeiro (`CHEGADA`). Os 9 cantinhos têm 9 brincadeiras diferentes (mira, toque, arremesso, roleta, estrelas, pegar, trailer, raspadinha e remar).
+A jornada é um reino só, atravessado num dia: cada fase tem a sua hora (`FASES[].hora`, do amanhecer na muralha à noite estrelada no castelo) e uma chegada com o rastro do escudeiro (`CHEGADA`). Nenhuma brincadeira se repete no jogo inteiro: os 9 cantinhos são mira (estrebaria), potes de tinta, peixinhos da fonte, roleta, estrelas, ponto da pipoca, trailer, raspadinha e remar; o bolo da Gabriela é de empilhar camadas e a galeria do castelo é de ligar frase e retrato. O Snow busca a sandália.
 
 | Fase | Mapa | Quem | Minijogo |
 | --- | --- | --- | --- |

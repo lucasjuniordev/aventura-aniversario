@@ -245,13 +245,7 @@
   .relogio { display:block; width:min(240px, 72%); margin:4px auto 16px; cursor:pointer; filter:drop-shadow(0 6px 10px #0004); }
 
   /* bolo: ingredientes que aparecem */
-  .bolo-barra { margin:0 auto 14px; max-width:320px; }
-  .buracos { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; max-width:330px; margin:0 auto 10px; }
-  .buraco { aspect-ratio:1; border-radius:50%; border:3px solid #9a6a1f; font-size:clamp(30px, 11vw, 46px); line-height:1; display:grid; place-items:center; cursor:pointer;
     background:radial-gradient(circle at 50% 60%, #3a2414 0%, #5a3820 55%, #8b6532 100%); box-shadow:inset 0 6px 12px #0009; }
-  .buraco:not(:empty) { animation:pop .25s ease; }
-  .buraco.pegou { background:radial-gradient(circle, #ffe79a, var(--gold)); }
-  .buraco.errado { animation:tremer .35s; background:radial-gradient(circle, #f3a0a8, #a8323f); }
 
   /* memória */
   .memoria { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; max-width:380px; margin:0 auto 8px; }
@@ -615,7 +609,6 @@
   .quebra.pronto .peca::after { display:none; }
   /* gemas sem ficar marrom em repouso; bolo e pétalas */
   .gema { filter:brightness(.85) saturate(.9); }
-  .bolo-barra { height:12px; background:#5a382026; }
   .legenda { display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:8px 0 0; }
   .legenda span { padding:3px 10px; border-radius:999px; font:700 14px 'Alegreya Sans', sans-serif; color:var(--ink); background:#fff8e6; border:2px solid #d9bf8a; }
   .carta-mem .emo-carta { font-size:clamp(28px, 9vw, 44px); line-height:1; opacity:0; transition:opacity .2s; }
@@ -820,8 +813,6 @@
   .mira-barra { position:relative; height:34px; margin:14px auto 16px; max-width:320px; border-radius:999px; background:linear-gradient(#5a3a1c, #3a2410); border:3px solid var(--gold3); box-shadow:inset 0 3px 8px #000a; }
   .mira-barra .zona { position:absolute; top:3px; bottom:3px; border-radius:999px; background:linear-gradient(#fff2bf, #f0c45c); box-shadow:0 0 12px #ffd36e; }
   .mira-barra .seta { position:absolute; top:-10px; bottom:-10px; width:6px; translate:-50% 0; border-radius:3px; background:#fff; box-shadow:0 0 0 2px #a8323f, 0 0 10px #fff; }
-  .campo-toque { position:relative; height:min(42vh, 300px); margin:8px -4px; border-radius:14px; overflow:hidden; background:linear-gradient(#fff8e6, #f3e2bf); border:2px solid var(--gold3); box-shadow:inset 0 0 14px #0002; }
-  .item-toque { position:absolute; translate:-50% -50%; border:0; background:none; font-size:36px; line-height:1; padding:6px; cursor:pointer; animation:pop .2s ease; touch-action:manipulation; }
   .roleta-caixa { position:relative; width:240px; height:240px; margin:10px auto 14px; }
   .roleta { width:100%; height:100%; border-radius:50%; border:6px solid var(--gold); box-shadow:0 0 0 4px var(--wood), 0 10px 20px #0007; transition:transform 4s cubic-bezier(.15,.85,.2,1); position:relative; }
   .roleta span { position:absolute; left:50%; top:50%; width:0; height:50%; transform-origin:0 0; }
@@ -916,12 +907,6 @@
   .nota:not(.flor-m) span, .nota .ico-img { width:100%; height:100%; }
   .nota:not(.flor-m)::before { inset:6%; border-radius:50%; }
   /* cantinhos novos */
-  .arremesso { position:relative; height:210px; margin:10px auto; max-width:320px; border-radius:16px; background:linear-gradient(#bfe6ff, #7cc4e8 60%, #9fd37a 60%); overflow:hidden; box-shadow:inset 0 0 0 3px #fff8; }
-  .arr-alvo { position:absolute; width:64px; height:64px; translate:-50% 50%; transition:left .4s, bottom .4s; }
-  .arr-alvo .ico-img { width:100%; height:100%; }
-  .arr-moeda { position:absolute; font-size:26px; translate:-50% 0; transition:bottom .6s cubic-bezier(.2,.9,.3,1), scale .6s; filter:drop-shadow(0 2px 2px #0006); }
-  .arr-forca { position:absolute; right:10px; top:12px; bottom:12px; width:14px; border-radius:8px; background:#0003; border:2px solid #fff; overflow:hidden; display:flex; align-items:flex-end; }
-  .arr-forca i { display:block; width:100%; height:0; background:linear-gradient(#ff6b6b, #ffd36b, #6bd38a); }
   .ceu-estrelas { margin:10px auto; max-width:300px; aspect-ratio:1; border-radius:16px; background:radial-gradient(circle at 50% 30%, #3b3170, #15122e); box-shadow:inset 0 0 0 3px #ffffff22; }
   .ceu-estrelas svg { width:100%; height:100%; display:block; }
   .ceu-estrelas .falsa { fill:#fff8; }
@@ -930,10 +915,36 @@
   .ceu-estrelas .estrela.ok .alvo { fill:#ffd36b; r:4; }
   #linha { fill:none; stroke:#ffd36b; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 2px #ffd36b); }
   #desenho { fill:#ff6b8b; opacity:0; transition:opacity 1s; } .ceu-estrelas .pronto #desenho, svg.pronto #desenho { opacity:.55; }
-  .campo-pegar { position:relative; height:240px; margin:10px auto; max-width:320px; border-radius:16px; overflow:hidden; background:linear-gradient(#ffe7c2, #ffc98a); box-shadow:inset 0 0 0 3px #fff8; }
-  .saquinho .ico-img { width:100%; height:100%; }
-  .campo-pegar .cai { position:absolute; font-size:24px; translate:-50% -50%; pointer-events:none; }
-  .saquinho { position:absolute; left:50%; bottom:3%; width:58px; height:58px; font-size:38px; translate:-50% 0; pointer-events:none; filter:drop-shadow(0 3px 2px #0005); }
+  /* brincadeiras novas: potes, peixinhos, ponto da pipoca, bolo e galeria */
+  .potes-campo { max-width:330px; margin:8px auto; }
+  .pt-cavs { display:flex; justify-content:space-around; gap:8px; margin-bottom:18px; }
+  .cav { width:30%; aspect-ratio:3/4; border-radius:8px; background:linear-gradient(#fffaf0, #f3e6cc); border:4px solid #9a6a1f; position:relative; display:grid; place-items:end center; padding-bottom:6px; transition:scale .2s; }
+  .cav i { position:absolute; inset:14% 14% 30%; border-radius:6px; background:radial-gradient(circle at 40% 40%, var(--c), color-mix(in srgb, var(--c), #000 25%)); opacity:.85; }
+  .cav span { font:800 13px "Alegreya Sans", sans-serif; color:#6b4a14; text-transform:uppercase; }
+  .cav::after { content:''; position:absolute; bottom:-14px; left:20%; right:20%; height:12px; border-left:4px solid #9a6a1f; border-right:4px solid #9a6a1f; }
+  .cav.pinta { scale:1.08; }
+  .potes { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  .pote { width:52px; height:58px; border-radius:10px 10px 16px 16px; border:3px solid #fff; background:linear-gradient(#ffffff66, transparent 40%), var(--c); box-shadow:0 4px 0 #0003; touch-action:none; cursor:grab; position:relative; }
+  .pote::before { content:''; position:absolute; top:-9px; left:6px; right:6px; height:9px; border-radius:4px; background:#c9c2b8; }
+  .pote.pega { z-index:5; scale:1.12; cursor:grabbing; } .pote.sel { outline:3px solid var(--gold); outline-offset:3px; } .pote.errado { animation:tremer .3s; }
+  .fonte-agua { position:relative; height:220px; max-width:320px; margin:10px auto; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 50% 45%, #9fe3ff, #3c9fd6 70%, #2a78a8); border:8px solid #cfc6b8; box-shadow:inset 0 0 30px #0004; }
+  .peixe { position:absolute; font-size:28px; translate:-50% -50%; animation:nadar linear forwards; }
+  @keyframes nadar { from { left:var(--de); } to { left:var(--ate); } }
+  .answers.quatro { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:8px; }
+  .ponto-campo { position:relative; display:flex; align-items:flex-end; justify-content:center; gap:18px; height:230px; max-width:320px; margin:10px auto; padding:10px; border-radius:16px; background:linear-gradient(#ffe7c2, #ffc98a); overflow:hidden; }
+  .termo { position:relative; width:30px; height:100%; border-radius:16px; background:linear-gradient(#ff5a4f, #ffd36b 55%, #8ad4ff); border:3px solid #fff; }
+  .zona-v { position:absolute; left:-4px; right:-4px; height:24%; border-radius:8px; background:#5fd08aaa; border:2px solid #fff; }
+  .agulha { position:absolute; left:-10px; right:-10px; height:5px; translate:0 50%; border-radius:3px; background:#3a2208; box-shadow:0 0 0 2px #fff; }
+  .panela { width:120px; height:120px; } .panela .ico-img { width:100%; height:100%; } .panela.pulando { animation:tremer .25s infinite; }
+  .ponto-prog { position:absolute; left:12px; right:12px; top:10px; height:10px; border-radius:6px; background:#0002; overflow:hidden; } .ponto-prog i { display:block; height:100%; width:0; background:linear-gradient(90deg, #ffd36b, #ff8a3d); }
+  .pula { position:absolute; bottom:120px; font-size:22px; animation:pular .9s ease-out forwards; pointer-events:none; }
+  @keyframes pular { to { translate:0 -90px; opacity:0; rotate:200deg; } }
+  .bolo-cv { display:block; margin:8px auto; width:min(100%, 300px); height:auto; border-radius:16px; touch-action:none; }
+  .ligar { display:grid; gap:12px; max-width:360px; margin:8px auto; }
+  .ligar-frases { display:grid; gap:8px; } .frase { text-align:left; padding:10px 12px; border-radius:12px; border:2px solid #e0cfa6; background:#fffaf0; font:italic 500 15px/1.35 Alegreya, Georgia, serif; color:#3a2a10; }
+  .frase.sel { border-color:var(--gold); box-shadow:0 0 0 3px #ffd36b88; } .frase.certo { border-color:#5fb07a; background:#eefaf1; } .frase small { display:block; font:700 12px "Alegreya Sans", sans-serif; color:#2f7a4a; margin-top:4px; font-style:normal; }
+  .ligar-rostos { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; } .rosto { display:grid; justify-items:center; gap:2px; padding:6px 2px; border-radius:12px; border:2px solid #e0cfa6; background:#fff; font:700 11px "Alegreya Sans", sans-serif; }
+  .rosto img { height:54px; width:auto; } .rosto.certo { border-color:#5fb07a; opacity:.55; } .rosto.errado { animation:tremer .3s; border-color:#d9534f; }
 </style>
 </head>
 <body>
@@ -1146,14 +1157,14 @@ const FRASES = {
   'Cayo': ['Arauto oficial do castelo, às ordens! 😎', 'Bora fazer um show? ✌️', 'Que show, hein? 🎸', 'Atenção, reino: hoje é dia de festa!'],
   'Isabela': ['Eu e a Manu amamos flores! 🌷', 'Joga memória comigo, tia?', 'Feliz aniversário! 💐'],
   'Theo': ['Títia! 🥰', 'Amo também! ❤️', 'Títia!', 'Hihihi! 😄'],
-  'Snow': ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*traz a bolinha* 🎾'],
+  'Snow': ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*traz a sandália na boca* 🩴'],
   'Manu': ['Oi, tia! 👋', 'Feliz aniversário! 🎈', 'Eu e a Isabela somos as floristas! 🌼'],
   'Rebeca': ['Olha as minhas flores! 🌸', 'Tia, você é uma princesa!', 'Lalalá! 🎶'],
   'Anna Isabel': ['Guardei as lembranças do casamento! 💜', 'Feliz aniversário, tia!', 'Joga memória comigo?'],
   'Gabriela': ['Alguém falou em bolo? 🍰', 'Hoje é dia de festa!', 'Tia, você está linda!'],
   'Sthefany': ['Bora fazer chover pétalas? 🌸', 'Feliz aniversário, tia! 🎉', 'Você tá linda hoje!'],
 };
-const DICAS = ['💡 Há 16 notas musicais escondidas pela vila: cada uma é uma canção da família.', '💡 Toque no Theo para brincar de esconde-esconde.', '💡 Toque no Snow para jogar a bolinha.', '💡 A Gabi, a Sthefany e a Anna Isabel têm um desafio extra pra você: procure o ! nelas.', '💡 Na Vila, a pipoqueira e os outros cantinhos têm surpresas.', '💡 O botão ❤️ manda um coração pra quem estiver perto.'];
+const DICAS = ['💡 Há 16 notas musicais escondidas pela vila: cada uma é uma canção da família.', '💡 Toque no Theo para brincar de esconde-esconde.', '💡 Toque no Snow e jogue a sandália: é a brincadeira preferida dele.', '💡 A Gabi, a Sthefany e a Anna Isabel têm um desafio extra pra você: procure o ! nelas.', '💡 Na Vila, a pipoqueira e os outros cantinhos têm surpresas.', '💡 O botão ❤️ manda um coração pra quem estiver perto.'];
 // conquistas (aparecem no diário 📖)
 const CONQUISTAS = [
   { id: 'passos', ic: '👣', t: 'Primeiros passos', d: 'Entrou na vila' },
@@ -1161,7 +1172,7 @@ const CONQUISTAS = [
   { id: 'nota1', ic: '🎵', t: 'Primeira canção', d: 'Achou uma nota musical' },
   { id: 'notas', ic: '🎼', t: 'Todas as canções', d: 'Achou as 16 notas do reino' },
   { id: 'theo', ic: '🙈', t: 'Achei o Theo!', d: 'Venceu o esconde-esconde' },
-  { id: 'snow', ic: '🎾', t: 'Melhor amiga do Snow', d: 'Jogou a bolinha 3 vezes' },
+  { id: 'snow', ic: '🩴', t: 'Melhor amiga do Snow', d: 'Jogou a sandália 3 vezes' },
   { id: 'petalas', ic: '🌸', t: 'Chuva de pétalas', d: 'Fez a chuva de pétalas com a Sthefany' },
   { id: 'flores', ic: '💐', t: 'Memória das flores', d: 'Jogou a memória das lembranças com a Anna Isabel' },
   { id: 'abracos', ic: '🤗', t: 'Abraço coletivo', d: 'Mandou corações e fez carinho na família e nos bichos' },
@@ -1174,7 +1185,7 @@ const MISSOES = [
   { quem: 'Sthefany', tipo: 'jogo', cena: 'jardim', jogo: f => JOGOS.petalas(f), conq: 'petalas',
     pedido: 'Tia! Bora fazer uma chuva de pétalas pra você? Pega com a cesta as pétalas e os corações, e foge das abelhas! 🌸', fim: 'Que lindo, tia! Rainha das pétalas! 🌸👑' },
   { quem: 'Gabriela', tipo: 'jogo', cena: 'cozinha', jogo: f => JOGOS.bolo(f), conq: null,
-    pedido: 'Tia, aniversário sem bolo não existe! Me ajuda? Pega os ingredientes e deixa a cebola, a pimenta e o alho de fora! 🍰', fim: 'Que bolo lindo, tia! Vou guardar o primeiro pedaço pra você! 🍰💕' },
+    pedido: 'Tia, aniversário sem bolo não existe! Me ajuda a empilhar as camadas? Toque na hora certa pra cada uma cair bem em cima da outra! 🍰', fim: 'Que bolo lindo, tia! Vou guardar o primeiro pedaço pra você! 🍰💕' },
   { quem: 'Anna Isabel', tipo: 'jogo', cena: 'galeria', jogo: f => JOGOS.memoria(f, PARES, topoLivre('💜')), conq: 'flores',
     pedido: 'Tia! Eu guardei as lembranças do casamento, mas embaralhei tudo 🙈. Me ajuda a achar os pares?', fim: 'Achou tudo! Essas lembranças são minhas preferidas 💜' },
 ];
@@ -1192,8 +1203,8 @@ const ENIGMAS_POOL = [
 const ENIGMA_FINAL = { p: 'A porta só abre com a frase de vocês dois: “Até o infinito e...”', o: ['amém', 'além', 'depois'], c: 0 };
 const SALAS = [
   { cena: 'salao', t: 'O Salão de Entrada', d: 'Uma porta enorme com um cadeado de coração. Para abrir, só respondendo aos enigmas.', jogo: fim => JOGOS.charadas(fim, 0, [...embaralhar(ENIGMAS_POOL).slice(0, 2), ENIGMA_FINAL], 'Enigma') },
-  { cena: 'escada', t: 'A Grande Escadaria', d: 'O escudeiro está lá em cima! Suba pulando as velas, os vasos e... as bolinhas que o Snow espalhou pela escada.', jogo: fim => JOGOS.escada(fim) },
-  { cena: 'galeria', t: 'A Galeria da Família', d: 'Os quadros da galeria estão sem nome. Descubra quem disse cada frase e a última porta se abre.', jogo: fim => JOGOS.quemDisse(fim) },
+  { cena: 'escada', t: 'A Grande Escadaria', d: 'O escudeiro está lá em cima! Suba pulando as velas, os vasos e... as sandálias que o Snow espalhou pela escada.', jogo: fim => JOGOS.escada(fim) },
+  { cena: 'galeria', t: 'A Galeria da Família', d: 'Os quadros da galeria estão sem nome. Ligue cada frase a quem disse e a última porta se abre.', jogo: fim => JOGOS.quemDisse(fim) },
 ];
 // a festa da vila: na pista, a batida é da vila; os nomes são músicas que a família ama
 const FESTA = ["I'm a Believer", "Don't Stop Believin'", "Summer Of '69", 'Vejo Enfim a Luz Brilhar', 'Sentimentos São', 'Heaven'];
@@ -1361,7 +1372,7 @@ const com = n => (n.a ? `${n.a} ${n.nome}` : n.nome);
 // quem anda sozinho pela vila (h = altura em % da altura do mapa; casa = onde passeia)
 const BICHOS = [
   { img: 'amb-theo', nome: 'Theo', fase: 1, h: 5.6, casa: { x: 56, y: 64 }, raio: 9, vel: .09, diz: ['Títia! 🥰', 'Amo também! ❤️'] },
-  { img: 'amb-snow', nome: 'Snow', fase: 7, h: 5.4, casa: { x: 46, y: 66 }, raio: 12, vel: .13, diz: ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*pede carinho*'] },
+  { img: 'amb-snow', nome: 'Snow', fase: 7, h: 5.4, casa: { x: 66, y: 76 }, raio: 12, vel: .13, diz: ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*pede carinho*'] },
   { img: 'amb-snow', nome: 'Snow', fase: 8, h: 5.4, casa: { x: 60, y: 62 }, raio: 6, vel: .12, diz: ['Au au! ❤️', '*fica de guarda com o Cayo* 🐾', '*abana o rabo*'] },
   { img: 'amb-manu', nome: 'Manu', fase: 4, h: 6.2, casa: { x: 46, y: 54 }, raio: 5, vel: .07, diz: ['Oi, tia! 👋'] },
   { img: 'amb-rebeca', nome: 'Rebeca', fase: 2, h: 5.8, casa: { x: 44, y: 64 }, raio: 6, vel: .07, diz: ['Olha as minhas flores! 🌸'] },
@@ -1406,11 +1417,11 @@ const ESCONDERIJOS = [[30, 73], [73, 70], [74, 42], [12, 58], [50, 90], [90, 66]
 const LUGARES = [
   // cantinhos: cada um tem uma brincadeirinha e dá uma lembrança (que fica no diário)
   { id: 'rancho', nome: 'Estrebaria', ic: '🤠', x: 64, y: 45, fase: 0, cena: 'fogueira', tipo: 'mira', t: 'Laçar o chapéu!', d: 'O chapéu do cavalariço ficou pendurado na cerca da estrebaria. Jogue o laço quando a corda passar na faixa dourada!', bt: '🪢 Jogar o laço', premio: ['🤠', 'Chapéu da estrebaria'], txt: 'Laçou! O Randerson jura que o chapéu ficou melhor em você. 🤠' },
-  { id: 'cavalete', nome: 'Poça de tinta', ic: '🎨', x: 62, y: 72, fase: 1, cena: 'atelie', tipo: 'toque', t: 'As pegadinhas do Theo', d: 'O Theo pisou na tinta e saiu correndo pelo bosque! Toque nas pegadinhas antes que elas sequem.', item: '🐾', meta: 8, tempo: 12, premio: ['🖌️', 'Pincel da Rad'], txt: 'Achou todas! A Rad te deu um pincel de lembrança. 🎨' },
-  { id: 'fonte', nome: 'Fonte dos desejos', ic: '⛲', x: 34, y: 76, fase: 2, cena: 'jardim', tipo: 'arremesso', t: 'A fonte dos desejos', d: 'Segure o botão para encher a força e solte na hora certa: a moedinha tem que cair dentro da fonte, que muda de lugar. Acerte 2!', premio: ['🪙', 'Moedinha da fonte'], txt: 'Plim! Caiu bem no meio. Mais do que um desejo, fica um agradecimento: obrigada, Deus, por mais um ano. 🙏' },
+  { id: 'cavalete', nome: 'Potes de tinta', ic: '🎨', x: 62, y: 72, fase: 1, cena: 'atelie', tipo: 'potes', t: 'As tintas da Rad', d: 'O Theo misturou os potes de tinta da Rad! Leve cada pote até o cavalete da mesma cor, antes que a tinta seque.', premio: ['🖌️', 'Pincel da Rad'], txt: 'Tudo no lugar! A Rad te deu um pincel de lembrança. 🎨' },
+  { id: 'fonte', nome: 'Fonte dos desejos', ic: '⛲', x: 34, y: 76, fase: 2, cena: 'jardim', tipo: 'peixes', t: 'Os peixinhos dos desejos', d: 'Na fonte dos desejos, cada peixinho amarelinho guarda um desejo. Conte quantos 🐠 amarelinhos passam nadando (os 🐟 azuis não contam). Acerte 2 rodadas!', premio: ['🪙', 'Moedinha da fonte'], txt: 'Plim! Você jogou a moedinha. Mais do que um desejo, fica um agradecimento: obrigada, Deus, por mais um ano. 🙏' },
   { id: 'barraca', nome: 'Barraca da feira', ic: '🛍️', x: 64, y: 82, fase: 3, cena: 'futebol', tipo: 'roleta', t: 'A roleta da barraquinha', d: 'Gire a roleta e veja o que você ganha!', premios: [['❤️', 'Chaveiro do Mengão'], ['💚', 'Chaveiro do Palmeiras (o Henrique que deu 😂)'], ['⚽', 'Bola autografada pelo Henrique'], ['🧣', 'Cachecol rubro-negro'], ['🎟️', 'Ingresso pro próximo jogo'], ['🍫', 'Barra de chocolate']] },
   { id: 'relogio', nome: 'Relógio de sol', ic: '🕰️', x: 50, y: 41, fase: 4, cena: 'torre', tipo: 'estrelas', t: 'As estrelas do relógio', d: 'O relógio de sol do Vale guarda um desenho de estrelas. Ligue de 1 a 10 arrastando o dedo (ou tocando), antes que o sol se ponha.', premio: ['⏳', 'Ampulheta do Vale'], txt: 'Um coração no céu do Vale: a hora certa de ser feliz é hoje, e dura o dia inteiro. ⏳' },
-  { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 19, y: 74, fase: 5, cena: 'festa', tipo: 'pegar', t: 'Pega a pipoca!', d: 'A pipoqueira está a mil e as pipocas pulam pra todo lado! Arraste o balde e pegue 12. Cuidado com o milho queimado!', meta: 12, premio: ['🍿', 'Saquinho de pipoca'], txt: 'Saquinho cheio! A Fran grita lá de longe: “Pega mais, filha, hoje pode!” 🍿' },
+  { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 19, y: 74, fase: 5, cena: 'festa', tipo: 'ponto', t: 'O ponto da pipoca', d: 'Segure o botão para esquentar e solte para esfriar. Mantenha o fogo na faixa verde (ela anda!) até o saquinho encher.', premio: ['🍿', 'Saquinho de pipoca'], txt: 'Saquinho cheio! A Fran grita lá de longe: “Pega mais, filha, hoje pode!” 🍿' },
   { id: 'cinema', nome: 'Teatrinho da praça', ic: '🎬', x: 52, y: 80, fase: 5, cena: 'festa', tipo: 'trailer', t: 'Sessão especial', d: 'Hoje o teatrinho da praça só apresenta uma história: “Vitória & Junior, a aventura”. Classificação livre, com muito amor.', premio: ['🎬', 'Ingresso da sessão especial'] },
   { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 78, y: 41, fase: 5, cena: 'portao', tipo: 'raspa', t: 'Raspadinha da lojinha', d: 'Hoje é aniversário, então a raspadinha é por conta da casa! Raspe com o dedo.', premios: [['💐', 'Buquê de flores'], ['🧁', 'Cupcake de aniversário'], ['💍', 'Anel de brilhante (de mentirinha 😂)'], ['🎀', 'Laço de cabelo'], ['🕯️', 'Vela perfumada'], ['📔', 'Caderninho de anotações']] },
   { id: 'barco', nome: 'Barquinho', ic: '🛶', x: 66, y: 47, fase: 7, cena: 'palco', tipo: 'remar', t: 'O barquinho “Vitória”', d: 'Um barquinho com o seu nome pintado à mão! Reme até o meio do lago: toque nos remos, um de cada vez.', premio: ['🛶', 'Remo do barquinho'], txt: 'No meio do lago, tudo fica em silêncio... e dá pra ouvir a Luzia cantando lá da margem. 🎶' },
@@ -1672,7 +1683,7 @@ function tocarBicho(b) {
   conversou(b.nome);
   if (b.porta) return balaozinho(b);
   if (MISSOES.some(m => m.quem === b.nome)) return irAte(b, () => falarMissao(b));
-  if (b.nome === 'Snow') return irAte(b, () => brincarBicho(b, 'Au au! 🐶 (O Snow abana o rabo, todo animado.)', ['🎾 Jogar a bolinha', '🤗 Fazer carinho', '🦴 Dar um petisco'], '🎾', ['*rola de barriga pra cima* 🥰', 'Au! 🦴 *senta bonitinho*']));
+  if (b.nome === 'Snow') return irAte(b, () => brincarBicho(b, 'Au au! 🐶 (O Snow abana o rabo, todo animado.)', ['🩴 Jogar a sandália', '🤗 Fazer carinho', '🦴 Dar um petisco'], '🩴', ['*rola de barriga pra cima* 🥰', 'Au! 🦴 *senta bonitinho*']));
   if (b.nome === 'Theo' && !esconde.ativo) return irAte(b, async () => {
     const k = await falar(b, 'Títia! 🙈 (O Theo cobre os olhinhos e sai correndo. Parece que ele quer brincar de esconde-esconde!)', [['Bora!', 'primary'], ['Depois', 'ghost']]);
     if (k === 0) esconde.comecar(b);
@@ -1688,7 +1699,7 @@ async function brincarBicho(b, texto, opcoes, item, frases) {
   balaozinho(b, frases[k - 1]); plim();
   if (k === 1 && ++extra.carinhos >= 5) conquistar('abracos'); salvar();
 }
-function jogarBolinha(b, item = '🎾') {
+function jogarBolinha(b, item = '🩴') {
   if (b.buscando) return balaozinho(b, '*já tá correndo* 🐾');
   let p;
   for (let k = 0; k < 20 && !p; k++) { const a = Math.random() * Math.PI * 2, r = 8 + Math.random() * 8, q = { x: heroi.x + Math.cos(a) * r, y: heroi.y + Math.sin(a) * r * .6 }; if (livre(q.x, q.y)) p = q; }
@@ -1696,13 +1707,13 @@ function jogarBolinha(b, item = '🎾') {
   const bola = document.createElement('i'); bola.className = 'bolinha'; bola.textContent = item;
   bola.style.left = `${heroi.x}%`; bola.style.top = `${heroi.y - 5}%`; mundoEl.append(bola);
   requestAnimationFrame(() => requestAnimationFrame(() => { bola.style.left = `${p.x}%`; bola.style.top = `${p.y}%`; }));
-  b.buscando = true; b.alvo = p; b.velAntes = b.vel; b.vel = .28; balaozinho(b, item === '🎾' ? 'AU AU! 🎾' : 'Miau! 🧶');
+  b.buscando = true; b.alvo = p; b.velAntes = b.vel; b.vel = .28; balaozinho(b, 'AU AU! 🩴');
   const busca = setInterval(() => {
     if (b.alvo) return;
     clearInterval(busca); bola.remove();
     b.alvo = { x: heroi.x + (heroi.x > 50 ? -4 : 4), y: heroi.y }; b.espera = 0;
-    const volta = setInterval(() => { if (b.alvo) return; clearInterval(volta); b.vel = b.velAntes; b.buscando = false; balaozinho(b, item === '🎾' ? '*trouxe a bolinha* 🎾❤️' : '*trouxe o novelo todo enrolado* 🧶😹');
-      if (item === '🎾' && ++extra.bolas >= 3) conquistar('snow'); salvar(); }, 200);
+    const volta = setInterval(() => { if (b.alvo) return; clearInterval(volta); b.vel = b.velAntes; b.buscando = false; balaozinho(b, ['*trouxe a sandália de volta* 🩴❤️', '*não quer devolver a sandália* 🩴😂', '*sai correndo com a sandália* 🩴🐾'][Math.random() * 3 | 0]);
+      if (++extra.bolas >= 3) conquistar('snow'); salvar(); }, 200);
   }, 200);
 }
 // esconde-esconde com o Theo: ele some, e um "quente/frio" ajuda a achar
@@ -2475,26 +2486,6 @@ const JOGOS = {
       };
       return;
     }
-    if (l.tipo === 'toque') {  // os itens aparecem em lugares sorteados; toque neles antes de sumirem
-      let pegou = 0, tempo = l.tempo, acabou = false;
-      view(`<p class="kicker">${l.item} <span id="pts">0</span>/${l.meta} · ⏱ <span id="tmp">${tempo}</span>s</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
-        <div class="campo-toque" id="campo"></div><p class="note" id="msg" role="status"></p>`, topo);
-      const campo = app.querySelector('#campo');
-      const surgir = () => {
-        if (acabou) return;
-        const b = document.createElement('button'); b.className = 'item-toque'; b.textContent = l.item; b.setAttribute('aria-label', 'Pegar');
-        b.style.left = `${8 + Math.random() * 78}%`; b.style.top = `${8 + Math.random() * 74}%`; b.style.rotate = `${Math.random() * 50 - 25}deg`;
-        b.onpointerdown = e => { e.preventDefault(); if (acabou) return; b.remove(); pegou++; app.querySelector('#pts').textContent = pegou;
-          const a = som(); if (a) tom(660 + pegou * 30, a.currentTime, .1, 'triangle', .07);
-          if (pegou >= l.meta) { acabou = true; pararJogo(); depois(400, () => fecho(l.premio)); } };
-        campo.append(b); depois(1300 - Math.min(500, pegou * 40), () => b.remove());
-        depois(380 + Math.random() * 380, surgir);
-      };
-      surgir();
-      timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
-        if (tempo <= 0) { acabou = true; pararJogo(); app.querySelector('#msg').innerHTML = 'O tempo acabou!<br><button class="primary" id="de-novo">Tentar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
-      return;
-    }
     if (l.tipo === 'roleta') {  // a roleta gira e para num prêmio sorteado
       const P = l.premios, n = P.length, cores = ['#ff6b8b', '#ffd36b', '#6bc5ff', '#8ff0b4', '#c77dff', '#ff9f43'];
       view(`<p class="kicker">${esc(l.nome)}</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
@@ -2542,35 +2533,6 @@ const JOGOS = {
         if (tempo <= 0) { acabou = true; msg.innerHTML = 'O barco voltou pra margem!<br><button class="primary" id="de-novo">Remar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
       return;
     }
-    if (l.tipo === 'arremesso') {  // segure para encher a força e solte: a moedinha precisa cair dentro da fonte (que muda de lugar)
-      let moedas = 5, acertos = 0, alvoY = 0, forca = 0, dirF = 1, carregando = false, voando = false, ult = 0;
-      view(`<p class="kicker">🪙 <span id="moe">${moedas}</span> moedas · acertos <span id="ace">0</span>/2</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
-        <div class="arremesso"><div class="arr-alvo" id="alvoA">${icoLugar(l)}</div><span class="arr-moeda" id="moeda">🪙</span><div class="arr-forca"><i id="forca"></i></div></div>
-        <button class="primary" id="segura" style="touch-action:none">✋ Segure e solte</button><p class="note" id="msg" role="status"></p>`, topo);
-      const alvoEl = app.querySelector('#alvoA'), moeda = app.querySelector('#moeda'), barra = app.querySelector('#forca'), msg = app.querySelector('#msg'), bt = app.querySelector('#segura');
-      const novoAlvo = () => { alvoY = 30 + Math.random() * 52; alvoEl.style.bottom = `${alvoY}%`; alvoEl.style.left = `${30 + Math.random() * 40}%`; moeda.style.left = alvoEl.style.left; moeda.style.bottom = '2%'; moeda.style.scale = 1; };
-      novoAlvo();
-      const loop = t => { const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t;
-        if (carregando) { forca += dirF * dt * 95; if (forca > 100) { forca = 100; dirF = -1; } if (forca < 0) { forca = 0; dirF = 1; } barra.style.height = `${forca}%`; }
-        quadro = requestAnimationFrame(loop); };
-      quadro = requestAnimationFrame(loop);
-      bt.addEventListener('pointerdown', e => { e.preventDefault(); if (voando || !moedas) return; carregando = true; forca = 0; dirF = 1; msg.textContent = ''; });
-      const soltar = () => {
-        if (!carregando) return; carregando = false; voando = true; moedas--; app.querySelector('#moe').textContent = moedas;
-        const chega = 2 + forca * .9; moeda.style.bottom = `${chega}%`; moeda.style.scale = .7;
-        const a = som(); if (a) tom(500 + forca * 4, a.currentTime, .15, 'sine', .06);
-        depois(650, () => {
-          const ok = Math.abs(chega - (alvoY + 4)) <= 8;
-          if (ok) { acertos++; app.querySelector('#ace').textContent = acertos; plim(); msg.textContent = 'Plim! Caiu dentro! ✨'; }
-          else { erroSom(); msg.textContent = chega < alvoY + 4 ? 'Faltou força!' : 'Passou da fonte!'; }
-          if (acertos >= 2) { pararJogo(); return depois(600, () => fecho(l.premio)); }
-          if (!moedas) { msg.innerHTML = 'Acabaram as moedinhas!<br><button class="primary" id="de-novo">Tentar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); return; }
-          depois(500, () => { voando = false; novoAlvo(); });
-        });
-      };
-      bt.addEventListener('pointerup', soltar); bt.addEventListener('pointercancel', soltar); bt.addEventListener('pointerleave', soltar);
-      return;
-    }
     if (l.tipo === 'estrelas') {  // ligue as estrelas na ordem (arrastando ou tocando) e descubra o desenho escondido
       const N = 10, pts = [], tempoMax = 25; let prox = 0, tempo = tempoMax, acabou = false;
       for (let k = 0; k < N; k++) { const t = Math.PI + k / N * Math.PI * 2;  // coração, começando pela ponta de baixo
@@ -2595,29 +2557,84 @@ const JOGOS = {
         if (tempo <= 0) { acabou = true; msg.innerHTML = 'O sol se pôs antes do desenho!<br><button class="primary" id="de-novo">Tentar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
       return;
     }
-    if (l.tipo === 'pegar') {  // arraste o saquinho para pegar as pipocas que pulam; fuja do milho queimado
-      let pegou = 0, tempo = 20, acabou = false, bx = 50, ult = 0, prox = 0;
-      const itens = [];
-      view(`<p class="kicker">🍿 <span id="pts">0</span>/${l.meta} · ⏱ <span id="tmp">${tempo}</span>s</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
-        <div class="campo-pegar" id="campo" style="touch-action:none"><span class="saquinho" id="saco">${icoLugar(l)}</span></div><p class="note" id="msg" role="status">Arraste o dedo para mover o balde.</p>`, topo);
-      const campo = app.querySelector('#campo'), saco = app.querySelector('#saco'), msg = app.querySelector('#msg');
-      const mover = e => { const r = campo.getBoundingClientRect(); bx = Math.max(8, Math.min(92, (e.clientX - r.left) / r.width * 100)); saco.style.left = `${bx}%`; };
-      campo.addEventListener('pointerdown', e => { try { campo.setPointerCapture(e.pointerId); } catch {} mover(e); });
-      campo.addEventListener('pointermove', e => { if (e.buttons || e.pointerType !== 'mouse') mover(e); });
+    if (l.tipo === 'potes') {  // arraste cada pote de tinta até o cavalete da mesma cor (ou toque no pote e depois no cavalete)
+      const CORES = embaralhar([['rosa', '#ff7eb0'], ['azul', '#5aa9ff'], ['amarelo', '#ffd23f'], ['verde', '#5fd08a']]).slice(0, 3);
+      const potes = embaralhar(CORES.flatMap(c => [c, c]));
+      let feitos = 0, tempo = 25, acabou = false, sel = null;
+      view(`<p class="kicker">🎨 <span id="pts">0</span>/${potes.length} · ⏱ <span id="tmp">${tempo}</span>s</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <div class="potes-campo"><div class="pt-cavs">${CORES.map(([n, c]) => `<div class="cav" data-c="${n}" style="--c:${c}"><i></i><span>${n}</span></div>`).join('')}</div>
+        <div class="potes">${potes.map(([n, c], k) => `<button class="pote" data-c="${n}" data-k="${k}" style="--c:${c}" aria-label="Pote ${n}"></button>`).join('')}</div></div>
+        <p class="note" id="msg" role="status">Arraste o pote até o cavalete da mesma cor.</p>`, topo);
+      const msg = app.querySelector('#msg');
+      const embaralharCav = () => { const box = app.querySelector(".pt-cavs"); embaralhar([...box.children]).forEach(x => box.append(x)); };
+      const entregar = (p, cav) => {
+        if (!cav || acabou) return;
+        if (cav.dataset.c === p.dataset.c) { p.remove(); feitos++; app.querySelector('#pts').textContent = feitos; cav.classList.add('pinta'); depois(400, () => cav.classList.remove('pinta'));
+          const a = som(); if (a) tom(600 + feitos * 40, a.currentTime, .1, 'triangle', .07);
+          if (feitos >= potes.length) { acabou = true; pararJogo(); msg.textContent = 'Todas as tintas no lugar! 🎨'; return depois(700, () => fecho(l.premio)); }
+          if (feitos % 2 === 0) { embaralharCav(); msg.textContent = 'O Theo trocou os cavaletes de lugar! 😂'; } }
+        else { erroSom(); p.classList.add('errado'); depois(400, () => p.classList.remove('errado')); msg.textContent = `Esse é ${p.dataset.c}! Procura o cavalete ${p.dataset.c}.`; }
+      };
+      app.querySelectorAll('.pote').forEach(p => {
+        let ox = 0, oy = 0, arrastou = false;
+        p.addEventListener('pointerdown', e => { if (acabou) return; e.preventDefault(); p.setPointerCapture(e.pointerId); ox = e.clientX; oy = e.clientY; arrastou = false; p.classList.add('pega'); });
+        p.addEventListener('pointermove', e => { if (!p.classList.contains('pega')) return; const dx = e.clientX - ox, dy = e.clientY - oy; if (Math.hypot(dx, dy) > 8) arrastou = true; p.style.translate = `${dx}px ${dy}px`; });
+        p.addEventListener('pointerup', e => { p.classList.remove('pega'); p.style.translate = '';
+          if (arrastou) { p.style.visibility = 'hidden'; const cav = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cav'); p.style.visibility = ''; entregar(p, cav); return; }
+          app.querySelectorAll('.pote').forEach(x => x.classList.remove('sel')); p.classList.add('sel'); sel = p; });
+      });
+      app.querySelectorAll('.cav').forEach(c => c.onclick = () => { if (sel) { const p = sel; sel = null; p.classList.remove('sel'); entregar(p, c); } });
+      timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
+        if (tempo <= 0) { acabou = true; msg.innerHTML = 'A tinta secou!<br><button class="primary" id="de-novo">Tentar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
+      return;
+    }
+    if (l.tipo === 'peixes') {  // os peixinhos passam pela fonte: conte quantos amarelinhos passaram
+      let rodada = 0, acertos = 0;
+      const jogar = () => {
+        const dourados = 3 + rodada + (Math.random() * 3 | 0), outros = 3 + rodada * 2, dur = 5200 - rodada * 600;
+        view(`<p class="kicker">Rodada ${rodada + 1} de 3 · acertos ${acertos}</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+          <div class="fonte-agua" id="agua"></div><p class="note" id="msg" role="status">Olho nos peixinhos amarelinhos 🐠!</p>`, topo);
+        const agua = app.querySelector('#agua'), msg = app.querySelector('#msg'), peixes = embaralhar([...Array(dourados).fill('🐠'), ...Array(outros).fill('🐟')]);
+        peixes.forEach((p, k) => depois(k * (dur - 1600) / peixes.length, () => { const f = document.createElement('span'); f.className = 'peixe'; f.dataset.p = p; f.textContent = p;
+          const esq = Math.random() < .5, y = 14 + Math.random() * 68; f.style.top = `${y}%`; f.style.setProperty('--de', esq ? '-15%' : '110%'); f.style.setProperty('--ate', esq ? '110%' : '-15%');
+          f.style.scale = esq ? '-1 1' : '1 1'; f.style.animationDuration = `${1.3 + Math.random() * .7}s`; agua.append(f); depois(2200, () => f.remove()); }));
+        depois(dur + 400, () => {
+          const ops = embaralhar([...new Set([dourados, dourados - 1, dourados + 1, dourados + 2])]);
+          msg.innerHTML = `Quantos 🐠 amarelinhos passaram?<div class="answers quatro">${ops.map(n => `<button data-v="${n}">${n}</button>`).join('')}</div>`;
+          on('.answers button', v => {
+            if (+v === dourados) { acertos++; plim(); } else erroSom();
+            msg.textContent = +v === dourados ? 'Isso! Cada peixinho guarda um desejo. ✨' : `Eram ${dourados}! Bora outra rodada.`;
+            depois(1100, () => { rodada++; if (acertos >= 2) return fecho(l.premio); if (rodada >= 3) { rodada = 0; acertos = 0; } jogar(); });
+          });
+        });
+      };
+      jogar();
+      return;
+    }
+    if (l.tipo === 'ponto') {  // segure para esquentar e solte para esfriar: mantenha o fogo na faixa verde, que anda
+      let calor = 20, vc = 0, zona = 40, zAlvo = 40, prog = 0, segura = false, acabou = false, ult = 0, tempo = 30;
+      view(`<p class="kicker">🍿 <span id="pts">0</span>% · ⏱ <span id="tmp">${tempo}</span>s</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <div class="ponto-campo"><div class="termo"><i class="zona-v" id="zona"></i><i class="agulha" id="agulha"></i></div><div class="panela" id="panela">${icoLugar(l)}</div><div class="ponto-prog"><i id="prog"></i></div></div>
+        <button class="primary" id="fogo" style="touch-action:none">🔥 Segure para esquentar</button><p class="note" id="msg" role="status"></p>`, topo);
+      const zonaEl = app.querySelector('#zona'), ag = app.querySelector('#agulha'), pr = app.querySelector('#prog'), pan = app.querySelector('#panela'), msg = app.querySelector('#msg'), bt = app.querySelector('#fogo');
+      const on1 = e => { e.preventDefault(); segura = true; }, off1 = () => { segura = false; };
+      bt.addEventListener('pointerdown', on1); bt.addEventListener('pointerup', off1); bt.addEventListener('pointercancel', off1); bt.addEventListener('pointerleave', off1);
+      const tk = e => { if (e.key === ' ') { e.preventDefault(); segura = e.type !== 'keyup'; } };
+      addEventListener('keydown', tk); addEventListener('keyup', tk); limpar.push(() => { removeEventListener('keydown', tk); removeEventListener('keyup', tk); });
+      let estouro = 0;
       const loop = t => { const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t; if (acabou) return;
-        if ((prox -= dt) <= 0) { prox = .45 + Math.random() * .35; const ruim = Math.random() < .2;
-          const el = document.createElement('span'); el.className = 'cai'; el.textContent = ruim ? '🔥' : '🍿'; campo.append(el);
-          itens.push({ el, x: 8 + Math.random() * 84, y: -8, v: 38 + Math.random() * 22 + pegou * 1.5, ruim }); }
-        for (let q = itens.length - 1; q >= 0; q--) { const it = itens[q]; it.y += it.v * dt; it.el.style.left = `${it.x}%`; it.el.style.top = `${it.y}%`;
-          if (it.y > 78 && it.y < 92 && Math.abs(it.x - bx) < 10) { it.el.remove(); itens.splice(q, 1);
-            if (it.ruim) { pegou = Math.max(0, pegou - 2); erroSom(); msg.textContent = 'Ui, milho queimado! −2'; } else { pegou++; msg.textContent = ''; const a = som(); if (a) tom(700 + pegou * 25, a.currentTime, .08, 'triangle', .06); }
-            app.querySelector('#pts').textContent = pegou;
-            if (pegou >= l.meta) { acabou = true; pararJogo(); return depois(400, () => fecho(l.premio)); } }
-          else if (it.y > 104) { it.el.remove(); itens.splice(q, 1); } }
+        vc += (segura ? 120 : -95) * dt; vc = Math.max(-70, Math.min(70, vc)); calor = Math.max(0, Math.min(100, calor + vc * dt)); if (calor === 0 || calor === 100) vc = 0;
+        if (Math.abs(zAlvo - zona) < 1) zAlvo = 12 + Math.random() * 64; zona += Math.sign(zAlvo - zona) * Math.min(Math.abs(zAlvo - zona), (14 + prog * .12) * dt);
+        const dentro = calor >= zona && calor <= zona + 24;
+        prog = Math.max(0, Math.min(100, prog + (dentro ? 16 : -9) * dt));
+        zonaEl.style.bottom = `${zona}%`; ag.style.bottom = `${calor}%`; pr.style.width = `${prog}%`; app.querySelector('#pts').textContent = prog | 0;
+        pan.classList.toggle('pulando', dentro); msg.textContent = dentro ? 'No ponto! As pipocas estão pulando!' : calor > zona + 24 ? 'Quente demais! Vai queimar!' : 'Esquenta mais um pouco...';
+        if (dentro && (estouro -= dt) <= 0) { estouro = .18; const p = document.createElement('span'); p.className = 'pula'; p.textContent = '🍿'; p.style.left = `${30 + Math.random() * 40}%`; pan.parentElement.append(p); depois(900, () => p.remove()); }
+        if (prog >= 100) { acabou = true; pararJogo(); return depois(300, () => fecho(l.premio)); }
         quadro = requestAnimationFrame(loop); };
       quadro = requestAnimationFrame(loop);
       timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
-        if (tempo <= 0) { acabou = true; msg.innerHTML = 'A pipoqueira esfriou!<br><button class="primary" id="de-novo">Tentar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
+        if (tempo <= 0) { acabou = true; msg.innerHTML = 'A pipoqueira apagou!<br><button class="primary" id="de-novo">Tentar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
       return;
     }
     if (l.tipo === 'trailer') {  // cineminha: um "trailer" com as cenas da aventura
@@ -2655,37 +2672,52 @@ const JOGOS = {
     });
   },
   // 3. Bolo: toque nos ingredientes de bolo que aparecem; cebola, pimenta e alho tiram ponto
-  bolo(fim) {
-    const BONS = ['🥚', '🍓', '🍫', '🥛', '🧈', '🍯', '🍒'], RUINS = ['🧅', '🌶️', '🧄'], META = 10;
-    const NOMES = { '🥚':'ovo', '🍓':'morango', '🍫':'chocolate', '🥛':'leite', '🧈':'manteiga', '🍯':'mel', '🍒':'cereja', '🧅':'cebola', '🌶️':'pimenta', '🧄':'alho' };
-    const marcar = (b, it) => { b.dataset.item = it; b.textContent = it; b.setAttribute('aria-label', it ? NOMES[it] : 'Espaço vazio'); };
-    let pontos = 0, tempo = 40;
-    view(`<p class="kicker">Ingredientes: <span id="pts">0</span>/${META} · <span id="tmp">${tempo}</span>s</p><h2>Pegue os ingredientes do bolo!</h2>
-      <div class="bar bolo-barra"><i id="prog" style="width:0%"></i></div>
-      <div class="buracos">${Array.from({ length: 9 }, (_, i) => `<button class="buraco" data-v="${i}" aria-label="Espaço vazio"></button>`).join('')}</div>
-      <p class="note" id="msg" role="status"></p>`, topoLivre('🍰'));
-    const casas = [...app.querySelectorAll('.buraco')], msg = app.querySelector('#msg');
-    const atualizar = () => { app.querySelector('#pts').textContent = pontos; app.querySelector('#prog').style.width = `${pontos / META * 100}%`; };
-    casas.forEach(b => b.onclick = () => {
-      const it = b.dataset.item; if (!it) return;
-      marcar(b, '');
-      if (BONS.includes(it)) { pontos++; b.classList.add('pegou'); depois(250, () => b.classList.remove('pegou')); }
-      else { pontos = Math.max(0, pontos - 1); b.classList.add('errado'); msg.textContent = 'Eca! Isso não vai no bolo.'; depois(400, () => b.classList.remove('errado')); }
-      atualizar();
-      if (pontos >= META) { pararJogo(); msg.textContent = 'Bolo pronto!'; depois(600, fim); }
-    });
-    const surgir = () => {
-      const livres = casas.filter(b => !b.dataset.item); if (!livres.length) return;
-      const b = livres[Math.random() * livres.length | 0];
-      const it = Math.random() < .72 ? BONS[Math.random() * BONS.length | 0] : RUINS[Math.random() * RUINS.length | 0];
-      marcar(b, it);
-      depois(reduz ? 1900 : 1250, () => { if (b.dataset.item === it) marcar(b, ''); });
+  bolo(fim) {  // Gabriela: empilhe as camadas do bolo; o que sobra para fora cai fora
+    const META = 7, Wc = 300, Hc = 400, CH = 34, CORES = [['#f7a8c4', '#ffd6e6'], ['#8a5233', '#b07a52'], ['#fff1d6', '#ffffff'], ['#e2566d', '#ff9aaa']];
+    let camadas = [{ x: 60, w: 180 }], atual = null, vel = 140, dir = 1, ult = 0, acabou = false, cai = null;
+    view(`<p class="kicker">Camadas: <span id="pts">0</span>/${META}</p><h2>Empilhe o bolo!</h2>
+      <canvas class="bolo-cv" width="${Wc}" height="${Hc}" style="touch-action:none" aria-label="Toque para soltar a camada"></canvas>
+      <p class="note" id="msg" role="status">A camada vai e volta: toque para soltar bem em cima da outra.</p>`, topoLivre('🍰'));
+    const cv = app.querySelector('canvas'), g = cv.getContext('2d'), msg = app.querySelector('#msg');
+    const nova = () => { const t = camadas[camadas.length - 1]; atual = { x: dir > 0 ? -t.w : Wc, w: t.w }; vel = 140 + camadas.length * 22; };
+    window.__bolo = { get a() { return atual; }, get t() { return camadas[camadas.length - 1]; } };  // usado só nos testes automáticos
+    nova();
+    const topoY = k => Hc - 40 - k * CH;
+    const camada = (c, k, y) => { const [a, b] = CORES[k % CORES.length]; g.fillStyle = a; g.beginPath(); g.roundRect(c.x, y, c.w, CH - 3, 8); g.fill();
+      g.fillStyle = b; g.beginPath(); g.roundRect(c.x + 2, y, c.w - 4, 9, 6); g.fill();
+      for (let q = c.x + 10; q < c.x + c.w - 8; q += 18) { g.beginPath(); g.arc(q, y + 9, 4, 0, Math.PI); g.fill(); } };
+    const desenhar = () => {
+      const sobe = Math.max(0, camadas.length - 6) * CH;
+      g.clearRect(0, 0, Wc, Hc); const ce = g.createLinearGradient(0, 0, 0, Hc); ce.addColorStop(0, '#fff6e8'); ce.addColorStop(1, '#ffe0c2'); g.fillStyle = ce; g.fillRect(0, 0, Wc, Hc);
+      g.save(); g.translate(0, sobe);
+      g.fillStyle = '#d9d2c8'; g.beginPath(); g.ellipse(Wc / 2, Hc - 22, 130, 14, 0, 0, 7); g.fill();
+      camadas.forEach((c, k) => { if (k) camada(c, k, topoY(k)); else { g.fillStyle = '#c9a27a'; g.beginPath(); g.roundRect(c.x, topoY(0), c.w, CH - 3, 8); g.fill(); } });
+      if (cai) camada(cai, cai.k, cai.y);
+      if (atual && !acabou) camada(atual, camadas.length, topoY(camadas.length));
+      if (acabou && camadas.length > META) { const t = camadas[camadas.length - 1], y = topoY(camadas.length - 1);
+        for (let q = 0; q < 3; q++) { const x = t.x + t.w * (q + 1) / 4; g.fillStyle = '#ffd36b'; g.fillRect(x - 3, y - 24, 6, 22); g.fillStyle = '#ff8a3d'; g.beginPath(); g.ellipse(x, y - 30, 4, 7, 0, 0, 7); g.fill(); } }
+      g.restore();
     };
-    timers.push(setInterval(surgir, reduz ? 900 : 620));
-    timers.push(setInterval(() => {
-      tempo--; app.querySelector('#tmp').textContent = tempo;
-      if (tempo <= 0) { pararJogo(); msg.innerHTML = 'O tempo acabou!<br><button class="primary" id="denovo">Tentar de novo</button>'; app.querySelector('#denovo').onclick = () => JOGOS.bolo(fim); }
-    }, 1000));
+    const loop = t => { const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t;
+      if (atual && !acabou) { atual.x += dir * vel * dt; if (atual.x > Wc - atual.w * .3) { atual.x = Wc - atual.w * .3; dir = -1; } if (atual.x < -atual.w * .7) { atual.x = -atual.w * .7; dir = 1; } }
+      if (cai) { cai.y += 420 * dt; if (cai.y > Hc + 60) cai = null; }
+      desenhar(); quadro = requestAnimationFrame(loop); };
+    quadro = requestAnimationFrame(loop);
+    const soltar = () => {
+      if (!atual || acabou) return;
+      const t = camadas[camadas.length - 1], a = Math.max(atual.x, t.x), b = Math.min(atual.x + atual.w, t.x + t.w);
+      if (b - a < 12) { acabou = true; erroSom(); cai = { ...atual, k: camadas.length, y: topoY(camadas.length) }; atual = null;
+        msg.innerHTML = 'Ops, a camada caiu! 😅<br><button class="primary" id="de-novo">Fazer outro bolo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.bolo(fim); return; }
+      if (b - a < atual.w) cai = { x: atual.x < t.x ? atual.x : b, w: atual.w - (b - a), k: camadas.length, y: topoY(camadas.length) };
+      const perfeito = Math.abs(atual.x - t.x) < 6; camadas.push(perfeito ? { x: t.x, w: t.w } : { x: a, w: b - a });
+      const a2 = som(); if (a2) tom(perfeito ? 880 : 520 + camadas.length * 30, a2.currentTime, .12, 'triangle', .07);
+      msg.textContent = perfeito ? 'Perfeita! ✨' : ''; app.querySelector('#pts').textContent = camadas.length - 1;
+      if (camadas.length > META) { acabou = true; atual = null; msg.textContent = 'Bolo pronto, com velinhas! 🎂'; plim(); return depois(1300, fim); }
+      dir = Math.random() < .5 ? 1 : -1; nova();
+    };
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); soltar(); });
+    const tk = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); soltar(); } };
+    addEventListener('keydown', tk); limpar.push(() => removeEventListener('keydown', tk));
   },
   // 4. Memória: 6 pares com os ícones da aventura
   memoria(fim, lista = PARES, topo = topoJogo()) {
@@ -2801,15 +2833,22 @@ const JOGOS = {
     quadro = requestAnimationFrame(loop);
   },
   // Galeria: quem disse esta frase? (as frases soltas da vila, com os retratos)
-  quemDisse(fim, k = 0, rodadas = embaralhar(QUEM_DISSE).slice(0, 3)) {
-    const [frase, nome] = rodadas[k], certo = NPCS.find(n => n.nome === nome);
-    const opcoes = embaralhar([certo, ...embaralhar(NPCS.filter(n => n !== certo)).slice(0, 2)]);
-    view(`<p class="kicker">Quadro ${k + 1} de ${rodadas.length}</p><h2>Quem disse: “${esc(frase)}”</h2>
-      <div class="answers trio">${opcoes.map(n => `<button data-v="${esc(n.nome)}"><img src="img/${n.img}.webp" alt="">${esc(n.nome)}</button>`).join('')}</div>
+  quemDisse(fim) {  // galeria: ligue cada frase ao retrato de quem disse (toque na frase e depois no retrato)
+    const usados = new Set(), rodada = embaralhar(QUEM_DISSE).filter(([, n]) => !usados.has(n) && usados.add(n)).slice(0, 4);
+    const pessoas = embaralhar(rodada.map(([, n]) => NPCS.find(x => x.nome === n)));
+    let sel = null, feitos = 0;
+    view(`<p class="kicker">Ligados: <span id="pts">0</span>/${rodada.length}</p><h2>Quem disse o quê?</h2><p>Toque numa frase e depois no retrato de quem disse.</p>
+      <div class="ligar"><div class="ligar-frases">${rodada.map(([f], k) => `<button class="frase" data-k="${k}">“${esc(f)}”</button>`).join('')}</div>
+      <div class="ligar-rostos">${pessoas.map(n => `<button class="rosto" data-v="${esc(n.nome)}"><img src="img/${n.img}.webp" alt="">${esc(n.nome)}</button>`).join('')}</div></div>
       <p class="note" id="msg" role="status"></p>`, topoLivre('🖼️'));
-    on('.answers button', (v, b) => {
-      if (v === certo.nome) { b.classList.add('certo'); depois(600, () => k + 1 < rodadas.length ? JOGOS.quemDisse(fim, k + 1, rodadas) : fim()); }
-      else { b.classList.add('errado'); b.disabled = true; erroSom(); app.querySelector('#msg').textContent = 'Quase! Olha de novo.'; }
+    const msg = app.querySelector('#msg');
+    app.querySelectorAll('.frase').forEach(b => b.onclick = () => { if (b.classList.contains('certo')) return; app.querySelectorAll('.frase').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = +b.dataset.k; msg.textContent = ''; });
+    app.querySelectorAll('.rosto').forEach(b => b.onclick = () => {
+      if (sel === null) { msg.textContent = 'Escolha uma frase primeiro.'; return; }
+      const fr = app.querySelector(`.frase[data-k="${sel}"]`);
+      if (rodada[sel][1] === b.dataset.v) { fr.classList.remove('sel'); fr.classList.add('certo'); fr.insertAdjacentHTML('beforeend', `<small>${esc(b.dataset.v)}</small>`); b.classList.add('certo'); b.disabled = true; sel = null; plim();
+        app.querySelector('#pts').textContent = ++feitos; if (feitos >= rodada.length) { msg.textContent = 'Todos os quadros com nome! 🖼️'; depois(900, fim); } }
+      else { b.classList.add('errado'); erroSom(); msg.textContent = 'Não foi essa pessoa. Tenta outra!'; depois(500, () => b.classList.remove('errado')); }
     });
   },
   // Pista de dança da festa: as notas descem; toque na faixa quando passarem na linha dourada (teclas D F J K ou setas)

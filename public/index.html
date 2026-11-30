@@ -1340,9 +1340,8 @@ let extra = novoExtra();
 const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ cap, xp, extra })); } catch {} };
 const carregar = () => { try { return JSON.parse(localStorage.getItem(CHAVE)); } catch { return null; } };
 
-// ---- fanfarra e confete ----
+// ---- som do jogo: chiptune 8-bit (melodias originais, tudo sintetizado) ----
 let mudo = (() => { try { return localStorage.getItem('aventura-mudo') === '1'; } catch { return false; } })();
-const FANFARRA = new Audio('sons/fanfarra.mp3'); FANFARRA.preload = 'auto'; FANFARRA.volume = .6;
 // tipo: 'npc' (toca perto do morador e para ao se afastar), 'nota' (canção achada: toca até acabar ou até chegar perto de alguém), 'final'
 function tocarYT(titulo, id, tipo, forcar) {
   const el = document.getElementById('yt');
@@ -1360,15 +1359,43 @@ function ytApi() {
   return ytApi.p ||= new Promise((ok, erro) => { window.onYouTubeIframeAPIReady = ok; const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = erro; document.head.append(sc); });
 }
 function pararMusica() { const el = document.getElementById('yt'); el.hidden = true; el.innerHTML = ''; delete el.dataset.id; delete el.dataset.tipo; }
-function fanfarra() { if (mudo) return; FANFARRA.currentTime = 0; FANFARRA.play().catch(() => {}); }
-// ---- sons sintetizados (melodia original da vila, batida da pista, plim das notas) ----
-let ac = null;
-function som() { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch { ac = null; } return ac; }
+// ondas de pulso do videogame antigo (25% e 12,5%), feitas uma vez só
+const ONDAS = {};
+function onda(a, duty) {
+  if (ONDAS[duty]) return ONDAS[duty];
+  const N = 40, re = new Float32Array(N), im = new Float32Array(N);
+  for (let n = 1; n < N; n++) re[n] = 2 * Math.sin(n * Math.PI * duty) / (n * Math.PI);
+  return ONDAS[duty] = a.createPeriodicWave(re, im);
+}
+const ac = { a: null };
+function som() { try { ac.a ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.a.state === 'suspended') ac.a.resume(); } catch { ac.a = null; } return ac.a; }
+// tom(): 'sine' vira pulso 25% (o "plim" do 8-bit), 'sawtooth' vira pulso fininho de 12,5%, 'triangle' fica (é o baixo do videogame)
 function tom(f, t0, dur, tipo = 'triangle', vol = .12) {
   const a = som(); if (!a || mudo) return;
-  const o = a.createOscillator(), g = a.createGain(); o.type = tipo; o.frequency.value = f;
-  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .01); g.gain.exponentialRampToValueAtTime(.0005, t0 + dur);
+  const o = a.createOscillator(), g = a.createGain();
+  if (tipo === 'sine') { o.setPeriodicWave(onda(a, .25)); vol *= .55; }
+  else if (tipo === 'sawtooth') { o.setPeriodicWave(onda(a, .125)); vol *= .7; }
+  else if (tipo === 'square') { o.setPeriodicWave(onda(a, .5)); vol *= .8; }
+  else o.type = 'triangle';
+  o.frequency.value = f; g.gain.value = 0;
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .006); g.gain.setValueAtTime(vol, t0 + Math.min(.06, dur * .4)); g.gain.exponentialRampToValueAtTime(.0005, t0 + dur);
   o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + dur + .05);
+}
+function ruido(t0, dur = .05, vol = .05, corte = 6000) {
+  const a = som(); if (!a || mudo) return;
+  const b = a.createBuffer(1, Math.max(1, a.sampleRate * dur | 0), a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = corte; g.gain.value = 0;
+  g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + dur); s.connect(f).connect(g).connect(a.destination); s.start(t0);
+}
+const DO = n => 261.63 * 2 ** (n / 12);   // n em semitons a partir do Dó central
+// fanfarra de vitória: escala subindo, "ta-da-DAAAM" com segunda voz e baixo
+function fanfarra() {
+  const a = som(); if (!a || mudo) return; const t = a.currentTime + .03;
+  [7, 12, 16, 19, 24, 28].forEach((n, k) => tom(DO(n), t + k * .055, .09, 'square', .07));
+  const h = t + .36;
+  [[26, 23, 0, .11], [28, 24, .13, .11], [31, 28, .26, .75]].forEach(([n1, n2, d, dur]) => { tom(DO(n1), h + d, dur, 'square', .08); tom(DO(n2), h + d, dur, 'sine', .09); });
+  tom(DO(-17), h, .22, 'triangle', .22); tom(DO(-12), h + .26, .8, 'triangle', .24);
+  ruido(h + .26, .35, .06, 3000);
 }
 function bumbo(t0, vol = .5) {
   const a = som(); if (!a || mudo) return;
@@ -1378,27 +1405,34 @@ function bumbo(t0, vol = .5) {
 function chimbal(t0, vol = .08) {
   const a = som(); if (!a || mudo) return;
   const b = a.createBuffer(1, a.sampleRate * .05, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = 7000;
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = 7000; g.gain.value = 0;
   g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .05); s.connect(f).connect(g).connect(a.destination); s.start(t0);
 }
 // palmas: estalinhos de ruído curtinho
 const aplauso = () => { const a = som(); if (!a || mudo) return; for (let k = 0; k < 14; k++) { const t = a.currentTime + k * .05 + Math.random() * .03, n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * .03, a.sampleRate), d = b.getChannelData(0);
   for (let q = 0; q < d.length; q++) d[q] = (Math.random() * 2 - 1) * (1 - q / d.length); n.buffer = b; const g = a.createGain(); g.gain.value = .12; n.connect(g).connect(a.destination); n.start(t); } };
-const plim = () => { const a = som(); if (a) [784, 988, 1319].forEach((f, k) => tom(f, a.currentTime + k * .07, .35, 'sine', .1)); };
-// melodia da vila: caixinha de música em pentatônica, bem baixinho, só depois do primeiro toque (regra dos navegadores)
-const MELODIA = [0, 2, 4, 7, 9, 7, 4, 2, 0, 4, 7, 12, 9, 7, 4, 7], ESCALA = n => 392 * 2 ** (n / 12);
-let musicaT = null;
+const plim = () => { const a = som(); if (a) [[DO(19), .05], [DO(24), .05], [DO(31), .28]].forEach(([f, d], k) => tom(f, a.currentTime + k * .05, d + .04, 'square', .07)); };
+// música do mapa: chiptune original em Dó maior (melodia em pulso, baixo em triângulo, chimbal de ruído), 150 bpm em colcheias
+const ESCALA = n => 392 * 2 ** (n / 12), _p = null, TEMA = [
+  0, _p, 4, 7, 9, 7, 4, _p, 5, _p, 9, 12, 11, 9, 7, _p, 4, _p, 7, 12, 14, 12, 9, 7, 5, 7, 9, 5, 7, _p, _p, _p,
+  9, _p, 9, 7, 5, 4, 2, _p, 4, _p, 4, 5, 7, _p, 12, _p, 11, 9, 7, 5, 4, 2, 0, 2, 4, _p, 2, _p, 0, _p, _p, _p],
+  ACORDES = [0, 5, 0, 7, 5, 0, 7, 0], PASSO = .2;
+let musicaT = null, musicaK = 0, musicaProx = 0;
 function musica(ligar) {
   clearInterval(musicaT); musicaT = null;
   if (!ligar || mudo || reduz) return;
-  let k = 0;
   musicaT = setInterval(() => {
     const a = som(); if (!a) return;
-    if (!painel.hidden || !document.getElementById('final').hidden || !document.getElementById('yt').hidden) return;  // os joguinhos e o final têm o próprio som
-    const n = MELODIA[k % MELODIA.length]; tom(ESCALA(n), a.currentTime, 1.1, 'sine', .035);
-    if (k % 4 === 0) tom(ESCALA(n - 12), a.currentTime, 1.8, 'triangle', .025);
-    k++;
-  }, 520);
+    if (!painel.hidden || !document.getElementById('final').hidden || !document.getElementById('yt').hidden) { musicaProx = 0; return; }  // os joguinhos e o final têm o próprio som
+    if (musicaProx < a.currentTime) musicaProx = a.currentTime + .05;
+    while (musicaProx < a.currentTime + .25) {
+      const k = musicaK % TEMA.length, t = musicaProx, n = TEMA[k], r = ACORDES[k / 8 | 0];
+      if (n != null) tom(DO(n + 12), t, PASSO * (TEMA[(k + 1) % TEMA.length] == null ? 1.8 : .9), 'sine', .045);
+      if (k % 2 === 0) tom(DO(r - 12 + (k % 4 === 2 ? 7 : 0)), t, PASSO * .9, 'triangle', .07);
+      if (k % 2 === 1) ruido(t, .03, .012, 8000);
+      musicaK++; musicaProx += PASSO;
+    }
+  }, 60);
 }
 function confete() {
   if (reduz) return;
@@ -1451,7 +1485,7 @@ function conquistar(id) {
   t.innerHTML = `<span>${q.ic}</span><div><small>Conquista nova <i>+30 XP</i></small>${q.t}</div>`;
   document.body.append(t); setTimeout(() => t.remove(), 3700);
   canal(`✨ <b>${ELA}</b> conquistou <b>${q.t}</b>!`, 'conq');
-  const a = som(); if (a) [523, 659, 784, 1047].forEach((f, k) => tom(f, a.currentTime + k * .09, .5, 'triangle', .09));
+  const a = som(); if (a) [12, 16, 19, 24, 19, 24, 28, 31].forEach((n, k) => tom(DO(n), a.currentTime + k * .045, k === 7 ? .35 : .06, 'square', .06));
 }
 function conversou(nome) {
   if (!extra.falou.includes(nome)) { extra.falou.push(nome); salvar(); }
@@ -2310,7 +2344,7 @@ const ICO_EXTRA = { '🎼': 'nota', '🏰': 'castelo', '🍰': 'bolo', '🌸': '
 const topoLivre = ic => `<div class="crest"><span style="font-size:46px;line-height:1">${ICO_EXTRA[ic] ? `<img class="ico-img" src="img/icones/extra-${ICO_EXTRA[ic]}.webp" alt="${ic}" draggable="false">` : ic}</span></div>`;
 const ganharXp = n => { const antes = lvl(); xp += n; salvar(); hud(true); return lvl() > antes; };
 const depois = (ms, fn) => timers.push(setTimeout(fn, ms));
-const erroSom = () => { const a = som(); if (a) tom(196, a.currentTime, .22, 'sawtooth', .05); };
+const erroSom = () => { const a = som(); if (a) { tom(DO(-2), a.currentTime, .09, 'square', .06); tom(DO(-7), a.currentTime + .1, .2, 'square', .06); } };
 const topoJogo = () => cap < CAPITULOS.length ? iconeCap(cap) : topoLivre('🏰');
 
 const MURO = Object.assign(new Image(), { src: 'img/muro.webp' });  // carrega antes do grafite

@@ -933,7 +933,7 @@
   .answers.quatro { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:8px; }
   .ponto-campo { position:relative; display:flex; align-items:flex-end; justify-content:center; gap:18px; height:230px; max-width:320px; margin:10px auto; padding:10px; border-radius:16px; background:linear-gradient(#ffe7c2, #ffc98a); overflow:hidden; }
   .termo { position:relative; width:30px; height:100%; border-radius:16px; background:linear-gradient(#ff5a4f, #ffd36b 55%, #8ad4ff); border:3px solid #fff; }
-  .zona-v { position:absolute; left:-4px; right:-4px; height:24%; border-radius:8px; background:#5fd08aaa; border:2px solid #fff; }
+  .zona-v { position:absolute; left:-4px; right:-4px; height:30%; border-radius:8px; background:#5fd08aaa; border:2px solid #fff; }
   .agulha { position:absolute; left:-10px; right:-10px; height:5px; translate:0 50%; border-radius:3px; background:#3a2208; box-shadow:0 0 0 2px #fff; }
   .panela { width:120px; height:120px; } .panela .ico-img { width:100%; height:100%; } .panela.pulando { animation:tremer .25s infinite; }
   .ponto-prog { position:absolute; left:12px; right:12px; top:10px; height:10px; border-radius:6px; background:#0002; overflow:hidden; } .ponto-prog i { display:block; height:100%; width:0; background:linear-gradient(90deg, #ffd36b, #ff8a3d); }
@@ -945,6 +945,30 @@
   .frase.sel { border-color:var(--gold); box-shadow:0 0 0 3px #ffd36b88; } .frase.certo { border-color:#5fb07a; background:#eefaf1; } .frase small { display:block; font:700 12px "Alegreya Sans", sans-serif; color:#2f7a4a; margin-top:4px; font-style:normal; }
   .ligar-rostos { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; } .rosto { display:grid; justify-items:center; gap:2px; padding:6px 2px; border-radius:12px; border:2px solid #e0cfa6; background:#fff; font:700 11px "Alegreya Sans", sans-serif; }
   .rosto img { height:54px; width:auto; } .rosto.certo { border-color:#5fb07a; opacity:.55; } .rosto.errado { animation:tremer .3s; border-color:#d9534f; }
+  /* revisão de design (frontend-design, good-design, ui-ux-pro-max): sem rótulos em caixa alta, contadores como fichas,
+     alvos de toque de 44px, uma mensagem por vez e o texto importante nunca coberto */
+  .kicker { font:italic 600 17px/1.3 Alegreya, Georgia, serif; letter-spacing:0; text-transform:none; }
+  .kicker.chips { flex-wrap:wrap; gap:6px; font:700 14px/1 'Alegreya Sans', sans-serif; font-style:normal; color:#6b3d12; }
+  .kicker.chips::before, .kicker.chips::after { display:none; }
+  .kicker .chip { display:inline-flex; align-items:center; gap:4px; padding:6px 11px; border-radius:999px; background:#f3e2bb; box-shadow:inset 0 0 0 1.5px #d9bf8a; font-variant-numeric:tabular-nums; }
+  .kicker .chip span { display:contents; }
+  .kicker.ok .chip, .kicker .chip .ok { color:var(--emerald); }
+  .fala-nome { font:700 20px Alegreya, Georgia, serif; letter-spacing:0; text-transform:none; }
+  .faixa small { font:600 15px 'Alegreya Sans', sans-serif; letter-spacing:.02em; text-transform:none; opacity:.85; }
+  .faixa em { display:block; margin-top:2px; font:italic 500 18px Alegreya, Georgia, serif; color:var(--gold2); }
+  .conquista small { font-size:13px; letter-spacing:0; text-transform:none; } .conquista small i { font-style:normal; margin-left:6px; padding:1px 7px; border-radius:999px; background:#ffd36b33; }
+  .conquista { top:calc(max(10px, env(safe-area-inset-top)) + 112px) !important; width:max-content; max-width:min(88vw, 360px) !important; }
+  .inv b, .creditos dt, .momento, .elenco small, .cav span { letter-spacing:.02em !important; text-transform:none !important; }
+  .momento { font:italic 600 15px Alegreya, Georgia, serif !important; }
+  .acao small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .yt p button { width:44px; height:44px; flex:0 0 44px; margin:-7px -4px -7px 0; }
+  body.no-final .yt { display:none !important; }
+  .aviso { max-width:min(90vw, calc(100vw - 132px)) !important; text-wrap:balance; }
+  .card-corpo > .primary:last-child { box-shadow:0 -24px 18px -4px var(--parch2), 0 4px 0 #4e111b, inset 0 1px 0 #ffffff55; }
+  @media (prefers-reduced-motion:reduce) {
+    .fonte-agua .peixe { animation-name:nadar !important; animation-timing-function:linear !important; animation-fill-mode:forwards !important; }
+    .panela.pulando, .cav.pinta { animation:none !important; scale:1 !important; }
+  }
 </style>
 </head>
 <body>
@@ -1342,7 +1366,7 @@ function conquistar(id) {
   const q = CONQUISTAS.find(c => c.id === id); if (!q) return;
   extra.conq.push(id); xp += 30; salvar(); hud(true);
   const t = document.createElement('div'); t.className = 'conquista'; t.setAttribute('role', 'status');
-  t.innerHTML = `<span>${q.ic}</span><div><small>Conquista desbloqueada · +30 XP</small>${q.t}</div>`;
+  t.innerHTML = `<span>${q.ic}</span><div><small>Conquista nova <i>+30 XP</i></small>${q.t}</div>`;
   document.body.append(t); setTimeout(() => t.remove(), 3700);
   canal(`✨ <b>${ELA}</b> conquistou <b>${q.t}</b>!`, 'conq');
   const a = som(); if (a) [523, 659, 784, 1047].forEach((f, k) => tom(f, a.currentTime + k * .09, .5, 'triangle', .09));
@@ -1491,7 +1515,7 @@ function irParaFase(f) {
     Object.assign(heroi, FASES[f].inicio); alvo = null; aoChegar = null;
     desenharFase(); camera(true);
     const fx = document.createElement('div'); fx.className = 'faixa';
-    fx.innerHTML = `<small>Fase ${f + 1} de ${FASES.length} · ${FASES[f].hora}</small><b>${FASES[f].nome}</b>`;
+    fx.innerHTML = `<small>Fase ${f + 1} de ${FASES.length}</small><b>${FASES[f].nome}</b><em>${FASES[f].hora}</em>`;
     document.body.append(fx); setTimeout(() => fx.remove(), 1800);
     canal(`🗺️ <b>${ELA}</b> chegou à fase ${f + 1}: <b>${FASES[f].nome}</b>!`, 'sis');
     if (CHEGADA[f]) setTimeout(() => { if (fase === f) aviso(CHEGADA[f]); }, 2000);
@@ -2011,6 +2035,7 @@ function view(html, topo, brilho) {
   pararJogo(); aoFechar = fecharPainel; pararMusica();
   const fundo = cenaAtual ? `url(img/cenas/${cenaAtual}.webp)` : '';
   painel.style.setProperty('--cena', fundo || 'none'); painel.classList.toggle('com-cena', !!fundo);
+  html = html.replace(/<p class="kicker"([^>]*)>([\s\S]*?)<\/p>/, (m, at, k) => { const partes = k.split(' · '); return partes.length > 1 ? `<p class="kicker chips"${at}>${partes.map(x => `<span class="chip">${x}</span>`).join('')}</p>` : m; });
   app.innerHTML = `<div class="card" role="dialog" aria-modal="true">${fundo ? `<div class="cena-img" style="background-image:${fundo}"></div>` : ''}${topo}<button class="fechar" aria-label="Voltar para a vila">✕</button><div class="card-corpo">${html}</div></div>`;
   app.querySelector('.fechar').onclick = () => (aoFechar || fecharPainel)();
   painel.hidden = false; hud(brilho); painel.scrollTop = 0;
@@ -2038,7 +2063,7 @@ function start() {
   cenaAtual = 'quarto';
   view(`<p class="kicker">${PROLOGO.kicker}</p><h1>${PROLOGO.titulo}</h1>${PROLOGO.texto}
     <div class="dica-jogo"><b>Como jogar:</b> use o controle no canto da tela (ou as setas do teclado) para andar, ou toque no mapa. Chegou perto de alguém, toque em <b>Falar</b>. Quem tem um desafio pra você mostra um <b>!</b> dourado.</div>
-    <button class="primary">${PROLOGO.botao}</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt="${ELA}"></div>`);
+    <div class="actions"><button class="primary">${PROLOGO.botao}</button></div>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt="${ELA}"></div>`);
   const comecar = () => { cap = 0; xp = 0; salvar(); fecharPainel(); boasVindas(); musica(true); aviso(`Toque no mapa para andar (ou segure e arraste). Comece pelo seu irmão, o ${NPCS[0].nome}!`); };
   on('.primary', comecar); aoFechar = comecar;
 }
@@ -2597,7 +2622,7 @@ const JOGOS = {
         const agua = app.querySelector('#agua'), msg = app.querySelector('#msg'), peixes = embaralhar([...Array(dourados).fill('🐠'), ...Array(outros).fill('🐟')]);
         peixes.forEach((p, k) => depois(k * (dur - 1600) / peixes.length, () => { const f = document.createElement('span'); f.className = 'peixe'; f.dataset.p = p; f.textContent = p;
           const esq = Math.random() < .5, y = 14 + Math.random() * 68; f.style.top = `${y}%`; f.style.setProperty('--de', esq ? '-15%' : '110%'); f.style.setProperty('--ate', esq ? '110%' : '-15%');
-          f.style.scale = esq ? '-1 1' : '1 1'; f.style.animationDuration = `${1.3 + Math.random() * .7}s`; agua.append(f); depois(2200, () => f.remove()); }));
+          f.style.scale = esq ? '-1 1' : '1 1'; f.style.setProperty('animation-duration', `${1.3 + Math.random() * .7}s`, 'important'); agua.append(f); depois(2200, () => f.remove()); }));
         depois(dur + 400, () => {
           const ops = embaralhar([...new Set([dourados, dourados - 1, dourados + 1, dourados + 2])]);
           msg.innerHTML = `Quantos 🐠 amarelinhos passaram?<div class="answers quatro">${ops.map(n => `<button data-v="${n}">${n}</button>`).join('')}</div>`;
@@ -2612,7 +2637,7 @@ const JOGOS = {
       return;
     }
     if (l.tipo === 'ponto') {  // segure para esquentar e solte para esfriar: mantenha o fogo na faixa verde, que anda
-      let calor = 20, vc = 0, zona = 40, zAlvo = 40, prog = 0, segura = false, acabou = false, ult = 0, tempo = 30;
+      let calor = 20, vc = 0, zona = 40, zAlvo = 40, prog = 0, segura = false, acabou = false, ult = 0, tempo = 35;
       view(`<p class="kicker">🍿 <span id="pts">0</span>% · ⏱ <span id="tmp">${tempo}</span>s</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
         <div class="ponto-campo"><div class="termo"><i class="zona-v" id="zona"></i><i class="agulha" id="agulha"></i></div><div class="panela" id="panela">${icoLugar(l)}</div><div class="ponto-prog"><i id="prog"></i></div></div>
         <button class="primary" id="fogo" style="touch-action:none">🔥 Segure para esquentar</button><p class="note" id="msg" role="status"></p>`, topo);
@@ -2624,11 +2649,11 @@ const JOGOS = {
       let estouro = 0;
       const loop = t => { const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t; if (acabou) return;
         vc += (segura ? 120 : -95) * dt; vc = Math.max(-70, Math.min(70, vc)); calor = Math.max(0, Math.min(100, calor + vc * dt)); if (calor === 0 || calor === 100) vc = 0;
-        if (Math.abs(zAlvo - zona) < 1) zAlvo = 12 + Math.random() * 64; zona += Math.sign(zAlvo - zona) * Math.min(Math.abs(zAlvo - zona), (14 + prog * .12) * dt);
-        const dentro = calor >= zona && calor <= zona + 24;
-        prog = Math.max(0, Math.min(100, prog + (dentro ? 16 : -9) * dt));
+        if (Math.abs(zAlvo - zona) < 1) zAlvo = 8 + Math.random() * 60; zona += Math.sign(zAlvo - zona) * Math.min(Math.abs(zAlvo - zona), (14 + prog * .12) * dt);
+        const dentro = calor >= zona && calor <= zona + 30;
+        prog = Math.max(0, Math.min(100, prog + (dentro ? 20 : -4) * dt));
         zonaEl.style.bottom = `${zona}%`; ag.style.bottom = `${calor}%`; pr.style.width = `${prog}%`; app.querySelector('#pts').textContent = prog | 0;
-        pan.classList.toggle('pulando', dentro); msg.textContent = dentro ? 'No ponto! As pipocas estão pulando!' : calor > zona + 24 ? 'Quente demais! Vai queimar!' : 'Esquenta mais um pouco...';
+        pan.classList.toggle('pulando', dentro); msg.textContent = dentro ? 'No ponto! As pipocas estão pulando!' : calor > zona + 30 ? 'Quente demais! Vai queimar!' : 'Esquenta mais um pouco...';
         if (dentro && (estouro -= dt) <= 0) { estouro = .18; const p = document.createElement('span'); p.className = 'pula'; p.textContent = '🍿'; p.style.left = `${30 + Math.random() * 40}%`; pan.parentElement.append(p); depois(900, () => p.remove()); }
         if (prog >= 100) { acabou = true; pararJogo(); return depois(300, () => fecho(l.premio)); }
         quadro = requestAnimationFrame(loop); };
@@ -2983,7 +3008,7 @@ const JOGOS = {
 
 // ================= FINAL: o castelo e o prêmio =================
 function final() {
-  pararJogo(); fecharFala(); painel.hidden = true;
+  pararJogo(); fecharFala(); painel.hidden = true; document.body.classList.add('no-final');
   const f = document.getElementById('final');
   const clarao = document.createElement('div'); clarao.className = 'clarao'; document.body.append(clarao);
   setTimeout(() => {

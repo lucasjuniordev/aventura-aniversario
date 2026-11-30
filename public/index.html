@@ -992,6 +992,22 @@
     .girar-cel svg { width:64px; height:64px; animation:girar-cel 2.4s ease-in-out infinite; }
     @keyframes girar-cel { 0%, 30% { rotate:-90deg; } 60%, 100% { rotate:0deg; } }
   }
+  /* login e vales */
+  .login-l { display:block; margin:10px 0 6px; font:700 16px/1.35 'Alegreya Sans', sans-serif; color:var(--ink); }
+  .login-i { width:100%; min-height:48px; padding:10px 14px; border-radius:12px; border:2px solid var(--gold3); background:#fffaf0; font:500 18px 'Alegreya Sans', sans-serif; color:var(--ink); }
+  .login-i:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .login-msg:empty { display:none; } .login-msg { color:#a8323f; }
+  .vale-bt { min-height:44px; padding:10px 18px; border-radius:12px; border:2px solid var(--gold); color:#fff4da; font:700 16px 'Alegreya Sans', sans-serif; cursor:pointer;
+    background:linear-gradient(180deg, #cf5262, var(--ruby2)); box-shadow:0 3px 0 #4e111b; }
+  .vale-bt:disabled { opacity:.5; }
+  .vales li { display:grid; gap:8px; align-items:center; }
+  .vales li .vale-bt { justify-self:start; }
+  .vales li.usado { border-style:solid; border-color:#5fb07a; background:#eefaf1; }
+  .vale-ok { font:700 14px 'Alegreya Sans', sans-serif; color:#2f7a4a; }
+  .vale-link { font:600 14px 'Alegreya Sans', sans-serif; color:var(--ruby); }
+  .vale-conf { font:500 15px/1.35 'Alegreya Sans', sans-serif; } .vale-conf div { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .vale-login { display:grid; gap:8px; justify-items:center; }
+  .vales-box .login-i { margin-bottom:8px; }
 </style>
 </head>
 <body>
@@ -1871,12 +1887,14 @@ function diario() {
     <p class="lembrancas">${(extra.lembrancas || []).map(p => `<span title="${esc(p[1])}">${p[0]} ${esc(p[1])}</span>`).join('') || '<i class="vazio">Ainda nenhuma. Toque nos cantinhos ilustrados espalhados pelos mapas.</i>'}</p>
     <h3>Missões extras (${MISSOES.filter(m => estado(m) === 'feita').length}/${MISSOES.length})</h3>
     <ol class="trilha">${MISSOES.map(m => `<li class="${estado(m) === 'feita' ? '' : 'nao'}">${estado(m) === 'feita' ? '✅' : estado(m) ? '⏳' : '❔'} <b>${m.quem}</b>${estado(m) ? `<small>${esc(m.pedido)}</small>` : '<small>Fale com ela no mapa dela</small>'}</li>`).join('')}</ol>
+    ${extra.fim ? '<h3>Seus vales</h3><div class="vales-box"></div>' : ''}
     <h3>Conquistas (${extra.conq.length}/${CONQUISTAS.length})</h3>
     <div class="conqs">${CONQUISTAS.map(q => `<div class="${extra.conq.includes(q.id) ? '' : 'nao'}"><span>${q.ic}</span><div><b>${q.t}</b><br>${q.d}</div></div>`).join('')}</div>
     <h3>As canções da família (${extra.notas.length}/${TRILHA.length})</h3>
     <ol class="trilha">${TRILHA.map((t, i) => extra.notas.includes(i) ? `<li><b>🎵 ${t.m}</b> <small>${t.momento || ''}</small><br>${t.s}</li>` : `<li class="nao">🎵 Canção ainda escondida no reino</li>`).join('')}</ol>
     </div><button class="primary">Voltar ao mapa</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`);
   on('.primary', fecharPainel);
+  const vb = app.querySelector('.vales-box'); if (vb) ligarVales(vb);
 }
 // menino, cachorro e gato passeiam sozinhos: escolhem um ponto livre perto de casa, andam, param um pouco
 function chamarEscudeiro() {
@@ -2077,7 +2095,76 @@ function boasVindas() {
   setTimeout(() => canal(DICAS[0], 'sis'), 4000);
   setTimeout(() => conquistar('passos'), 1500);
 }
+// ---- quem está jogando: a aniversariante (resgata os vales) ou visitante (joga tudo, mas não resgata) ----
+const QUEM = 'aventura-quem', VALES_K = 'aventura-vales', WPP = '5561995111876';
+// resposta da pergunta secreta, embaralhada em sha-256 (o texto da resposta não fica no código)
+const SENHA = ['fd86ba4a00c63dc88c39b784d4f812c7ea7732d9f3ead33d940dcfd80d2571a6', '55d0d2e055ef0bcd5e0136bb5d586b14a9d41ca2c1c9094cd7251ae7ed09e1a5'];
+const lerJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const gravarJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let quem = lerJSON(QUEM, null);  // 'ela' | 'visita' | null
+const ehEla = () => quem === 'ela';
+async function confereResposta(txt) {
+  const emos = txt.match(/\p{Extended_Pictographic}/gu) || [];
+  const palavras = txt.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().match(/[a-z]+/g) || [];
+  const tokens = new Set([...emos, ...palavras.flatMap(w => [w, w.replace(/s$/, ''), w.replace(/z?inh[oa]s?$/, 'a')])]);
+  for (const t of tokens) {
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('aventura-ray:' + t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+    if (SENHA.includes(h)) return true;
+  }
+  return false;
+}
+const formLogin = () => `<label class="login-l" for="resp">Qual emoji está do lado do nome do ${ELE} no seu WhatsApp?</label>
+  <input id="resp" class="login-i" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Digite o emoji ou o nome dele">
+  <p class="note login-msg" role="alert"></p>`;
+function ligarLogin(raiz, ok) {
+  const inp = raiz.querySelector('#resp'), msg = raiz.querySelector('.login-msg'), bt = raiz.querySelector('#entrar');
+  const tentar = async () => {
+    if (!inp.value.trim()) { msg.textContent = 'Escreva a resposta primeiro.'; inp.focus(); return; }
+    bt.disabled = true;
+    if (await confereResposta(inp.value)) { quem = 'ela'; gravarJSON(QUEM, quem); plim(); ok(); }
+    else { bt.disabled = false; erroSom(); msg.textContent = 'Não é esse. Confira o emoji do lado do nome dele no seu WhatsApp e tente de novo.'; inp.select(); }
+  };
+  bt.onclick = tentar; inp.onkeydown = e => { if (e.key === 'Enter') tentar(); };
+}
+function login(seguir) {
+  cenaAtual = 'quarto';
+  view(`<p class="kicker">Antes de começar</p><h2>Quem está aí?</h2><p>Se você é a aniversariante, responda para liberar os seus presentes no final.</p>
+    ${formLogin()}<div class="actions"><button class="vale-bt" id="entrar">Entrar</button><button class="ghost" id="visita">Só quero conhecer o jogo</button></div>`,
+    `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`);
+  const visita = () => { quem = 'visita'; gravarJSON(QUEM, quem); fecharPainel(); seguir(); };
+  ligarLogin(app, () => { fecharPainel(); seguir(); });
+  app.querySelector('#visita').onclick = visita; aoFechar = visita;
+}
+// vales do final: só a aniversariante resgata, uma vez cada; o resgate abre uma mensagem pronta no WhatsApp do Junior
+const agora = () => { const d = new Date(); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')} às ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const linkVale = (k, r) => `https://wa.me/${WPP}?text=${encodeURIComponent(`💌 Resgate de vale\n\n${FINAL.vales[k]}\n\nOi, meu escudeiro! Resgatei este vale da Aventura da Aniversariante. Pode preparar! 🥰\n\nCódigo: ${r.cod} · ${r.quando}`)}`;
+function valesHTML() {
+  const r = lerJSON(VALES_K, {});
+  return `<ul class="vales">${FINAL.vales.map((v, k) => `<li data-k="${k}" class="${r[k] ? 'usado' : ''}"><span>${v}</span>${!ehEla() ? '' : r[k]
+      ? `<span class="vale-ok">Resgatado em ${r[k].quando}</span><a class="vale-link" href="${linkVale(k, r[k])}" target="_blank" rel="noopener">Abrir a mensagem de novo</a>`
+      : `<button class="vale-bt" data-a="resgatar">💌 Resgatar</button>`}</li>`).join('')}</ul>
+    ${ehEla() ? '<p class="note">Cada vale pode ser resgatado uma vez. O resgate abre uma mensagem pronta no WhatsApp do ' + ELE + '.</p>'
+      : `<div class="vale-login"><p class="note">Os vales são só da aniversariante.</p><button class="ghost" data-a="souela">Sou a ${ELA}</button></div>`}`;
+}
+function ligarVales(box) {
+  box.innerHTML = valesHTML();
+  box.querySelectorAll('[data-a="resgatar"]').forEach(b => b.onclick = () => {
+    const li = b.closest('li'), k = +li.dataset.k;
+    b.outerHTML = `<div class="vale-conf"><b>Resgatar agora?</b> Só dá para resgatar uma vez.<div><button class="vale-bt" data-a="sim">Sim, resgatar</button><button class="ghost" data-a="nao">Agora não</button></div></div>`;
+    li.querySelector('[data-a="nao"]').onclick = () => ligarVales(box);
+    li.querySelector('[data-a="sim"]').onclick = () => {
+      const r = lerJSON(VALES_K, {}); if (r[k]) return ligarVales(box);
+      r[k] = { quando: agora(), cod: `VALE${k + 1}-${Math.random().toString(36).slice(2, 6).toUpperCase()}` }; gravarJSON(VALES_K, r);
+      const url = linkVale(k, r[k]); plim(); confete();
+      if (!window.open(url, '_blank')) location.href = url;
+      ligarVales(box);
+    };
+  });
+  const sou = box.querySelector('[data-a="souela"]');
+  if (sou) sou.onclick = () => { box.querySelector('.vale-login').innerHTML = `${formLogin()}<button class="vale-bt" id="entrar">Entrar</button>`; ligarLogin(box, () => ligarVales(box)); box.querySelector('#resp').focus(); };
+}
 function start() {
+  if (!quem) return login(start);
   const s = carregar();
   extra = { ...novoExtra(), ...(s?.extra || {}) };
   hud(); desenharMundo(); desenharNotas();
@@ -3043,7 +3130,7 @@ function final() {
       <div class="card final-carta">
         <div class="carta"><h2 class="title">A carta do escudeiro</h2>${CARTA.map(t => `<p class="abre">${t}</p>`).join('')}<div class="selo" aria-hidden="true">♥</div></div>
         <p class="premio">${FINAL.premio}</p>
-        <ul class="vales">${FINAL.vales.map(v => `<li>${v}</li>`).join('')}</ul>
+        <div class="vales-box"></div>
         <p class="despedida">${FINAL.despedida}</p>
         <div class="epilogo"><h3>Epílogo</h3><p>${FINAL.epilogo}</p></div>
         <div class="creditos"><h3>Os moradores desta aventura</h3><ul class="elenco">${CREDITOS.map(([a, b, im], k) => `<li style="animation-delay:${k * .12}s"><span class="fotos">${im.split(',').map(x => `<img src="img/${x}.webp" alt="">`).join('')}</span><b>${esc(b)}</b><small>${esc(a)}</small></li>`).join('')}</ul><p class="creditos-fim">nada acontece por acaso</p></div>
@@ -3054,7 +3141,7 @@ function final() {
     fanfarra(); confete(); setTimeout(confete, 2200); pararMusica();
     const ouvir = f.querySelector('#ouvir'); ouvir.onclick = () => { pararMusica(); tocarMusica('final', true); ouvir.textContent = '🎵 Tocando “A Bênção”'; };
     setTimeout(() => { if (!mudo) ouvir.click(); }, 1800);  // ainda dentro do toque que abriu o final, para o celular deixar tocar
-    extra.fim = true; salvar();
+    extra.fim = true; salvar(); ligarVales(f.querySelector('.vales-box'));
     f.querySelector('#vila-de-novo').onclick = () => { f.hidden = true; chamarEscudeiro(); canal(`💞 <b>${ELE}</b> agora passeia pelo reino com <b>${ELA}</b>!`, 'conq'); };
     f.querySelector('#recomecar').onclick = () => { try { localStorage.removeItem(CHAVE); } catch {} for (let k = BICHOS.length - 1; k >= 0; k--) if (BICHOS[k].segue) BICHOS.splice(k, 1); f.hidden = true; cap = -1; xp = 0; extra = novoExtra(); fase = 0; Object.assign(heroi, FASES[0].inicio); desenharFase(); start(); };
     f.querySelector('#vila-de-novo').focus({ preventScroll: true });

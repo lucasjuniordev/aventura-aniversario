@@ -31,3 +31,7 @@ O progresso fica salvo no navegador dela (`aventura-v4`). Artes: Google Flow (ma
 ## Rodar e publicar
 
 Abrir `public/index.html` no navegador, ou `npx wrangler dev`. Cloudflare Workers só com assets estáticos; o Workers Builds publica cada push na `main`. O site fica fora das buscas (`noindex` e `X-Robots-Tag`).
+
+## Login e vales
+
+Na primeira vez, o jogo pergunta qual emoji está do lado do nome do Junior no WhatsApp dela. A resposta fica no código só como sha-256 (`SENHA`). Quem não sabe joga como visitante: faz a aventura inteira, mas não resgata os vales. Os vales do final (e do diário, depois do final) podem ser resgatados uma vez cada; o resgate fica salvo no aparelho (`aventura-vales`) e abre uma mensagem pronta no WhatsApp do Junior (`WPP`), com o vale, um código e a hora.

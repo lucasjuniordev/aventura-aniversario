@@ -26,7 +26,13 @@ A jornada é um reino só, atravessado num dia: cada fase tem a sua hora (`FASES
 
 Cada fase tem cantinhos para tocar (lista `LUGARES`), notas musicais escondidas e quem passeia pela vila (lista `BICHOS`), além das missões extras (`MISSOES`).
 
-O progresso fica salvo no navegador dela (`aventura-v4`). Artes: Google Flow (mapas, personagens, retratos e cenas). Emojis 3D: Fluent Emoji (jsDelivr; sem internet fica o emoji do sistema). Som: `public/sons/fanfarra.mp3` ("Success Fanfare Trumpets", freesound_community no Pixabay).
+O progresso fica salvo no navegador dela (`aventura-v5`; trocar o número zera tudo de todo mundo, como foi feito em 30/11). Dá pra instalar como app pelo menu do navegador ("Adicionar à tela inicial" / "Instalar app"): abre em tela cheia, sem barra (`manifest.webmanifest`). Artes: Google Flow (mapas, personagens, retratos e cenas). Emojis 3D: Fluent Emoji (jsDelivr; sem internet fica o emoji do sistema). Som: `public/sons/fanfarra.mp3` ("Success Fanfare Trumpets", freesound_community no Pixabay).
+
+## Prêmios e teatrinho
+
+O que ela ganha nos cantinhos (raspadinha, barraca, barco, etc.) fica guardado em `aventura-premios-v5` e aparece no diário e no final em "Prêmios dos cantinhos". Só pra ela (login certo) aparece o botão **Mandar a lista pro Junior**, que abre o WhatsApp com a lista agrupada. O cinema virou um teatrinho de bonecos: um ato de abertura, um ato por capítulo já feito (mapa da fase, o morador e a Vitória) e o "Continua..." no castelo.
+
+Tocar em qualquer coisa do mapa (morador, cantinho, bicho ou nota) faz ela andar até lá e interagir.
 
 ## Rodar e publicar
 
@@ -34,4 +40,4 @@ Abrir `public/index.html` no navegador, ou `npx wrangler dev`. Cloudflare Worker
 
 ## Login e vales
 
-Na primeira vez, o jogo pergunta qual emoji está do lado do nome do Junior no WhatsApp dela. A resposta fica no código só como sha-256 (`SENHA`). Quem não sabe joga como visitante: faz a aventura inteira, mas não resgata os vales. Os vales do final (e do diário, depois do final) podem ser resgatados uma vez cada; o resgate fica salvo no aparelho (`aventura-vales`) e abre uma mensagem pronta no WhatsApp do Junior (`WPP`), com o vale, um código e a hora.
+Na primeira vez, o jogo pergunta qual emoji está do lado do nome do Junior no WhatsApp dela. A resposta fica no código só como sha-256 (`SENHA`). Quem não sabe joga como visitante: faz a aventura inteira, mas não resgata os vales. Os vales do final (e do diário, depois do final) podem ser resgatados uma vez cada; o resgate fica salvo no aparelho (`aventura-vales-v5`) e abre uma mensagem pronta no WhatsApp do Junior (`WPP`), com o vale, um código e a hora.

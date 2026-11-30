@@ -842,6 +842,7 @@
   .lembrancas span { padding:4px 10px; border-radius:999px; background:#fff8e6; border:1.5px solid var(--gold3); font-weight:700; font-size:14px; }
   /* conquista aparece no alto, sem tampar os botões dos cartões */
   .conquista { top:calc(max(10px, env(safe-area-inset-top)) + 4px) !important; bottom:auto !important; z-index:8000; }
+  .momento { margin:-4px 0 10px; font:800 12px 'Alegreya Sans', sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--ruby); }
 </style>
 </head>
 <body>
@@ -1019,23 +1020,23 @@ const FINAL = {
 };
 // As canções da família: uma nota escondida para cada canção, com a mensagem de cada uma
 // (trecho: espaço para o trecho da letra, se quiser colocar)
-const TRILHA = [
-  { m: 'Eu Te Vejo Em Tudo', trecho: '', s: 'Lembra? Foi com ela que a Bíblia entrou no nosso casamento. Antes de qualquer coisa, a Palavra abriu o caminho, e é ela que guia a nossa história até hoje.' },
-  { m: 'Move Your Heart', trecho: '', s: 'Essa tocou na minha entrada. Antes de prometer qualquer coisa pra você, eu entreguei os meus planos a Deus.' },
-  { m: "You'll Be In My Heart", trecho: '', s: 'A entrada da florista! Um momento de ternura, de cuidado e de um amor que fica no coração pra sempre.' },
-  { m: 'Amigo, Estou Aqui', trecho: '', s: 'A música dos amigos de verdade: os que caminham com a gente em todos os momentos. Você é a minha melhor amiga.' },
-  { m: 'Nesta Noite o Amor Chegou', trecho: '', s: 'Tocou na entrada das demoiselles, anunciando que alguma coisa linda estava pra começar.' },
-  { m: 'From This Moment On', trecho: '', s: 'A entrada da placa: “a partir deste momento”. Foi ali que eu entendi que tudo ia mudar, e pra melhor.' },
-  { m: 'A Thousand Years', trecho: '', s: 'A SUA entrada. Eu nunca vou esquecer de te ver chegando. Eu te amaria por mil anos, e mais mil.' },
-  { m: 'Bondade de Deus', trecho: '', s: 'Com ela a cerimônia começou, lembrando que Deus foi fiel em cada passo até ali. E continua sendo.' },
-  { m: 'Touch Of Heaven', trecho: '', s: 'O fundo dos nossos votos. Antes de prometer um ao outro, a gente prometeu ficar perto do Senhor.' },
-  { m: 'Take All of Me', trecho: '', s: 'A hora das alianças: entrega completa, a Deus e um ao outro.' },
-  { m: 'Jesus Meu Primeiro Amor', trecho: '', s: 'A primeira coisa que fizemos como marido e mulher foi lembrar quem está no centro da nossa casa.' },
-  { m: 'Grace to Grace', trecho: '', s: 'A aliança ficou oficial. E, mais do que um papel, ela é sustentada pela graça, dia após dia.' },
-  { m: 'Touch The Sky', trecho: '', s: 'O amor que a gente vive nasce primeiro do amor de Deus. Foi com ela que entregamos os nossos sonhos a Ele.' },
-  { m: 'Relentless', trecho: '', s: 'A trilha das nossas fotos: um amor que não desiste e que fica em todos os momentos.' },
-  { m: 'Only Wanna Sing', trecho: '', s: 'A saída do cortejo! Pura alegria e gratidão, porque toda festa nossa é pra honrar a Deus.' },
-  { m: 'A Bênção', trecho: '', s: 'Saímos do altar debaixo dessa bênção, pedindo que Deus acompanhe a nossa família por todas as gerações. Hoje eu peço de novo, pelo seu novo ano.' },
+const TRILHA = [  // significado de cada música, a partir do "Roteiro Explicado" do casamento que o Lucas passou (sem os trechos das letras)
+  { m: 'Eu Te Vejo Em Tudo', momento: 'Entradas · a Bíblia', trecho: '', s: 'A Bíblia entrou primeiro, mostrando que Jesus era o convidado de honra. É a voz de Deus que dá direção e vida, e é ela o alicerce da nossa história.' },
+  { m: 'Move Your Heart', momento: 'Entradas · o noivo', trecho: '', s: 'Na minha entrada, antes de fazer aliança com você, eu entreguei a Deus a minha vida: os sonhos, os planos e o futuro.' },
+  { m: "You'll Be In My Heart", momento: 'Entradas · a florista', trecho: '', s: 'A florista trouxe pureza, alegria e beleza: um momento de ternura, de um amor que cuida e permanece.' },
+  { m: 'Amigo, Estou Aqui', momento: 'Entradas · os padrinhos', trecho: '', s: 'A música da cumplicidade e da lealdade: os amigos de verdade, que caminham com a gente. O nosso amor também é parceria pra todos os momentos.' },
+  { m: 'Nesta Noite o Amor Chegou', momento: 'Entradas · as demoiselles', trecho: '', s: 'As demoiselles anunciaram a celebração do amor: alegria, harmonia e uma história linda prestes a começar.' },
+  { m: 'From This Moment On', momento: 'Entradas · a placa', trecho: '', s: 'A placa anunciou que uma nova história ia começar: o amor, a escolha e a promessa de caminhar lado a lado a partir daquele dia.' },
+  { m: 'A Thousand Years', momento: 'Entradas · a noiva', trecho: '', s: 'A SUA entrada: o momento mais esperado e sonhado. Um amor que atravessa o tempo e a promessa de caminhar juntos por toda a vida.' },
+  { m: 'Bondade de Deus', momento: 'Celebração · o começo', trecho: '', s: 'A cerimônia começou reconhecendo que Deus foi fiel em cada etapa da nossa história, e que Ele continua sendo o fundamento da nossa família.' },
+  { m: 'Touch Of Heaven', momento: 'Celebração · os votos', trecho: '', s: 'O fundo dos nossos votos. Antes de prometer fidelidade um ao outro, a gente prometeu caminhar cada vez mais perto do Senhor.' },
+  { m: 'Take All of Me', momento: 'Celebração · as alianças', trecho: '', s: 'As alianças são mais que um símbolo: são entrega completa. Assim como a gente se entrega a Deus, a gente se entregou um ao outro.' },
+  { m: 'Jesus Meu Primeiro Amor', momento: 'Celebração · marido e mulher', trecho: '', s: 'O nosso primeiro ato como marido e mulher foi lembrar que Cristo é o centro da nossa casa. A nossa família nasce da comunhão com Ele.' },
+  { m: 'Grace to Grace', momento: 'Celebração · a assinatura', trecho: '', s: 'A aliança ficou oficial. Mais do que um documento, ela é sustentada todos os dias pela graça de Deus.' },
+  { m: 'Touch The Sky', momento: 'Celebração · a entrega', trecho: '', s: 'O amor que sustenta a nossa aliança nasce primeiro do amor de Deus. Começamos a caminhada entregando a Ele os nossos planos e sonhos.' },
+  { m: 'Relentless', momento: 'Celebração · as fotos', trecho: '', s: 'Mais do que um registro, as fotos lembram que a nossa família é sustentada por um amor que não desiste e permanece em todos os momentos.' },
+  { m: 'Only Wanna Sing', momento: 'Celebração · a saída do cortejo', trecho: '', s: 'Na saída, pura alegria e gratidão: toda celebração nossa tem um propósito maior, honrar a Deus, a razão da nossa história.' },
+  { m: 'A Bênção', momento: 'Celebração · a saída dos noivos', trecho: '', s: 'Saímos do altar debaixo de uma bênção: que Deus acompanhe a nossa família hoje e por todas as gerações que virão.' },
 ];
 // mensagens de músicas que não são notas do mapa (a do Cayo)
 const MSG_EXTRA = { "I'm a Believer": 'A música da festa! Quando ela toca, ninguém fica parado, e eu sempre acabo olhando pra você dançando. 🕺' };
@@ -1460,7 +1461,7 @@ function pegarNota(i) {
   const t = TRILHA[i], n = extra.notas.length;
   if (!pausado()) {  // cartão da canção encontrada: disco girando, nome e a mensagem dela
     cenaAtual = null;
-    view(`<p class="kicker">Canção ${n} de ${TRILHA.length} encontrada!</p><div class="disco" aria-hidden="true"><span>🎵</span></div><h2>${esc(t.m)}</h2>
+    view(`<p class="kicker">Canção ${n} de ${TRILHA.length} encontrada!</p><div class="disco" aria-hidden="true"><span>🎵</span></div><h2>${esc(t.m)}</h2><p class="momento">${esc(t.momento || '')}</p>
       ${t.trecho ? `<p class="ref">“${esc(t.trecho)}”</p>` : ''}<p class="msg-cancao">${esc(t.s)}</p><span class="xp">+15 XP</span>
       <button class="primary" id="ok">Guardar no diário</button>`, topoLivre('🎼'), true);
     app.querySelector('#ok').onclick = fecharPainel;
@@ -1689,7 +1690,7 @@ function diario() {
     <h3>Conquistas (${extra.conq.length}/${CONQUISTAS.length})</h3>
     <div class="conqs">${CONQUISTAS.map(q => `<div class="${extra.conq.includes(q.id) ? '' : 'nao'}"><span>${q.ic}</span><div><b>${q.t}</b><br>${q.d}</div></div>`).join('')}</div>
     <h3>As canções da família (${extra.notas.length}/${TRILHA.length})</h3>
-    <ol class="trilha">${TRILHA.map((t, i) => extra.notas.includes(i) ? `<li><b>🎵 ${t.m}</b><br>${t.s}</li>` : `<li class="nao">🎵 ??? · ache a nota escondida pela vila</li>`).join('')}</ol>
+    <ol class="trilha">${TRILHA.map((t, i) => extra.notas.includes(i) ? `<li><b>🎵 ${t.m}</b> <small>${t.momento || ''}</small><br>${t.s}</li>` : `<li class="nao">🎵 ??? · ache a nota escondida pela vila</li>`).join('')}</ol>
     </div><button class="primary">Voltar para a vila</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`);
   on('.primary', fecharPainel);
 }

@@ -744,6 +744,15 @@
   .quebra { position:relative; }
   .quebra .espia { position:absolute; inset:3px; border-radius:6px; background:url(img/jardim.webp) center / cover; box-shadow:0 0 0 3px var(--gold); animation:pop .2s ease; z-index:3; }
   #espiar { display:block; margin:8px auto 0; padding:6px 14px; font-size:14px; }
+  /* cavaletes e gemas pintados no Flow */
+  .cavalete { background:url(img/cavalete.webp) center bottom / contain no-repeat; overflow:hidden; }
+  .cavalete::before, .cavalete::after { display:none; }
+  .cavalete.pego { animation:balancar .3s; }
+  .gema { border:0; border-radius:0; transform:scale(.92); box-shadow:none; background:center / contain no-repeat !important; filter:brightness(.8) saturate(.85) drop-shadow(0 6px 6px #0006); }
+  .gema::before, .gema::after { display:none; }
+  .gema.rubi { background-image:url(img/gema-rubi.webp) !important; } .gema.esmeralda { background-image:url(img/gema-esmeralda.webp) !important; }
+  .gema.safira { background-image:url(img/gema-safira.webp) !important; } .gema.topazio { background-image:url(img/gema-topazio.webp) !important; }
+  .gema.acesa { transform:scale(1.06); filter:brightness(1.35) saturate(1.2) drop-shadow(0 0 18px #fff); box-shadow:none; }
 </style>
 </head>
 <body>
@@ -1857,6 +1866,7 @@ const depois = (ms, fn) => timers.push(setTimeout(fn, ms));
 const erroSom = () => { const a = som(); if (a) tom(196, a.currentTime, .22, 'sawtooth', .05); };
 const topoJogo = () => cap < CAPITULOS.length ? iconeCap(cap) : topoLivre('🏰');
 
+const MURO = Object.assign(new Image(), { src: 'img/muro.webp' });  // carrega antes do grafite
 const JOGOS = {
   // 1. Charadas: três perguntas de múltipla escolha; errar não tem castigo
   charadas(fim, k = 0, lista = CHARADAS, nome = 'Pergunta') {
@@ -1883,8 +1893,9 @@ const JOGOS = {
       <div class="cores" role="group" aria-label="Cor da lata">${CORES.map((c, i) => `<button data-v="${i}" class="${i ? '' : 'on'}" style="--c:${c}" aria-label="Cor ${i + 1}" aria-pressed="${!i}"></button>`).join('')}</div>
       <p class="note" id="msg" role="status">Pinte por cima do molde antes do tempo acabar. A tinta acabou? Sacuda a lata!</p>`, topoJogo());
     const cv = app.querySelector('canvas'), g = cv.getContext('2d'), msg = app.querySelector('#msg'), barra = app.querySelector('#tinta'), btS = app.querySelector('#sacudir');
-    g.fillStyle = muro; g.fillRect(0, 0, 320, 240); g.strokeStyle = junta; g.lineWidth = 2;  // muro de tijolos
-    for (let y = 0; y < 240; y += 20) { g.beginPath(); g.moveTo(0, y); g.lineTo(320, y); g.stroke(); for (let x = (y / 20) % 2 ? 0 : 20; x < 320; x += 40) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 20); g.stroke(); } }
+    if (MURO.complete && MURO.naturalWidth) { const vira = Math.random() < .5; g.save(); if (vira) { g.translate(320, 0); g.scale(-1, 1); } g.drawImage(MURO, 0, 0, 320, 240); g.restore(); }  // muro pintado (Flow)
+    else { g.fillStyle = muro; g.fillRect(0, 0, 320, 240); g.strokeStyle = junta; g.lineWidth = 2;  // reserva: muro de tijolos desenhado
+      for (let y = 0; y < 240; y += 20) { g.beginPath(); g.moveTo(0, y); g.lineTo(320, y); g.stroke(); for (let x = (y / 20) % 2 ? 0 : 20; x < 320; x += 40) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 20); g.stroke(); } } }
     const forma = c => {
       c.beginPath();
       if (molde.forma === 'coracao') { c.moveTo(160, 212); c.bezierCurveTo(20, 130, 50, 18, 160, 78); c.bezierCurveTo(270, 18, 300, 130, 160, 212); }
@@ -1934,7 +1945,7 @@ const JOGOS = {
   theo(fim) {
     const META = 10, N = 6; let pegou = 0, tempo = 35, acabou = false, vivos = 0;
     view(`<p class="kicker">Pegou: <span id="pts">0</span>/${META} · ⏱ <span id="tmp">${tempo}</span>s</p><h2>Pega o Theo!</h2>
-      <div class="cavaletes">${Array.from({ length: N }, (_, i) => `<button class="cavalete" data-v="${i}" aria-label="Cavalete ${i + 1}" style="--tinta:${['#ff6b8b', '#6bc5ff', '#ffd36b', '#8ff0b4', '#c77dff', '#ff9f43'][Math.random() * 6 | 0]}"><span class="tela"></span><span class="quem"></span></button>`).join('')}<div class="respingo" hidden></div></div>
+      <div class="cavaletes">${Array.from({ length: N }, (_, i) => `<button class="cavalete" data-v="${i}" aria-label="Cavalete ${i + 1}" style="--tinta:${['#ff6b8b', '#6bc5ff', '#ffd36b', '#8ff0b4', '#c77dff', '#ff9f43'][Math.random() * 6 | 0]}"><span class="quem"></span></button>`).join('')}<div class="respingo" hidden></div></div>
       <p class="note" id="msg" role="status">Toque no Theo quando ele aparecer! 🐶 O Snow vale 2. 🪣 Lata de tinta faz sujeira.</p>`, topoJogo());
     const cav = [...app.querySelectorAll('.cavalete')], msg = app.querySelector('#msg'), resp = app.querySelector('.respingo');
     const placar = () => { app.querySelector('#pts').textContent = pegou; };
@@ -1974,7 +1985,7 @@ const JOGOS = {
     const sortear = () => { vel = 1.9 + Math.random() * 1.6; fi = Math.random() * 6; vento = [-2, -1, 0, 0, 1, 2][Math.random() * 6 | 0];
       const v = app.querySelector('#vento'); if (v) v.textContent = vento ? `💨 Vento ${vento < 0 ? '←'.repeat(-vento) : '→'.repeat(vento)}` : '💨 Sem vento'; };
     view(`<p class="kicker">Gols: <span id="gols">0</span>/3 · Chutes: <span id="chutes">0</span>/5</p><h2>Bate o pênalti!</h2>
-      <div class="campo"><span class="vento" id="vento"></span><div class="gol"></div><img class="goleiro" src="img/npc-henrique.webp" alt="Henrique no gol"><i class="mira" aria-hidden="true"></i><i class="bola">⚽</i>
+      <div class="campo"><span class="vento" id="vento"></span><div class="gol"></div><img class="goleiro" src="img/goleiro-henrique.webp" alt="Henrique no gol"><i class="mira" aria-hidden="true"></i><i class="bola">⚽</i>
         <div class="forca-bar" aria-hidden="true"><i></i></div><div class="juizo" id="juizo" aria-live="polite"></div></div>
       <button class="primary" id="chutar">🎯 Travar a mira</button>
       <p class="note" id="msg" role="status">1º toque: trava a mira. 2º toque: a força. Olho no vento e no goleiro!</p>`, topoJogo());

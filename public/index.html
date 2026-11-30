@@ -1871,7 +1871,7 @@ const JOGOS = {
   },
   // Randerson: grafite contra o relógio. O molde e o muro são sorteados; a lata esvazia e precisa ser sacudida
   grafite(fim) {
-    const MOLDES = [{ t: 'ROS', f: 118 }, { t: 'ROS', f: 118 }, { t: 'V♥L', f: 96 }, { t: '30', f: 160 }, { forma: 'coracao' }, { forma: 'estrela' }];
+    const MOLDES = [{ t: 'ROS', f: 118 }, { t: 'ROS', f: 118 }, { t: 'RANDIM', f: 84 }, { t: 'RANDIM', f: 84 }, { t: 'E.T.', f: 130 }, { t: 'E.T.', f: 130 }, { t: 'V♥L', f: 96 }, { t: '30', f: 160 }, { forma: 'coracao' }, { forma: 'estrela' }];
     const MUROS = [['#9c4a33', '#7a3624'], ['#6d6a75', '#55525c'], ['#a8794a', '#835a33'], ['#3f5c7a', '#2f465e'], ['#5b7a4a', '#465f39']];
     const molde = MOLDES[Math.random() * MOLDES.length | 0], [muro, junta] = MUROS[Math.random() * MUROS.length | 0];
     const CORES = embaralhar(['#ff5fa2', '#5fd3ff', '#ffe08a', '#8ff0b4', '#c77dff', '#ff9f43']).slice(0, 5);
@@ -1892,7 +1892,9 @@ const JOGOS = {
       c.closePath();
     };
     const m = document.createElement('canvas'); m.width = 320; m.height = 240; const mg = m.getContext('2d');
-    const fonte = `900 ${molde.f}px Impact, "Arial Black", sans-serif`;
+    let tam = molde.f || 100; const fonteDe = t => `900 ${t}px Impact, "Arial Black", sans-serif`;
+    if (!molde.forma) { mg.font = fonteDe(tam); while (mg.measureText(molde.t).width > 292 && tam > 40) mg.font = fonteDe(tam -= 4); }  // a palavra cabe no muro em qualquer fonte
+    const fonte = fonteDe(tam);
     if (molde.forma) { forma(mg); mg.fill(); } else { mg.font = fonte; mg.textAlign = 'center'; mg.textBaseline = 'middle'; mg.fillText(molde.t, 160, 124); }
     const px = mg.getImageData(0, 0, 320, 240).data, alvos = [];
     for (let y = 4; y < 240; y += 8) for (let x = 4; x < 320; x += 8) if (px[(y * 320 + x) * 4 + 3] > 128) alvos.push({ x, y, ok: false });
@@ -1917,7 +1919,7 @@ const JOGOS = {
       alvos.forEach(a => { if (!a.ok && Math.hypot(a.x - x, a.y - y) < 15) a.ok = true; });
       const pct = Math.round(alvos.filter(a => a.ok).length / alvos.length * 100); app.querySelector('#pct').textContent = pct;
       if (pct >= META) { feito = true; pararJogo(); const est = tempo > TEMPO * .5 ? 3 : tempo > TEMPO * .25 ? 2 : 1;
-        msg.textContent = `Obra-prima! ${'⭐'.repeat(est)} Assinada: ROS ✍️`; plim(); confete(); depois(1300, fim); }
+        msg.textContent = `Obra-prima! ${'⭐'.repeat(est)} Assinada: ${molde.t && molde.t !== '30' && molde.t !== 'V♥L' ? molde.t : 'ROS'} ✍️`; plim(); confete(); depois(1300, fim); }
     };
     cv.addEventListener('pointerdown', e => { pintando = true; cv.setPointerCapture(e.pointerId); pintar(e); });
     cv.addEventListener('pointermove', e => { if (pintando) pintar(e); });

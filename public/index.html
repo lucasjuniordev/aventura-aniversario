@@ -733,6 +733,14 @@
   /* pênaltis: vento */
   .vento { position:absolute; left:8px; top:6px; z-index:2; padding:2px 8px; border-radius:999px; background:#0006; color:#fff; font:800 13px 'Alegreya Sans', sans-serif; }
   .gemas.trocando .gema { transition:transform .5s ease; }
+  /* cenários pintados atrás dos minijogos */
+  .campo { background:linear-gradient(#0000 20%, #3f8f37e6 62%), url(img/cenas/futebol.webp) center 8% / 150% auto no-repeat, #3f8f37; }
+  .campo .gol { background:repeating-linear-gradient(45deg, #ffffff38 0 2px, transparent 2px 10px), repeating-linear-gradient(-45deg, #ffffff38 0 2px, transparent 2px 10px), #0002; box-shadow:0 0 0 2px #0002; }
+  .cavaletes { background:linear-gradient(#0002, #0006), url(img/cenas/atelie.webp) center / cover; }
+  .ceu-baloes { background:linear-gradient(#bfe6ffd9, #eaf6ffb3 55%, #fff7e600), url(img/cenas/portao.webp) center bottom / cover; }
+  .gema { position:relative; overflow:hidden; }
+  .gema::before { content:''; position:absolute; inset:14%; border-radius:18%; background:linear-gradient(135deg, #fff8 0 30%, transparent 31% 69%, #0003 70%); pointer-events:none; }
+  .gema::after { content:''; position:absolute; left:16%; top:16%; width:24%; height:24%; border-radius:50%; background:#fffc; filter:blur(2px); pointer-events:none; }
 </style>
 </head>
 <body>

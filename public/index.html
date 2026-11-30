@@ -197,7 +197,7 @@
   .npc img { height:10.5cqh; width:auto; pointer-events:none; filter:drop-shadow(0 3px 2px #0007); }
   .npc small { margin-top:-1px; font:800 clamp(10px, 1.6cqh, 13px)/1.2 'Alegreya Sans', sans-serif; color:#fff4da; white-space:nowrap;
     background:#2a180bd9; border:1px solid var(--gold3); border-radius:999px; padding:1px 7px; }
-  .npc.depois img { filter:grayscale(.4) brightness(.85) drop-shadow(0 3px 2px #0007); }
+  .npc.depois img { filter:drop-shadow(0 3px 2px #0007); }
   .balao { position:absolute; top:-3.6cqh; left:50%; translate:-50% 0; width:max(22px, 3.4cqh); height:max(22px, 3.4cqh); border-radius:50%;
     display:none; place-items:center; font:900 max(14px, 2.1cqh)/1 'Alegreya Sans', sans-serif; }
   .npc.agora .balao, .portao.aberto .balao { display:grid; color:#3e2405; background:linear-gradient(#ffe79a, var(--gold)); border:2px solid var(--gold3); animation:pular 1s ease-in-out infinite; }
@@ -335,7 +335,7 @@
 
   /* controles */
   .controles { position:fixed; z-index:90; left:0; right:0; bottom:max(14px, env(safe-area-inset-bottom)); pointer-events:none; }
-  .stick { position:absolute; left:18px; bottom:0; width:124px; height:124px; border-radius:50%; pointer-events:auto; touch-action:none;
+  .stick { display:none !important; position:absolute; left:18px; bottom:0; width:124px; height:124px; border-radius:50%; pointer-events:auto; touch-action:none;
     background:radial-gradient(circle, #0b0f2455, #0b0f24aa); border:3px solid #e3ae4a99; box-shadow:0 8px 20px #0007; display:grid; place-items:center; }
   .stick i { width:56px; height:56px; border-radius:50%; background:radial-gradient(circle at 40% 35%, #ffe9a8, var(--gold) 60%, #9a6a1f); border:3px solid #5a3820; box-shadow:0 4px 10px #0008; transition:transform .08s; }
   .stick.ativo { border-color:var(--gold); }
@@ -1432,12 +1432,22 @@ function irParaFase(f) {
 }
 function montarMundo() {
   // toque no chão: anda até lá (o joystick tem prioridade)
+  let dedo = null;
+  const pontoDo = e => { const r = mundoEl.getBoundingClientRect(); return { x: Math.max(1, Math.min(99, (e.clientX - r.left) / r.width * 100)), y: Math.max(1, Math.min(99, (e.clientY - r.top) / r.height * 100)) }; };
   mundoEl.addEventListener('pointerdown', e => {
     if (pausado() || e.target.closest('button')) return;
-    const r = mundoEl.getBoundingClientRect();
-    alvo = { x: (e.clientX - r.left) / r.width * 100, y: (e.clientY - r.top) / r.height * 100 }; aoChegar = null;
-    marcarAlvo(alvo);
+    // ímã: tocou perto de um morador, bicho, cantinho, nota ou portal? conta como tocar nele (personagem pequeno fica fácil)
+    const perto = [...mundoEl.querySelectorAll('.npc, .bicho, .lugar, .nota, .portao')].map(el => { const b = el.getBoundingClientRect();
+      return { el, d: Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2)) - Math.max(b.width, b.height) / 2 }; })
+      .filter(o => o.d < 36).sort((a, b) => a.d - b.d)[0];
+    if (perto) { perto.el.click(); return; }
+    dedo = e.pointerId; try { mundoEl.setPointerCapture(dedo); } catch {}
+    alvo = pontoDo(e); aoChegar = null; marcarAlvo(alvo);
   });
+  // segurando e arrastando, ela segue o dedo
+  mundoEl.addEventListener('pointermove', e => { if (e.pointerId !== dedo || pausado()) return; alvo = pontoDo(e); aoChegar = null; });
+  const soltarDedo = e => { if (e.pointerId !== dedo) return; dedo = null; if (alvo) marcarAlvo(alvo); };
+  mundoEl.addEventListener('pointerup', soltarDedo); mundoEl.addEventListener('pointercancel', soltarDedo);
   addEventListener('resize', medir);
   desenharFase();
   requestAnimationFrame(passo);
@@ -1958,7 +1968,7 @@ function start() {
   view(`<p class="kicker">${PROLOGO.kicker}</p><h1>${PROLOGO.titulo}</h1>${PROLOGO.texto}
     <div class="dica-jogo"><b>Como jogar:</b> use o controle no canto da tela (ou as setas do teclado) para andar, ou toque no mapa. Chegou perto de alguém, toque em <b>Falar</b>. Quem tem um desafio pra você mostra um <b>!</b> dourado.</div>
     <button class="primary">${PROLOGO.botao}</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt="${ELA}"></div>`);
-  const comecar = () => { cap = 0; xp = 0; salvar(); fecharPainel(); boasVindas(); musica(true); aviso(`Comece pelo seu irmão, o ${NPCS[0].nome}: desça a trilha do Velho Oeste!`); };
+  const comecar = () => { cap = 0; xp = 0; salvar(); fecharPainel(); boasVindas(); musica(true); aviso(`Toque no mapa para andar (ou segure e arraste). Comece pelo seu irmão, o ${NPCS[0].nome}!`); };
   on('.primary', comecar); aoFechar = comecar;
 }
 async function falarCom(i) {

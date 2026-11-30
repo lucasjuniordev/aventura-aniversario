@@ -212,8 +212,6 @@
   .npc:focus-visible, .portao:focus-visible { outline:3px solid var(--gold); outline-offset:2px; border-radius:10px; }
   .heroi { position:absolute; height:11.5cqh; translate:-50% -100%; pointer-events:none; filter:drop-shadow(0 3px 2px #0007);
     transition-property:left, top; transition-timing-function:linear; }
-  .heroi.esquerda { scale:-1 1; }
-  .heroi.andando { animation:passo .34s ease-in-out infinite; }
   @keyframes passo { 50% { transform:translateY(-5%) rotate(2deg); } }
   .aviso { position:absolute; left:50%; bottom:2.5%; translate:-50% 0; z-index:2000; width:max-content; max-width:90%; margin:0; pointer-events:none;
     font:700 15px/1.35 'Alegreya Sans', sans-serif; color:var(--ink); text-align:center; background:var(--parch);
@@ -1008,6 +1006,11 @@
   .vale-conf { font:500 15px/1.35 'Alegreya Sans', sans-serif; } .vale-conf div { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
   .vale-login { display:grid; gap:8px; justify-items:center; }
   .vales-box .login-i { margin-bottom:8px; }
+  /* música tocando com um cartão aberto: vira uma faixa pequena no topo e o vídeo continua tocando escondido */
+  body:has(#painel:not([hidden])) .yt { top:calc(max(6px, env(safe-area-inset-top)) + 2px) !important; right:8px; left:auto; width:auto; max-width:60vw; z-index:6100; }
+  body:has(#painel:not([hidden])) .yt .yt-msg { display:none !important; }
+  body:has(#painel:not([hidden])) .yt iframe { position:absolute !important; width:2px !important; height:2px !important; opacity:.01; pointer-events:none; }
+  .ouvir-c { margin-top:6px; min-height:36px; padding:6px 14px; border-radius:999px; border:2px solid var(--gold3); background:#fff8e6; font:700 14px 'Alegreya Sans', sans-serif; color:var(--ruby); cursor:pointer; }
 </style>
 </head>
 <body>
@@ -1285,6 +1288,13 @@ const MUSICAS = {
   'Cayo': ["I'm a Believer", 'xCP7bCJxxm8'],
   final: ['A Bênção', 'v8gaG2ed01I'],
 };
+// as canções do casamento (as notas musicais): o vídeo de cada uma, para tocar quando ela acha a nota
+const YT_TRILHA = {
+  'Eu Te Vejo Em Tudo': 'SFiu3KLNd34', 'Move Your Heart': 'nb0-2txcXRg', "You'll Be In My Heart": 'w0ZHlp6atUQ', 'Amigo, Estou Aqui': 'oat0l_Dau2Y',
+  'Nesta Noite o Amor Chegou': 'CHIVt2YD9aM', 'From This Moment On': 'a-Lp2uC_1lg', 'A Thousand Years': 'rtOvBOTyX00', 'Bondade de Deus': 'coKTcmR0hgQ',
+  'Touch Of Heaven': '60r9HxPgivg', 'Take All of Me': 'W-wOiO7UEO8', 'Jesus Meu Primeiro Amor': 'SRYvje6Dv_I', 'Grace to Grace': 'NS3OgXaHoyc',
+  'Touch The Sky': 'y1RQciil7B0', 'Relentless': '4N9mCUsTapY', 'Only Wanna Sing': 'fz1vGNMvQOU', 'A Bênção': 'v8gaG2ed01I',
+};
 // ===============================================================================================
 
 const app = document.getElementById('app'), painel = document.getElementById('painel');
@@ -1307,20 +1317,23 @@ const carregar = () => { try { return JSON.parse(localStorage.getItem(CHAVE)); }
 // ---- fanfarra e confete ----
 let mudo = (() => { try { return localStorage.getItem('aventura-mudo') === '1'; } catch { return false; } })();
 const FANFARRA = new Audio('sons/fanfarra.mp3'); FANFARRA.preload = 'auto'; FANFARRA.volume = .6;
-function tocarMusica(nome, forcar) {
-  const m = MUSICAS[nome], el = document.getElementById('yt');
-  if (!m || (mudo && !forcar) || el.dataset.id === m[1]) return;
-  el.dataset.id = m[1]; el.hidden = false; el.classList.toggle('mini', nome === 'final'); el.classList.remove('aberto');
-  const t = TRILHA.find(x => x.m.toLowerCase() === m[0].toLowerCase()) || (MSG_EXTRA[m[0]] && { s: MSG_EXTRA[m[0]] });
-  el.innerHTML = `<p><span class="yt-t">🎵 ${esc(m[0])}</span><button aria-label="Parar a música">✕</button></p>${t ? `<div class="yt-msg">${t.trecho ? `<i>“${esc(t.trecho)}”</i><br>` : ''}${esc(t.s)}</div>` : ''}<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&playsinline=1&rel=0" title="${esc(m[0])}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+// tipo: 'npc' (toca perto do morador e para ao se afastar), 'nota' (canção achada: toca até acabar ou até chegar perto de alguém), 'final'
+function tocarYT(titulo, id, tipo, forcar) {
+  const el = document.getElementById('yt');
+  if (!id || (mudo && !forcar) || el.dataset.id === id) return;
+  el.dataset.id = id; el.dataset.tipo = tipo; el.hidden = false; el.classList.toggle('mini', tipo === 'final'); el.classList.remove('aberto');
+  const t = TRILHA.find(x => x.m.toLowerCase() === titulo.toLowerCase()) || (MSG_EXTRA[titulo] && { s: MSG_EXTRA[titulo] });
+  el.innerHTML = `<p><span class="yt-t">🎵 ${esc(titulo)}</span><button aria-label="Parar a música">✕</button></p>${t ? `<div class="yt-msg">${t.trecho ? `<i>“${esc(t.trecho)}”</i><br>` : ''}${esc(t.s)}</div>` : ''}<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="${esc(titulo)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   el.querySelector('button').onclick = pararMusica; el.querySelector('.yt-t').onclick = () => el.classList.toggle('aberto');
 }
+function tocarMusica(nome, forcar) { const m = MUSICAS[nome]; if (m) tocarYT(m[0], m[1], nome === 'final' ? 'final' : 'npc', forcar); }
+function tocarCancao(i, forcar) { const t = TRILHA[i]; if (t) tocarYT(t.m, YT_TRILHA[t.m], 'nota', forcar); }
 // carrega a API do player do YouTube uma vez só
 function ytApi() {
   if (window.YT?.Player) return Promise.resolve();
   return ytApi.p ||= new Promise((ok, erro) => { window.onYouTubeIframeAPIReady = ok; const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = erro; document.head.append(sc); });
 }
-function pararMusica() { const el = document.getElementById('yt'); el.hidden = true; el.innerHTML = ''; delete el.dataset.id; }
+function pararMusica() { const el = document.getElementById('yt'); el.hidden = true; el.innerHTML = ''; delete el.dataset.id; delete el.dataset.tipo; }
 function fanfarra() { if (mudo) return; FANFARRA.currentTime = 0; FANFARRA.play().catch(() => {}); }
 // ---- sons sintetizados (melodia original da vila, batida da pista, plim das notas) ----
 let ac = null;
@@ -1630,7 +1643,7 @@ function passo(t) {
     else if (livre(nx, heroi.y)) heroi.x = nx;   // desliza pela parede
     else if (livre(heroi.x, ny)) heroi.y = ny;
     const andou = heroi.x !== antes[0] || heroi.y !== antes[1];
-    if (Math.abs(vx) > .2) heroi.esq = vx < 0;
+    if (Math.abs(vx) > .35) heroi.esq = vx < 0;  // só vira quando anda de lado de verdade (não fica trocando ao subir ou descer)
     el.classList.toggle('andando', andou);
     if (!andou && alvo && ++travado > 20) { alvo = null; aoChegar = null; travado = 0; }   // bateu numa parede: desiste
     if (andou) { travado = 0; if (t - ultimaPoeira > 170 && !reduz) { ultimaPoeira = t; poeira(); } }
@@ -1664,6 +1677,7 @@ function pegarNota(i) {
       ${t.trecho ? `<p class="ref">“${esc(t.trecho)}”</p>` : ''}<p class="msg-cancao">${esc(t.s)}</p><span class="xp">+15 XP</span>
       <button class="primary" id="ok">Guardar no diário</button>`, topoLivre('🎼'), true);
     app.querySelector('#ok').onclick = fecharPainel;
+    tocarCancao(i);
   } else aviso(`🎵 ${t.m} (${n}/${TRILHA.length})`);
   canal(`🎵 <b>${ELA}</b> achou <b>${esc(t.m)}</b>: ${esc(t.s)}`, 'sis');
   conquistar('nota1');
@@ -1891,10 +1905,11 @@ function diario() {
     <h3>Conquistas (${extra.conq.length}/${CONQUISTAS.length})</h3>
     <div class="conqs">${CONQUISTAS.map(q => `<div class="${extra.conq.includes(q.id) ? '' : 'nao'}"><span>${q.ic}</span><div><b>${q.t}</b><br>${q.d}</div></div>`).join('')}</div>
     <h3>As canções da família (${extra.notas.length}/${TRILHA.length})</h3>
-    <ol class="trilha">${TRILHA.map((t, i) => extra.notas.includes(i) ? `<li><b>🎵 ${t.m}</b> <small>${t.momento || ''}</small><br>${t.s}</li>` : `<li class="nao">🎵 Canção ainda escondida no reino</li>`).join('')}</ol>
+    <ol class="trilha">${TRILHA.map((t, i) => extra.notas.includes(i) ? `<li><b>🎵 ${t.m}</b> <small>${t.momento || ''}</small><br>${t.s}<br><button class="ouvir-c" data-c="${i}">▶ Ouvir</button></li>` : `<li class="nao">🎵 Canção ainda escondida no reino</li>`).join('')}</ol>
     </div><button class="primary">Voltar ao mapa</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`);
   on('.primary', fecharPainel);
   const vb = app.querySelector('.vales-box'); if (vb) ligarVales(vb);
+  app.querySelectorAll('.ouvir-c').forEach(b => b.onclick = () => tocarCancao(+b.dataset.c, true));
 }
 // menino, cachorro e gato passeiam sozinhos: escolhem um ponto livre perto de casa, andam, param um pouco
 function chamarEscudeiro() {
@@ -1958,7 +1973,7 @@ function vizinho() {
   const chave = achou ? achou.tipo + (achou.i ?? '') : '';
   if (chave === (perto?.chave ?? '')) return;
   perto = achou ? { ...achou, chave } : null;
-  if (perto?.tipo === 'npc') tocarMusica(NPCS[perto.i].nome); else pararMusica();  // a música abre perto do morador e fecha ao se afastar
+  if (perto?.tipo === 'npc') tocarMusica(NPCS[perto.i].nome); else if (document.getElementById('yt').dataset.tipo === 'npc') pararMusica();  // a música do morador abre perto dele e fecha ao se afastar; a canção de uma nota segue tocando
   mundoEl.querySelectorAll('.npc').forEach(b => b.classList.toggle('perto', perto?.tipo === 'npc' && perto.i === +b.dataset.i));
   mundoEl.querySelectorAll('.lugar').forEach(b => b.classList.toggle('perto', perto?.tipo === 'lugar' && perto.i === +b.dataset.l));
   acaoEl.hidden = !perto;
@@ -2075,7 +2090,7 @@ function icoJogo(i) { return `<img class="ico-img" src="img/icones/jogo-${CAPITU
 function icoLugar(l) { return `<img class="ico-img" src="img/icones/lugar-${l.id}.webp" alt="${l.ic}" draggable="false">`; }
 const iconeCap = i => `<div class="crest"><span class="crest-emo">${icoJogo(i)}</span></div>`;
 function view(html, topo, brilho) {
-  pararJogo(); aoFechar = fecharPainel; pararMusica();
+  pararJogo(); aoFechar = fecharPainel;
   const fundo = cenaAtual ? `url(img/cenas/${cenaAtual}.webp)` : '';
   painel.style.setProperty('--cena', fundo || 'none'); painel.classList.toggle('com-cena', !!fundo);
   html = html.replace(/<p class="kicker"([^>]*)>([\s\S]*?)<\/p>/, (m, at, k) => { const partes = k.split(' · '); return partes.length > 1 ? `<p class="kicker chips"${at}>${partes.map(x => `<span class="chip">${x}</span>`).join('')}</p>` : m; });
@@ -2877,6 +2892,7 @@ const JOGOS = {
   },
   // Luzia: a melodia das gemas, mais longa e mais rápida a cada rodada; na 3ª toca de trás pra frente, na 4ª as gemas trocam de lugar depois de tocar. 3 vidas
   sequencia(fim) {
+    pararMusica();  // jogo de ouvir a melodia
     const GEMAS = [['rubi', 'Rubi'], ['esmeralda', 'Esmeralda'], ['safira', 'Safira'], ['topazio', 'Topázio']];
     const RODADAS = [{ n: 4, passo: 600 }, { n: 5, passo: 520 }, { n: 5, passo: 500, inverso: true }, { n: 6, passo: 430, troca: true }];
     let r = 0, seq = [], pos = 0, ouvindo = false, vidas = 3;

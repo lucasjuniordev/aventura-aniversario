@@ -863,6 +863,41 @@
   .acao .ico { width:26px; height:26px; flex:none; }
   .acao span { display:flex; flex-direction:column; min-width:0; overflow:hidden; text-overflow:ellipsis; }
   .acao small { font:800 11px/1.1 'Alegreya Sans', sans-serif; letter-spacing:.08em; text-transform:uppercase; opacity:.75; }
+  /* show do Cayo: estrada em perspectiva estilo Guitar Hero */
+  .card.show .show-topo { display:flex; gap:10px; align-items:center; justify-content:center; margin:2px 0 6px; }
+  .card.show .show-yt { margin:0; flex:none; width:120px; height:68px; }
+  .card.show .show-yt iframe { width:120px !important; height:68px !important; }
+  .show-hud { flex:1; max-width:190px; display:grid; grid-template-columns:1fr auto; gap:4px 8px; align-items:center; font:800 15px 'Alegreya Sans', sans-serif; color:var(--ink); }
+  .show-hud #mult { padding:1px 8px; border-radius:999px; background:#2a180b; color:#ffe08a; font-size:13px; }
+  .show-hud .vida, .show-hud .prog { grid-column:1 / -1; height:8px; border-radius:999px; background:#0003; overflow:hidden; }
+  .show-hud .vida i { display:block; height:100%; background:linear-gradient(90deg, #ff4d5e, #ffd23f 45%, #3fd16a); transition:width .25s; }
+  .show-hud .prog i { display:block; height:100%; width:0; background:#3d8bff; }
+  .palco-pista { perspective:420px; perspective-origin:50% 0; height:min(300px, calc(100dvh - 430px)); min-height:210px; margin:4px auto 0; max-width:330px; }
+  .estrada { position:relative; height:100%; display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; padding:0 8px; transform:rotateX(30deg); transform-origin:50% 100%; border-radius:10px 10px 0 0;
+    background:linear-gradient(90deg, #8a6b3f 0 4px, #1d1530 4px calc(100% - 4px), #8a6b3f calc(100% - 4px)); box-shadow:0 0 30px #c77dff44; overflow:hidden; }
+  .estrada.tocando { background-image:linear-gradient(90deg, #8a6b3f 0 4px, transparent 4px calc(100% - 4px), #8a6b3f calc(100% - 4px)), repeating-linear-gradient(180deg, transparent 0 46px, #ffffff1a 46px 49px), linear-gradient(#1d1530, #2a1d45); animation:trastes var(--bat, .5s) linear infinite; }
+  @keyframes trastes { to { background-position:0 0, 0 49px, 0 0; } }
+  .estrada.estrela { box-shadow:0 0 40px #ffd23f; } .estrada.estrela .pista-f { background:linear-gradient(transparent, #ffd23f22); }
+  .pista-f { position:relative; height:100%; border-left:1px solid #ffffff14; border-right:1px solid #ffffff14; touch-action:none; cursor:pointer; }
+  .pista-f .alvo { position:absolute; left:50%; bottom:18px; width:min(46px, 82%); aspect-ratio:1; translate:-50% 50%; border-radius:50%; border:4px solid var(--c); background:radial-gradient(#fff3 0 30%, transparent 32%), #0006; box-shadow:0 0 10px var(--c); }
+  .pista-f.toque .alvo { animation:bate .18s ease; } @keyframes bate { 50% { background:var(--c); scale:1.12; } }
+  .nota-g { position:absolute; left:50%; width:min(40px, 74%); aspect-ratio:1; translate:-50% -50%; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff 0 12%, var(--c) 40%, color-mix(in srgb, var(--c), #000 35%) 75%); border:3px solid #fff; box-shadow:0 0 10px var(--c), 0 3px 0 #0006; }
+  .nota-g.ok { animation:pegar .25s ease forwards; } .nota-g.erro { opacity:.2; filter:grayscale(1); }
+  .estrada .juizo { position:absolute; left:0; right:0; top:30%; text-align:center; font:900 24px 'Alegreya Sans', sans-serif; text-shadow:0 0 12px #000; z-index:3; pointer-events:none; }
+  .faisca { position:absolute; left:50%; bottom:18px; width:6px; height:6px; border-radius:50%; background:#fff; box-shadow:0 0 8px #ffe08a; animation:faisca .45s ease-out forwards; pointer-events:none; }
+  @keyframes faisca { to { transform:translate(var(--dx), var(--dy)); opacity:0; } }
+  .botoes-show { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; max-width:330px; margin:6px auto 0; }
+  .botoes-show button { height:50px; border-radius:14px; border:3px solid var(--c); background:color-mix(in srgb, var(--c), #fff 55%); font:900 15px 'Alegreya Sans', sans-serif; color:#2a180b; box-shadow:0 4px 0 color-mix(in srgb, var(--c), #000 40%); touch-action:none; }
+  .botoes-show button.on { transform:translateY(3px); box-shadow:0 1px 0 color-mix(in srgb, var(--c), #000 40%); background:var(--c); }
+  /* gemas da Luzia */
+  .regra { min-height:1.3em; margin:-4px 0 6px; font:800 14px 'Alegreya Sans', sans-serif; color:var(--ruby); }
+  .gemas.treme { animation:tremer .35s; }
+  .progresso-seq { display:flex; justify-content:center; gap:6px; min-height:12px; margin:2px 0 4px; }
+  .progresso-seq i { width:12px; height:12px; border-radius:50%; background:#0002; border:2px solid var(--gold3); }
+  .progresso-seq i.ok { background:var(--gold); box-shadow:0 0 6px #ffd36e; }
+  /* escadaria */
+  .escada-cv { display:block; width:100%; max-width:320px; aspect-ratio:320 / 440; max-height:calc(100dvh - 300px); object-fit:contain; margin:6px auto 0; border-radius:12px; border:3px solid var(--gold3); background:#2a1d45; }
+  #tocar[hidden] { display:none !important; }
 </style>
 </head>
 <body>
@@ -2163,8 +2198,84 @@ const JOGOS = {
     pararMusica();
     view(`<p class="kicker">O Show do Cayo</p><h2>Escolhe a música do show! 🎸</h2>
       <div class="answers">${SHOW.map((m, i) => `<button data-v="${i}">🎵 ${esc(m.m)}</button>`).join('')}</div>
-      <p class="note">As notas descem no ritmo da música. Toque nas cores quando elas passarem na linha!</p>`, topoJogo());
-    on('.answers button', v => JOGOS.danca(fim, { ...SHOW[+v], faixas: matchMedia('(pointer:coarse)').matches ? 4 : 5, show: true }));
+      <p class="note">As notas descem pela estrada no ritmo da música. Toque na faixa quando a nota chegar no círculo. Acertou 16 seguidas? Modo estrela!</p>`, topoJogo());
+    on('.answers button', v => JOGOS.palco(fim, SHOW[+v]));
+  },
+  // Cayo: show estilo Guitar Hero numa estrada em perspectiva; a música toca no YouTube e as notas descem no ritmo dela
+  palco(fim, o) {
+    const NF = 4, BATIDA = 60 / o.bpm, QUEDA = 1.7, LEAD = 3, CORES = ['#3fd16a', '#ff4d5e', '#ffd23f', '#3d8bff'];
+    const PADRAO = []; let ultF = Math.random() * NF | 0;
+    for (let b = 0; b < 60; b++) {
+      if (b > 3 && b % 8 === 7 && Math.random() < .55) { PADRAO.push(null); continue; }
+      const f = Math.random() < .22 ? ultF : (ultF + (Math.random() < .5 ? 1 : NF - 1) * (1 + (Math.random() * 2 | 0))) % NF; PADRAO.push(ultF = f);
+    }
+    const notas = PADRAO.map((f, b) => f === null ? null : { f, t: LEAD + b * BATIDA }).filter(Boolean);
+    PADRAO.forEach((f, b) => { if (f !== null && b > 12 && Math.random() < .22) notas.push({ f: (f + 2) % NF, t: LEAD + (b + .5) * BATIDA }); });   // colcheias no meio
+    PADRAO.forEach((f, b) => { if (f !== null && b > 36 && Math.random() < .14) notas.push({ f: (f + 1) % NF, t: LEAD + b * BATIDA }); });         // acordes no fim
+    notas.sort((a, b) => a.t - b.t);
+    pararMusica();
+    view(`<p class="kicker">🎸 No palco: ${esc(o.m)}</p><h2>O Show do Cayo!</h2>
+      <div class="show-topo"><div class="show-yt" style="background-image:url(https://i.ytimg.com/vi/${o.v}/hqdefault.jpg)"><div id="ytshow"></div></div>
+        <div class="show-hud"><b id="pts">0</b><span id="mult">x1</span><div class="vida" title="Animação do público"><i id="vida" style="width:60%"></i></div><div class="prog"><i id="prog"></i></div></div></div>
+      <button class="primary" id="tocar" hidden>${ICO.play} Toque para começar o show</button>
+      <div class="palco-pista"><div class="estrada" id="estrada">${CORES.map((c, f) => `<div class="pista-f" data-f="${f}" style="--c:${c}"><i class="alvo"></i></div>`).join('')}<div class="juizo" aria-live="polite"></div></div></div>
+      <div class="botoes-show">${CORES.map((c, f) => `<button data-f="${f}" style="--c:${c}" aria-label="Faixa ${f + 1}">${'DFJK'[f]}</button>`).join('')}</div>
+      <p class="note" id="msg">Toque na faixa (ou no botão da cor) quando a nota chegar no círculo!</p>`, topoJogo());
+    app.querySelector('.card').classList.add('ritmo', 'show');
+    const estrada = app.querySelector('#estrada'), faixas = [...app.querySelectorAll('.pista-f')], juizo = app.querySelector('.juizo'), msg = app.querySelector('#msg');
+    const ALT = () => faixas[0].clientHeight, LINHA = () => ALT() - 40;
+    notas.forEach(n => { n.el = document.createElement('i'); n.el.className = 'nota-g'; n.el.style.setProperty('--c', CORES[n.f]); n.el.style.top = '-40px'; faixas[n.f].append(n.el); });
+    let inicio = Infinity, pontos = 0, acertos = 0, combo = 0, maior = 0, vida = 60, acabou = false, estrela = false;
+    const a = som(), FIM_T = notas[notas.length - 1].t + 1.2;
+    const hud = () => { const mult = Math.min(4, 1 + (combo / 8 | 0)) * (estrela ? 2 : 1);
+      app.querySelector('#pts').textContent = pontos; app.querySelector('#mult').textContent = `x${mult}`; app.querySelector('#vida').style.width = `${vida}%`;
+      estrada.classList.toggle('estrela', estrela); return mult; };
+    const julgar = (txt, cor) => { juizo.textContent = txt; juizo.style.color = cor; juizo.style.animation = 'none'; void juizo.offsetWidth; juizo.style.animation = 'pop .25s ease'; };
+    const faisca = f => { for (let k = 0; k < 7; k++) { const s = document.createElement('i'); s.className = 'faisca'; s.style.setProperty('--dx', `${Math.random() * 60 - 30}px`); s.style.setProperty('--dy', `${-20 - Math.random() * 40}px`); faixas[f].append(s); depois(450, () => s.remove()); } };
+    const bater = f => {
+      if (acabou || inicio === Infinity) return;
+      faixas[f].classList.remove('toque'); void faixas[f].offsetWidth; faixas[f].classList.add('toque');
+      const t = performance.now() / 1000 - inicio, n = notas.find(x => x.f === f && !x.feito && Math.abs(x.t - t) < .15);
+      if (!n) { combo = 0; estrela = false; hud(); return; }
+      n.feito = true; n.el.classList.add('ok'); acertos++; maior = Math.max(maior, ++combo);
+      if (combo === 16 && !estrela) { estrela = true; julgar('⭐ Modo estrela!', '#ffe08a'); confete(); }
+      const d = Math.abs(n.t - t), mult = hud(); pontos += (d < .06 ? 100 : 60) * mult; vida = Math.min(100, vida + 2); hud();
+      if (!estrela || combo !== 16) julgar(d < .06 ? 'Perfeito!' : 'Boa!', d < .06 ? '#ffe08a' : '#8ff0b4');
+      faisca(f); if (a) tom(ESCALA([0, 3, 5, 7, 10, 12][(acertos + f) % 6]), a.currentTime, .22, 'square', .045);
+    };
+    faixas.forEach(el => el.addEventListener('pointerdown', e => { e.preventDefault(); bater(+el.dataset.f); }));
+    app.querySelectorAll('.botoes-show button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); bater(+b.dataset.f); b.classList.add('on'); depois(110, () => b.classList.remove('on')); }));
+    const tecla = e => { const f = ['d', 'f', 'j', 'k'].indexOf(e.key.toLowerCase()); if (f >= 0) { e.preventDefault(); if (!e.repeat) bater(f); } };
+    addEventListener('keydown', tecla); limpar.push(() => removeEventListener('keydown', tecla));
+    const encerrar = falhou => {
+      acabou = true; const pct = Math.round(acertos / notas.length * 100);
+      if (!falhou && pct >= 55) { fanfarra(); confete(); return fim(); }
+      view(`<p class="kicker">Fim do show</p><h2>${falhou ? 'O público pediu bis! 🎸' : `Quase! ${pct}% 🎸`}</h2><p>Pontos: <b>${pontos}</b> · maior combo: <b>${maior}</b>. ${falhou ? 'A animação do público acabou antes da música.' : 'Precisa acertar 55% das notas.'} O Cayo pediu mais uma!</p>
+        <button class="primary" id="denovo">${ICO.play} Tocar de novo</button>`, topoJogo());
+      app.querySelector('#denovo').onclick = () => JOGOS.guitarra(fim);
+    };
+    const quadroD = () => {
+      const t = performance.now() / 1000 - inicio, L = LINHA();
+      app.querySelector('#prog').style.width = `${Math.min(100, t / FIM_T * 100)}%`;
+      notas.forEach(n => {
+        if (n.feito) return;
+        const y = L - (n.t - t) / QUEDA * L; n.el.style.top = `${y}px`;
+        if (t - n.t > .15) { n.feito = true; n.el.classList.add('erro'); combo = 0; estrela = false; vida = Math.max(0, vida - 7); hud(); julgar('Ops!', '#ff9aa2'); }
+      });
+      if (vida <= 0) return encerrar(true);
+      if (t < FIM_T) { quadro = requestAnimationFrame(quadroD); return; }
+      encerrar(false);
+    };
+    const comecar = () => { if (inicio !== Infinity) return; inicio = performance.now() / 1000; estrada.classList.add('tocando'); estrada.style.setProperty('--bat', `${BATIDA}s`); quadro = requestAnimationFrame(quadroD); };
+    const bt = app.querySelector('#tocar'); let player = null;
+    bt.onclick = () => { if (player?.playVideo) player.playVideo(); depois(2000, () => { if (inicio === Infinity) { bt.hidden = true; comecar(); } }); };
+    depois(3000, () => { if (inicio === Infinity) bt.hidden = false; });
+    ytApi().then(() => {
+      if (!document.getElementById('ytshow')) return;
+      player = new YT.Player('ytshow', { host: 'https://www.youtube-nocookie.com', videoId: o.v, width: 160, height: 90,
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0, start: o.ini || 0 },
+        events: { onStateChange: e => { if (e.data === YT.PlayerState.PLAYING) { bt.hidden = true; comecar(); } } } });
+    }).catch(() => {});
   },
   // Rangel e Ciane: forca das flores (3 palavras sorteadas; a dica revela uma letra e custa uma flor)
   forca(fim, k = 0, lista = embaralhar(FORCA).slice(0, 3)) {
@@ -2446,66 +2557,96 @@ const JOGOS = {
       } else { travado = true; depois(800, () => { a.classList.remove('virada'); c.classList.remove('virada'); a.setAttribute('aria-label', 'Carta virada'); c.setAttribute('aria-label', 'Carta virada'); travado = false; }); }
     });
   },
-  // 5. Sequência: as gemas acendem numa ordem; ela repete. Três rodadas (3, 4 e 5 gemas)
+  // Luzia: a melodia das gemas, mais longa e mais rápida a cada rodada; na 3ª toca de trás pra frente, na 4ª as gemas trocam de lugar depois de tocar. 3 vidas
   sequencia(fim) {
     const GEMAS = [['rubi', 'Rubi'], ['esmeralda', 'Esmeralda'], ['safira', 'Safira'], ['topazio', 'Topázio']];
-    let rodada = 0, seq = [], pos = 0, ouvindo = false;
-    view(`<p class="kicker">Rodada <span id="rod">1</span> de 3</p><h2 id="tit">Observe as gemas...</h2>
-      <div class="gemas">${GEMAS.map(([k, n], i) => `<button class="gema ${k}" data-v="${i}" aria-label="${n}"></button>`).join('')}</div>
-      <p class="note" id="msg" role="status"></p>`, topoJogo());
-    const bt = [...app.querySelectorAll('.gema')], tit = app.querySelector('#tit'), msg = app.querySelector('#msg');
-    const acender = (i, ms = 420) => { const a = som(); if (a) tom(ESCALA([0, 4, 7, 12][i]), a.currentTime, ms / 1000 + .1, 'sine', .14); bt[i].classList.add('acesa'); depois(ms, () => bt[i].classList.remove('acesa')); };
+    const RODADAS = [{ n: 4, passo: 600 }, { n: 5, passo: 520 }, { n: 5, passo: 500, inverso: true }, { n: 6, passo: 430, troca: true }];
+    let r = 0, seq = [], pos = 0, ouvindo = false, vidas = 3;
+    view(`<p class="kicker">Rodada <span id="rod">1</span> de ${RODADAS.length} · <span id="vidas"></span></p><h2 id="tit">Observe as gemas...</h2>
+      <p class="regra" id="regra"></p><div class="gemas">${GEMAS.map(([k, n], i) => `<button class="gema ${k}" data-v="${i}" aria-label="${n}"></button>`).join('')}</div>
+      <div class="progresso-seq" id="prog"></div><p class="note" id="msg" role="status"></p>`, topoJogo());
+    const bt = [...app.querySelectorAll('.gema')], tit = app.querySelector('#tit'), msg = app.querySelector('#msg'), caixa = app.querySelector('.gemas');
+    const vid = () => { app.querySelector('#vidas').textContent = '♥'.repeat(vidas) + '♡'.repeat(3 - vidas); };
+    const acender = (i, ms = 380) => { const a = som(); if (a) tom(ESCALA([0, 4, 7, 12][i]), a.currentTime, ms / 1000 + .1, 'sine', .14); bt[i].classList.add('acesa'); depois(ms, () => bt[i].classList.remove('acesa')); };
+    const pontos = () => { const R = RODADAS[r]; app.querySelector('#prog').innerHTML = seq.map((_, k) => `<i class="${k < pos ? 'ok' : ''}"></i>`).join(''); };
     const mostrar = () => {
-      ouvindo = false; pos = 0; tit.textContent = 'Observe as gemas...'; app.querySelector('#rod').textContent = rodada + 1;
-      const passo = 650 - rodada * 110; seq.forEach((g, k) => depois(700 + k * passo, () => acender(g, passo - 200)));
-      depois(700 + seq.length * passo, () => { ouvindo = true; tit.textContent = 'Agora você! Toque na mesma ordem.'; });
+      const R = RODADAS[r]; ouvindo = false; pos = 0; tit.textContent = 'Observe as gemas...'; app.querySelector('#rod').textContent = r + 1; vid(); pontos();
+      app.querySelector('#regra').textContent = R.inverso ? '🔁 Agora é de trás pra frente!' : R.troca ? '🔀 Depois da melodia, as gemas trocam de lugar!' : '';
+      seq.forEach((g, k) => depois(800 + k * R.passo, () => acender(g, R.passo - 140)));
+      depois(800 + seq.length * R.passo, () => {
+        if (R.troca) { caixa.classList.add('trocando'); embaralhar(bt).forEach(b => caixa.append(b)); depois(450, () => caixa.classList.remove('trocando')); }
+        ouvindo = true; tit.textContent = R.inverso ? 'Sua vez: do fim pro começo!' : 'Sua vez! Toque na mesma ordem.';
+      });
     };
-    const nova = () => { seq = Array.from({ length: 3 + rodada }, () => Math.random() * 4 | 0);
-      if (rodada === 2) { const caixa = app.querySelector('.gemas'); embaralhar(bt).forEach(b => caixa.append(b)); msg.textContent = 'Opa! As gemas trocaram de lugar! 👀'; depois(1400, () => { msg.textContent = ''; }); }
-      mostrar(); };
+    const nova = () => { seq = Array.from({ length: RODADAS[r].n }, () => Math.random() * 4 | 0); mostrar(); };
     on('.gema', v => {
       if (!ouvindo) return;
-      acender(+v, 220);
-      if (+v !== seq[pos]) { ouvindo = false; msg.textContent = 'Nota errada! Olha de novo.'; return depois(900, () => { msg.textContent = ''; mostrar(); }); }
-      if (++pos === seq.length) {
-        ouvindo = false; rodada++;
-        if (rodada >= 3) { tit.textContent = 'Que lindo! Melodia perfeita!'; return depois(700, fim); }
-        msg.textContent = 'Isso! Próxima rodada.'; depois(1000, () => { msg.textContent = ''; nova(); });
+      const R = RODADAS[r], alvo = R.inverso ? seq[seq.length - 1 - pos] : seq[pos];
+      acender(+v, 200);
+      if (+v !== alvo) {
+        ouvindo = false; vidas--; vid(); erroSom(); caixa.classList.add('treme'); depois(400, () => caixa.classList.remove('treme'));
+        if (!vidas) { msg.textContent = 'As vidas acabaram! A Luzia começa a canção de novo.'; vidas = 3; r = 0; return depois(1500, () => { msg.textContent = ''; nova(); }); }
+        msg.textContent = 'Nota errada! Ouça de novo.'; return depois(1100, () => { msg.textContent = ''; mostrar(); });
+      }
+      pos++; pontos();
+      if (pos === seq.length) {
+        ouvindo = false; r++;
+        if (r >= RODADAS.length) { tit.textContent = 'Que lindo! Melodia perfeita!'; confete(); return depois(900, fim); }
+        msg.textContent = 'Isso! Próxima rodada.'; plim(); depois(1100, () => { msg.textContent = ''; nova(); });
       }
     });
-    nova();
+    vid(); nova();
   },
-  // Escadaria: ela sobe correndo; toque (ou espaço/seta para cima) para pular velas, vasos e as bolinhas do Snow
+  // Escadaria do castelo: ela pula de degrau em degrau (sozinha); toque à esquerda ou à direita para mudar de lado. Pegue corações, chegue a 40 degraus
   escada(fim) {
-    const META = 10;
-    let passou = 0, y = 0, vy = 0, obst = [], prox = 1, ult = 0, fundoX = 0, acabou = false;
-    view(`<p class="kicker">Degraus: <span id="pts">0</span>/${META}</p><h2>Suba a escadaria!</h2>
-      <canvas class="petalas" width="320" height="240" style="aspect-ratio:4/3" aria-label="Toque para pular"></canvas>
-      <p class="note" id="msg" role="status">Toque na tela (ou espaço) para pular.</p>`, topoLivre('🪜'));
+    const META = 40, Wc = 320, Hc = 440;
+    let px = 160, py = 380, vy = -520, cam = 0, degs = [], coracoes = 0, subiu = 0, alvoX = 160, ult = 0, acabou = false, vidas = 3;
+    view(`<p class="kicker">Degraus: <span id="pts">0</span>/${META} · ❤️ <span id="cor">0</span> · <span id="vid">♥♥♥</span></p><h2>Suba a escadaria!</h2>
+      <canvas class="escada-cv" width="${Wc}" height="${Hc}" style="touch-action:none" aria-label="Toque à esquerda ou à direita para mudar de lado"></canvas>
+      <p class="note" id="msg" role="status">Ela pula sozinha. Toque do lado em que ela deve ir (ou use as setas).</p>`, topoLivre('🪜'));
     const cv = app.querySelector('canvas'), g = cv.getContext('2d'), msg = app.querySelector('#msg');
     const fundo = new Image(); fundo.src = 'img/cenas/escada.webp';
     const ela = new Image(); ela.src = 'img/heroi-vitoria.webp';
-    const pular = () => { if (!acabou && y === 0) { vy = 430; const a = som(); if (a) tom(660, a.currentTime, .15, 'sine', .06); } };
-    cv.addEventListener('pointerdown', e => { e.preventDefault(); pular(); });
-    const tecla = e => { if ([' ', 'arrowup', 'w'].includes(e.key.toLowerCase())) { e.preventDefault(); pular(); } };
+    const novoDeg = y => ({ x: 40 + Math.random() * 240, y, w: 74 + Math.random() * 30, cor: Math.random() < .28 && y < 300, n: 0 });
+    for (let y = Hc - 30, k = 0; k < 9; k++, y -= 56) degs.push(Object.assign(novoDeg(y), k === 0 ? { x: 160, w: 120, cor: false } : {}));
+    degs.forEach((d, k) => { d.n = k; });
+    let prox = degs.length;
+    const mover = x => { alvoX = Math.max(24, Math.min(Wc - 24, x)); };
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * Wc; mover(x < Wc / 2 ? px - 70 : px + 70); });
+    const tecla = e => { const k = e.key.toLowerCase(); if (k === 'arrowleft' || k === 'a') { e.preventDefault(); mover(px - 70); } if (k === 'arrowright' || k === 'd') { e.preventDefault(); mover(px + 70); } };
     addEventListener('keydown', tecla); limpar.push(() => removeEventListener('keydown', tecla));
-    const CHAO = 200, X = 60;
+    const degrau = (d, sy) => {
+      const grad = g.createLinearGradient(0, sy - 8, 0, sy + 14); grad.addColorStop(0, '#e9dcc2'); grad.addColorStop(1, '#9c8a6c');
+      g.fillStyle = '#0004'; g.beginPath(); g.roundRect(d.x - d.w / 2 + 3, sy + 4, d.w, 16, 6); g.fill();
+      g.fillStyle = grad; g.beginPath(); g.roundRect(d.x - d.w / 2, sy, d.w, 16, 6); g.fill();
+      g.strokeStyle = '#6b5a3a'; g.lineWidth = 1.5; g.stroke(); g.fillStyle = '#a8323f'; g.fillRect(d.x - d.w / 2 + 6, sy + 1, d.w - 12, 4);  // tapete vermelho
+      if (d.cor) emoCanvas(g, '❤️', d.x, sy - 16, 22);
+    };
     const loop = t => {
-      const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t;
+      const dt = Math.min(.033, (t - (ult || t)) / 1000); ult = t;
       if (!acabou) {
-        vy -= 1100 * dt; y = Math.max(0, y + vy * dt); if (y === 0) vy = 0;
-        fundoX = (fundoX + 60 * dt) % 427;
-        if ((prox -= dt) <= 0) { prox = 1.1 + Math.random() * .8; obst.push({ x: 340, ic: ['🕯️', '🏺', '🎾'][Math.random() * 3 | 0] }); }
-        obst.forEach(o => { o.x -= 170 * dt;
-          if (!o.bateu && o.x < X + 18 && o.x > X - 18 && y < 26) { o.bateu = true; msg.textContent = 'Ops! Pula na hora certa.'; const a = som(); if (a) tom(160, a.currentTime, .25, 'sawtooth', .07); }
-          if (!o.contou && o.x < X - 20) { o.contou = true; if (!o.bateu) { passou++; app.querySelector('#pts').textContent = passou; msg.textContent = ''; } } });
-        obst = obst.filter(o => o.x > -30);
-        if (passou >= META) { acabou = true; msg.textContent = 'Lá em cima! 🏰'; depois(700, fim); }
+        px += (alvoX - px) * Math.min(1, dt * 9);
+        vy += 1150 * dt; const antes = py; py += vy * dt;
+        if (vy > 0) for (const d of degs) {  // cai em cima de um degrau: pula de novo
+          if (antes <= d.y && py >= d.y && Math.abs(px - d.x) < d.w / 2 + 8) { py = d.y; vy = -560; if (d.cor) { d.cor = false; coracoes++; app.querySelector('#cor').textContent = coracoes; const a = som(); if (a) tom(988, a.currentTime, .12, 'sine', .08); }
+            if (d.n > subiu) { subiu = d.n; app.querySelector('#pts').textContent = Math.min(META, subiu); } break; }
+        }
+        const alvoCam = Math.min(0, py - Hc * .55); if (alvoCam < cam) cam += (alvoCam - cam) * Math.min(1, dt * 6);
+        while (degs[degs.length - 1].y - cam > -60) { const d = novoDeg(degs[degs.length - 1].y - (50 + Math.random() * 16)); d.n = prox++; degs.push(d); }
+        degs = degs.filter(d => d.y - cam < Hc + 40);
+        if (py - cam > Hc + 30) {  // caiu: perde uma vida e volta no degrau mais alto que está na tela
+          vidas--; app.querySelector('#vid').textContent = '♥'.repeat(vidas) + '♡'.repeat(3 - vidas); erroSom();
+          if (!vidas) { acabou = true; msg.innerHTML = 'Escorregou! 😅<br><button class="primary" id="de-novo">Subir de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.escada(fim); }
+          else { const d = degs.filter(x => x.y - cam < Hc - 40).sort((a, b) => b.y - a.y)[0] || degs[0]; px = alvoX = d.x; py = d.y; vy = -560; msg.textContent = 'Opa! Cuidado com a beirada.'; }
+        }
+        if (subiu >= META) { acabou = true; msg.textContent = coracoes ? `Lá em cima, com ${coracoes} ❤️ na mão! 🏰` : 'Lá em cima! 🏰'; confete(); depois(900, fim); }
       }
-      g.clearRect(0, 0, 320, 240);
-      if (fundo.complete && fundo.naturalWidth) { const w = 240 * fundo.naturalWidth / fundo.naturalHeight; g.drawImage(fundo, -fundoX, 0, w, 240); g.drawImage(fundo, w - fundoX, 0, w, 240); }
-      obst.forEach(o => emoCanvas(g, o.ic, o.x, CHAO - 7, 32));
-      if (ela.complete && ela.naturalWidth) { const h = 72, w = h * ela.naturalWidth / ela.naturalHeight; g.drawImage(ela, X - w / 2, CHAO - h - y + 8, w, h); }
+      g.clearRect(0, 0, Wc, Hc);
+      if (fundo.complete && fundo.naturalWidth) { const h = Hc * 1.25, w = h * fundo.naturalWidth / fundo.naturalHeight, oy = ((-cam * .15) % (h - Hc)); g.globalAlpha = .55; g.drawImage(fundo, (Wc - w) / 2, -oy - (h - Hc) / 2, w, h); g.globalAlpha = 1; }
+      g.fillStyle = '#1a102855'; g.fillRect(0, 0, Wc, Hc);
+      degs.forEach(d => degrau(d, d.y - cam));
+      if (ela.complete && ela.naturalWidth) { const h = 70, w = h * ela.naturalWidth / ela.naturalHeight; g.drawImage(ela, px - w / 2, py - cam - h + 4, w, h); }
+      const p = Math.min(1, subiu / META); g.fillStyle = '#0006'; g.fillRect(Wc - 14, 12, 8, Hc - 24); g.fillStyle = '#ffd36e'; g.fillRect(Wc - 14, 12 + (Hc - 24) * (1 - p), 8, (Hc - 24) * p);
       quadro = requestAnimationFrame(loop);
     };
     quadro = requestAnimationFrame(loop);

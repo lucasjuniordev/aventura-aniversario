@@ -1,6 +1,6 @@
 # A Aventura da Aniversariante
 
-Jogo de aniversário da Vitória: na manhã do aniversário, o escudeiro Lucas some e deixa pistas pela vila. Ela anda pelo mapa em tela cheia (joystick, setas/WASD ou toque no chão, com colisão nas construções e a câmera seguindo), cumpre um desafio com cada um dos 8 moradores, junta os 8 pedaços da carta e, no alto do castelo, encontra o prêmio: o próprio escudeiro, com a carta inteira e alguns vales.
+Jogo de aniversário da Vitória: na manhã do aniversário, o escudeiro Lucas some e deixa a carta dele espalhada pelo reino. Ela atravessa 9 fases, cada uma com um morador da família no seu mapa (joystick, setas/WASD ou toque no chão, com a câmera seguindo), cumpre um minijogo com cada um, junta os 9 pedaços da carta, passa pelas 3 salas do castelo e encontra o prêmio: o próprio escudeiro, com a carta inteira e alguns vales.
 
 No ar em https://aniversario.lucasjrdev.com
 
@@ -8,27 +8,23 @@ Nasceu como cópia da [Jornada da Aniversariante](https://github.com/lucasjunior
 
 ## Roteiro
 
-Tudo o que aparece na história fica no topo do `<script>` de `public/index.html`, no bloco **ROTEIRO**: prólogo, falas dos moradores, charadas, palavras, versículos, os 8 pedaços da carta e o final (título, prêmio e vales). Para mudar um texto, é só editar ali.
+Tudo o que aparece na história fica no topo do `<script>` de `public/index.html`, no bloco **ROTEIRO**: prólogo, carta (`CARTA`), falas dos capítulos (`CAPITULOS`), palavras da forca (`FORCA`), versículos (`VERSOS`), piadas (`PIADAS`), enigmas do castelo (`ENIGMAS_POOL`), músicas (`MUSICAS`, `SHOW`, `TRILHA`) e o final (`FINAL`, com os vales).
 
-Os moradores são a família, cada um lembrando o que fez no casamento (01/08/2026): o caminho da vila até o castelo é como o caminho até o altar.
-
-| Capítulo | Quem | No casamento | Desafio |
+| Fase | Mapa | Quem | Minijogo |
 | --- | --- | --- | --- |
-| 1 | Seu Diego, pai da noiva | entrou com ela | quiz do casamento (música da entrada, quem levou as alianças, música da saída, "te amo mil milhões") |
-| 2 | Dona Fran, mãe da noiva | entrou com ela (A Thousand Years) | parar o ponteiro na faixa dourada 3 vezes |
-| 3 | Randerson, irmão e padrinho | padrinhos entraram com Amigo, Estou Aqui | desembaralhar ACASO, MILHÕES e INFINITO |
-| 4 | Radmila, irmã e madrinha (mãe do Theo) | madrinha | quebra-cabeça 3x3 com o quadro do casal |
-| 5 | Henrique, pajem da placa | placa "lá vem a noiva" e alianças com o Theo | jogo da memória com coisas do casamento (alianças, bolo, gravata, véu, sino, convite) |
-| 6 | Rangel e Ciane, pais do Henrique e da Bel | filhos no cortejo | pôr as 7 entradas do cortejo na ordem (depois de 2 erros a certa brilha) |
-| 7 | Pastora Luzia, pastora e cantora | celebrou e cantou Bondade de Deus | repetir a melodia das gemas (3 rodadas) |
-| 8 | Pastor Lucas, pastor metodista ("Graça e Paz!") | celebrou | completar 3 versículos de 1 Coríntios 13 |
-| 9 | Cayo, o padrinho mais top (arauto do castelo) | padrinho | pegar 10 ingredientes de bolo em 40 s |
+| 1 | O Velho Oeste | Randerson | grafite contra o relógio: molde e muro sorteados, lata que acaba e precisa ser sacudida |
+| 2 | O Bosque das Pinturas | Rad | pega o Theo atrás dos cavaletes (Snow vale 2, lata de tinta tira 1) |
+| 3 | O Jardim Florido | Rangel e Ciane | forca com 3 palavras sorteadas e dica que custa uma flor |
+| 4 | A Estrada do Craque | Henrique | pênaltis com vento sorteado e goleiro que às vezes lê o chute |
+| 5 | O Vale do Tempo | Isabella | quebra-cabeça do quadro do casal (pode espiar 2 vezes) |
+| 6 | A Vila | Diego e Fran | piadas com as respostas em balões |
+| 7 | A Colina da Música | Cayo | show estilo Guitar Hero com notas sorteadas |
+| 8 | O Lago da Paz | Luzia e Lucas | melodia das gemas (que trocam de lugar) e versículos de 1 Coríntios 13 montados palavra por palavra |
+| 9 | O Caminho do Castelo | Cayo na porta | salas do castelo: enigmas sorteados, escadaria e galeria "quem disse?" |
 
-No final, depois da carta (9 pedaços) e dos vales, sobem os créditos "O cortejo desta aventura de uma vida", com quem fez o quê no casamento (lista `CREDITOS`).
+Cada fase tem cantinhos para tocar (lista `LUGARES`), notas musicais escondidas e quem passeia pela vila (lista `BICHOS`), além das missões extras (`MISSOES`).
 
-Pela vila também passeiam o Theo, a Bel (Isabella, demoiselle), o Snow (cachorro) e a Paçoca (gata): toque neles para ver o que dizem. A ordem da lista `NPCS` é a ordem dos capítulos. Todos os moradores, o Theo e a Bel têm desenho feito no Google Flow a partir de fotos. Se a personagem não consegue ir reto até alguém (uma construção no meio), ela passa antes por pontos da estrada de pedras (`ESTRADA`).
-
-O progresso fica salvo no navegador dela. Artes: Google Flow (mapa, personagens, retratos e a cena final). Som: `public/sons/fanfarra.mp3` ("Success Fanfare Trumpets", freesound_community no Pixabay).
+O progresso fica salvo no navegador dela (`aventura-v4`). Artes: Google Flow (mapas, personagens, retratos e cenas). Emojis 3D: Fluent Emoji (jsDelivr; sem internet fica o emoji do sistema). Som: `public/sons/fanfarra.mp3` ("Success Fanfare Trumpets", freesound_community no Pixabay).
 
 ## Rodar e publicar
 

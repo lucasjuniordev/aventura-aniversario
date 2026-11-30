@@ -741,6 +741,9 @@
   .gema { position:relative; overflow:hidden; }
   .gema::before { content:''; position:absolute; inset:14%; border-radius:18%; background:linear-gradient(135deg, #fff8 0 30%, transparent 31% 69%, #0003 70%); pointer-events:none; }
   .gema::after { content:''; position:absolute; left:16%; top:16%; width:24%; height:24%; border-radius:50%; background:#fffc; filter:blur(2px); pointer-events:none; }
+  .quebra { position:relative; }
+  .quebra .espia { position:absolute; inset:3px; border-radius:6px; background:url(img/jardim.webp) center / cover; box-shadow:0 0 0 3px var(--gold); animation:pop .2s ease; z-index:3; }
+  #espiar { display:block; margin:8px auto 0; padding:6px 14px; font-size:14px; }
 </style>
 </head>
 <body>
@@ -2094,8 +2097,11 @@ const JOGOS = {
     let ordem; do ordem = embaralhar([...Array(N).keys()]); while (ok(ordem));
     let sel = null, jogadas = 0;
     view(`<p class="kicker">Jogadas: <span id="jog">0</span></p><h2>Monte o quadro!</h2>
-      <div class="quebra" role="group" aria-label="Quebra-cabeça de 9 peças">${ordem.map((_, i) => `<button class="peca" data-v="${i}"></button>`).join('')}</div>
+      <div class="quebra" role="group" aria-label="Quebra-cabeça de 9 peças">${ordem.map((_, i) => `<button class="peca" data-v="${i}"></button>`).join('')}<div class="espia" hidden></div></div>
+      <button class="ghost" id="espiar">👀 Espiar o quadro (2)</button>
       <p class="note" id="msg" role="status">Toque em uma peça e depois em outra para trocar as duas de lugar.</p>`, topoJogo());
+    let espiadas = 2; const btE = app.querySelector('#espiar'), espia = app.querySelector('.espia');
+    btE.onclick = () => { if (!espiadas || !espia.hidden) return; espiadas--; espia.hidden = false; btE.textContent = `👀 Espiar o quadro (${espiadas})`; btE.disabled = !espiadas; depois(1300, () => { espia.hidden = true; }); };
     const pecas = [...app.querySelectorAll('.peca')], tela = app.querySelector('.quebra');
     const pintar = () => pecas.forEach((b, pos) => { const v = ordem[pos];
       b.style.backgroundPosition = `${v % 3 * 50}% ${(v / 3 | 0) * 50}%`; b.classList.toggle('certa', v === pos);

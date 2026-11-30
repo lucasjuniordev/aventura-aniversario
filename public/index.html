@@ -753,6 +753,58 @@
   .gema.rubi { background-image:url(img/gema-rubi.webp) !important; } .gema.esmeralda { background-image:url(img/gema-esmeralda.webp) !important; }
   .gema.safira { background-image:url(img/gema-safira.webp) !important; } .gema.topazio { background-image:url(img/gema-topazio.webp) !important; }
   .gema.acesa { transform:scale(1.06); filter:brightness(1.35) saturate(1.2) drop-shadow(0 0 18px #fff); box-shadow:none; }
+  /* rodada de 30/11 madrugada */
+  /* emoji dentro dos balões dos moradores não herda o tamanho do desenho (caixa branca gigante) */
+  .mundo .npc img.emo, .mundo .bicho img.emo, .jogo .mundo.deitado .npc img.emo, .npc .balao img.emo { height:1.2em !important; width:1.2em !important; animation:none !important; filter:none !important; zoom:1 !important; }
+  /* topo: retrato pequeno, pedaços da carta em pé no canto esquerdo, missão curta */
+  .perfil { padding:4px 10px 4px 4px; gap:6px; }
+  .perfil img { width:38px; height:38px; }
+  .perfil b { font-size:14px; }
+  .perfil .bar { width:70px; height:7px; }
+  .pedacos { position:fixed !important; left:10px !important; top:calc(max(10px, env(safe-area-inset-top)) + 54px) !important; margin:0 !important; flex-direction:column; gap:4px !important; padding:5px 4px !important; border-radius:22px; }
+  .pedacos li { width:30px !important; height:30px !important; }
+  .pedacos li span { font-size:16px; }
+  .missao { left:58px !important; top:calc(max(10px, env(safe-area-inset-top)) + 56px) !important; max-width:calc(100vw - 124px) !important; padding:4px 10px !important; font-size:13px !important; }
+  /* cantinhos: marcador redondo dourado com halo pulsando; o nome só aparece de perto */
+  .lugar { translate:-50% -100%; }
+  .lugar span { display:grid; place-items:center; width:max(42px, 5.6cqh); height:max(42px, 5.6cqh); border-radius:50%; font-size:max(22px, 2.9cqh) !important;
+    background:radial-gradient(circle at 50% 32%, #fffbe8, #f6d98a 62%, #c58b2e); border:3px solid #fff4da; box-shadow:0 0 0 3px #8a5a1c, 0 8px 14px #0007; filter:none !important; position:relative; }
+  .lugar span::after { content:''; position:absolute; left:50%; bottom:-11px; translate:-50% 0; border:7px solid transparent; border-top:9px solid #8a5a1c; }
+  .lugar::before { content:''; position:absolute; left:50%; top:max(21px, 2.8cqh); width:max(42px, 5.6cqh); height:max(42px, 5.6cqh); translate:-50% -50%; border-radius:50%; border:3px solid #ffe08a; animation:halo 1.8s ease-out infinite; pointer-events:none; }
+  @keyframes halo { from { scale:.9; opacity:.9 } to { scale:1.9; opacity:0 } }
+  .lugar small { opacity:0; translate:0 -4px; transition:opacity .2s, translate .2s; margin-top:12px; pointer-events:none; }
+  .lugar.perto small { opacity:1; translate:0 0; }
+  .lugar.visto span { animation:none; background:radial-gradient(circle at 50% 32%, #fff, #e8e2d2 62%, #a89c80); }
+  .lugar.visto::before { display:none; }
+  .lugar.visto span::before { content:'✓'; position:absolute; right:-6px; top:-6px; width:18px; height:18px; border-radius:50%; background:var(--emerald); color:#fff; font:900 12px/18px sans-serif; text-align:center; }
+  /* moças com desafio: nome e ! como os moradores */
+  .bicho.destaque small { position:absolute; left:50%; top:100%; translate:-50% 2px; font:800 max(11px, 1.3cqh)/1.1 'Alegreya Sans', sans-serif; color:var(--parch); background:#2a180bdd; border:1.5px solid var(--gold3); border-radius:8px; padding:1px 7px; white-space:nowrap; pointer-events:none; }
+  .bicho.destaque .balao { display:none; }
+  .bicho.destaque.agora .balao { display:grid; place-items:center; top:-3cqh; color:#3e2405; background:linear-gradient(#ffe79a, var(--gold)); border:2px solid var(--gold3); animation:pular 1s ease-in-out infinite; z-index:2; }
+  .bicho.destaque.agora .balao::after { content:'!'; font:900 max(13px, 1.8cqh) sans-serif; }
+  /* bússola: rosto de quem ela procura e uma seta dourada */
+  .bussola { width:48px !important; height:48px !important; margin:-24px 0 0 -24px !important; background:radial-gradient(circle at 50% 35%, #fffbe8, #f3d27a) !important; border:3px solid #fff4da !important; box-shadow:0 0 0 3px #8a5a1c, 0 6px 14px #0008 !important; overflow:visible; }
+  .bussola span { width:42px; height:42px; display:grid; place-items:start center; border-radius:50%; overflow:hidden; font-size:22px; }
+  .bussola span img { height:64px; width:auto; max-width:none; margin-top:2px; }
+  .bussola i { inset:-16px !important; background:none !important; mask:none !important; }
+  .bussola i::before { content:''; position:absolute; left:50%; top:-2px; translate:-50% 0; border:8px solid transparent; border-bottom:12px solid #ffe08a; filter:drop-shadow(0 0 2px #8a5a1c); }
+  /* final: uma rolagem só, carta centralizada, créditos com os desenhos */
+  .final:not([hidden]) { display:block !important; overflow-y:auto !important; overflow-x:hidden; padding:calc(max(12px, env(safe-area-inset-top)) + 6px) 14px 40px !important; }
+  .final-cena { max-width:520px; margin:0 auto; }
+  .final-cena img { max-height:none !important; }
+  .final-carta { overflow:visible !important; max-width:520px; margin:16px auto 0 !important; flex:none !important; padding:22px 16px 22px !important; text-align:center; }
+  .final .carta { padding:22px 18px 46px; margin:0 0 18px; background:linear-gradient(#fffaf0, #fbefd4); }
+  .final .carta .abre { text-align:left; margin:0 0 14px; opacity:0; animation:surgir .8s ease forwards; }
+  @keyframes surgir { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:none } }
+  .final .carta .abre:last-of-type { text-align:center; font-weight:700; }
+  .ouvir { display:block; margin:14px auto 0; padding:10px 18px; border-radius:999px; border:2px solid var(--gold3); background:linear-gradient(#ffe79a, var(--gold)); color:#3e2405; font:800 15px 'Alegreya Sans', sans-serif; box-shadow:0 4px 0 #8a5a1c, 0 8px 16px #0007; cursor:pointer; }
+  .yt.mini { z-index:7000; top:auto !important; bottom:calc(max(10px, env(safe-area-inset-bottom)) + 8px); left:auto !important; right:10px !important; width:230px !important; }
+  @media (max-width:600px) { .yt:not(.mini) { left:56px !important; right:62px !important; top:calc(max(10px, env(safe-area-inset-top)) + 92px) !important; } }
+  .elenco { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:14px 8px; }
+  .elenco li { display:flex; flex-direction:column; align-items:center; gap:3px; animation:in .6s ease both; }
+  .elenco img { height:86px; width:auto; max-width:100%; object-fit:contain; filter:drop-shadow(0 3px 3px #0004); }
+  .elenco b { font:800 15px/1.15 Alegreya, Georgia, serif; color:var(--ink); }
+  .elenco small { font:700 11px/1.2 'Alegreya Sans', sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--ruby); }
 </style>
 </head>
 <body>
@@ -783,11 +835,11 @@ const PROLOGO = {
 // a carta que ela monta, um pedaço por morador (a ordem é a ordem dos capítulos)
 const CARTA = [
   `${ELA}, minha aventureira preferida: nada acontece por acaso, e você nunca foi acaso na minha vida.`,
-  'Ver você com o Theo no colo me lembra o tamanho do seu coração: cabe todo mundo, e ainda sobra espaço.',
+  'Você tem o abraço mais gostoso do mundo: quem chega perto não quer mais sair.',
   'Você deixa tudo mais bonito por onde passa, como um jardim depois da chuva.',
   'Com você eu aprendi que dá pra torcer pra times diferentes e continuar no mesmo time: o nosso.',
   'Se eu pudesse voltar no tempo, escolheria você de novo, em cada dia, mil vezes.',
-  'Obrigado aos seus pais por terem criado a mulher mais linda e risonha deste reino, e por me deixarem fazer parte dessa família.',
+  'Com você, até os dias comuns viram festa, e até as piadas sem graça viram as melhores da vida.',
   'Você é a música mais bonita da minha vida, e eu quero cantar ela com você até a gente ficar velhinho.',
   'Agradeço a Deus por mais um ano da sua vida. Ele foi fiel até aqui, e vai continuar sendo.',
   `O amor é paciente, o amor é bondoso, e é assim que eu quero te amar todos os dias. Feliz aniversário! Te amo mil milhões.<br>Até o infinito e amém! Seu escudeiro, Lucas Junior.`,
@@ -821,7 +873,7 @@ const QUEM_DISSE = [
   ['Bora bater um pênalti? ⚽', 'Henrique'],
   ['O tempo voa aqui no vale! ⏳', 'Isabella'],
   ['Já comeu alguma coisa hoje?', 'Diego e Fran'],
-  ['Quem vai abrir a pista comigo? 🕺', 'Cayo'],
+  ['Que show, hein? 🎸', 'Cayo'],
   ['Deus é fiel em todo tempo!', 'Luzia'],
   ['Precisa de um conselho? É só chegar.', 'Lucas'],
 ];
@@ -899,18 +951,22 @@ const PARES_FLORES = [['🌹', 'rosa'], ['🌻', 'girassol'], ['🌷', 'tulipa']
 const PARES = [['presente', 'presente'], ['festa', 'festa'], ['flor', 'flor'], ['bolo-casamento', 'bolo'], ['sino', 'sino'], ['escudo', 'escudo']];
 // créditos no final: quem faz o quê nesta aventura
 const CREDITOS = [
-  ['O escudeiro desaparecido', 'Lucas Junior'],
-  ['O tatuador e grafiteiro (marca ROS)', 'Randerson'],
-  ['A mamãe do Theo', 'Rad'],
-  ['Os jardineiros', 'Rangel e Ciane'],
-  ['O craque do Palmeiras', 'Henrique'],
-  ['A guardiã do Vale do Tempo', 'Isabella'],
-  ['A dupla da risada', 'Diego e Fran'],
-  ['O arauto do castelo', 'Cayo'],
-  ['A cantora do Lago', 'Luzia'],
-  ['O conselheiro', 'Lucas'],
-  ['O pequeno furacão', 'Theo'],
-  ['Mascotes', 'Snow e Paçoca'],
+  ['O escudeiro desaparecido', 'Lucas Junior', 'escudeiro'],
+  ['O grafiteiro do Velho Oeste (marca ROS)', 'Randerson', 'npc-randerson'],
+  ['A pintora do Bosque', 'Rad', 'npc-radmila'],
+  ['Os jardineiros', 'Rangel e Ciane', 'npc-rangel-ciane'],
+  ['O craque do Palmeiras', 'Henrique', 'goleiro-henrique'],
+  ['A guardiã do Vale do Tempo', 'Isabella', 'amb-bel'],
+  ['A dupla da risada', 'Diego e Fran', 'npc-diego-fran'],
+  ['O arauto do castelo', 'Cayo', 'npc-cayo'],
+  ['A cantora do Lago', 'Luzia', 'npc-luzia'],
+  ['O conselheiro', 'Lucas', 'npc-pastor'],
+  ['A guardiã das lembranças', 'Anna Isabel', 'amb-anna'],
+  ['A confeiteira da Colina', 'Gabriela', 'amb-gabriela'],
+  ['A rainha das pétalas', 'Sthefany', 'amb-sthefany'],
+  ['As floristas', 'Rebeca, Manu e Isabela', 'amb-rebeca'],
+  ['O pequeno furacão', 'Theo', 'amb-theo'],
+  ['Os mascotes', 'Snow e Paçoca', 'amb-snow'],
 ];
 const FINAL = {
   kicker: 'Você me encontrou!',
@@ -956,18 +1012,18 @@ const FRASES = {
   'Diego e Fran': ['Diego: Sabe o contrário de volátil? Vem cá, sobrinho! 😂', 'Fran: Diego, para com essas piadas! 🤦‍♀️', 'Diego: Minha filha cresceu rápido demais... 🥹', 'Fran: Filha, já comeu alguma coisa hoje?', 'Fran: Que orgulho da minha menina! 💕', 'Diego: Quem quer foto com o pai da aniversariante?'],
   'Luzia': ['Lucas, olha a nossa filha chegando! 💕', 'Deus é fiel em todo tempo! 🙏', 'Vamos cantar juntos? 🎶', 'O Senhor abençoe esse novo ano da sua vida, filha!'],
   'Lucas': ['Luzia, canta aquela pra ela! 🎶', 'Graça e Paz! 🙏', 'O amor é paciente, o amor é bondoso!', 'Precisa de um conselho? É só chegar.', 'Feliz aniversário, filha! Deus te abençoe.'],
-  'Cayo': ['Arauto oficial do castelo, às ordens! 😎', 'Bora fazer um show? ✌️', 'Quem vai abrir a pista comigo? 🕺', 'Atenção, reino: hoje é dia de festa!'],
+  'Cayo': ['Arauto oficial do castelo, às ordens! 😎', 'Bora fazer um show? ✌️', 'Que show, hein? 🎸', 'Atenção, reino: hoje é dia de festa!'],
   'Isabela': ['Eu e a Manu amamos flores! 🌷', 'Joga memória comigo, tia?', 'Feliz aniversário! 💐'],
   'Theo': ['Títia! 🥰', 'Amo também! ❤️', 'Títia!', 'Hihihi! 😄'],
   'Snow': ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*traz a bolinha* 🎾'],
-  'Manu': ['Oi, tia! 👋', 'Perdi minhas flores pela vila! 🌼', 'Feliz aniversário! 🎈'],
+  'Manu': ['Oi, tia! 👋', 'Feliz aniversário! 🎈', 'Eu e a Isabela somos as floristas! 🌼'],
   'Rebeca': ['Olha as minhas flores! 🌸', 'Tia, você é uma princesa!', 'Lalalá! 🎶'],
-  'Anna Isabel': ['Escrevi um bilhete pra todo mundo! ✉️', 'Feliz aniversário, tia! 💜', 'Adoro bolo de cenoura!'],
+  'Anna Isabel': ['Guardei as lembranças do casamento! 💜', 'Feliz aniversário, tia!', 'Joga memória comigo?'],
   'Gabriela': ['Alguém falou em bolo? 🍰', 'Hoje é dia de festa!', 'Tia, você está linda!'],
-  'Sthefany': ['Bora dançar? 💃', 'Já treinei os passos da pista!', 'Feliz aniversário! 🎉'],
+  'Sthefany': ['Bora fazer chover pétalas? 🌸', 'Feliz aniversário, tia! 🎉', 'Você tá linda hoje!'],
   'Paçoca': ['Miau 💛', 'Purr...', '*se espreguiça*', '*ignora todo mundo com classe*'],
 };
-const DICAS = ['💡 Há 16 notas musicais escondidas pela vila: cada uma é uma canção da família.', '💡 Toque no Theo para brincar de esconde-esconde.', '💡 Toque no Snow para jogar a bolinha.', '💡 Na Colina da Música tem festa com pista de dança!', '💡 A Rebeca, no Jardim, adora uma chuva de pétalas.', '💡 Na Vila, a pipoqueira e os outros cantinhos têm surpresas.', '💡 O botão ❤️ manda um coração pra quem estiver perto.'];
+const DICAS = ['💡 Há 16 notas musicais escondidas pela vila: cada uma é uma canção da família.', '💡 Toque no Theo para brincar de esconde-esconde.', '💡 Toque no Snow para jogar a bolinha.', '💡 A Gabi, a Sthefany e a Anna Isabel têm um desafio extra pra você: procure o ! nelas.', '💡 Na Vila, a pipoqueira e os outros cantinhos têm surpresas.', '💡 O botão ❤️ manda um coração pra quem estiver perto.'];
 // conquistas (aparecem no diário 📖)
 const CONQUISTAS = [
   { id: 'passos', ic: '👣', t: 'Primeiros passos', d: 'Entrou na vila' },
@@ -976,23 +1032,21 @@ const CONQUISTAS = [
   { id: 'notas', ic: '🎼', t: 'Todas as canções', d: 'Achou as 16 notas do reino' },
   { id: 'theo', ic: '🙈', t: 'Achei o Theo!', d: 'Venceu o esconde-esconde' },
   { id: 'snow', ic: '🎾', t: 'Melhor amiga do Snow', d: 'Jogou a bolinha 3 vezes' },
-  { id: 'pista', ic: '💃', t: 'Rainha da pista', d: 'Mandou muito bem na pista de dança' },
-  { id: 'petalas', ic: '🌸', t: 'Chuva de pétalas', d: 'Fez a chuva de pétalas com a Rebeca' },
-  { id: 'flores', ic: '💐', t: 'Memória das flores', d: 'Jogou a memória das flores com a Isabela' },
+  { id: 'petalas', ic: '🌸', t: 'Chuva de pétalas', d: 'Fez a chuva de pétalas com a Sthefany' },
+  { id: 'flores', ic: '💐', t: 'Memória das flores', d: 'Jogou a memória das lembranças com a Anna Isabel' },
   { id: 'abracos', ic: '🤗', t: 'Abraço coletivo', d: 'Mandou corações e fez carinho na família e nos bichos' },
-  { id: 'ajudante', ic: '🎒', t: 'Ajudante da vila', d: 'Completou todas as missões extras' },
+  { id: 'ajudante', ic: '🎒', t: 'Amiga de todas', d: 'Venceu os desafios da Anna Isabel, da Gabi e da Sthefany' },
   { id: 'curiosa', ic: '🔎', t: 'Curiosa da vila', d: 'Visitou todos os cantinhos do reino' },
   { id: 'todos', ic: '👨‍👩‍👧‍👦', t: 'A família toda', d: 'Conversou com todos da vila' },
 ];
-// missões extras: quem pede, o que é e as falas (o desenho delas é genérico por enquanto)
+// desafios extras: Anna Isabel, Gabi e Sthefany (cada uma com o seu minijogo; o ! aparece nelas até vencer)
 const MISSOES = [
-  { quem: 'Anna Isabel', tipo: 'entregar', item: '✉️ Bilhete', para: 'Diego e Fran',
-    pedido: 'Tia, a Fran pediu a receita do meu bolo de cenoura. Leva esse bilhete pra ela, lá na Vila?',
-    entrega: 'A receita da Anna! Hoje mesmo eu faço. Obrigada, filha! 🥕🎂' },
-  { quem: 'Manu', tipo: 'flores',
-    pedido: 'Tia, perdi 3 flores mágicas aqui pela Vila! 🌼 Me ajuda a achar?', fim: 'As minhas flores! Eu e a Isabela vamos fazer uma coroa pra você, tia! 👑🌼' },
-  { quem: 'Sthefany', tipo: 'danca',
-    pedido: 'Tia, bora ver quem dança melhor? Vai lá na pista da festa, na tenda, e depois volta aqui!', fim: 'Você arrasou! Rainha da vila! 💃' },
+  { quem: 'Sthefany', tipo: 'jogo', cena: 'jardim', jogo: f => JOGOS.petalas(f), conq: 'petalas',
+    pedido: 'Tia! Bora fazer uma chuva de pétalas pra você? Pega com a cesta as pétalas e os corações, e foge das abelhas! 🌸', fim: 'Que lindo, tia! Rainha das pétalas! 🌸👑' },
+  { quem: 'Gabriela', tipo: 'jogo', cena: 'cozinha', jogo: f => JOGOS.bolo(f), conq: null,
+    pedido: 'Tia, aniversário sem bolo não existe! Me ajuda? Pega os ingredientes e deixa a cebola, a pimenta e o alho de fora! 🍰', fim: 'Que bolo lindo, tia! Vou guardar o primeiro pedaço pra você! 🍰💕' },
+  { quem: 'Anna Isabel', tipo: 'jogo', cena: 'galeria', jogo: f => JOGOS.memoria(f, PARES, topoLivre('💜')), conq: 'flores',
+    pedido: 'Tia! Eu guardei as lembranças do casamento, mas embaralhei tudo 🙈. Me ajuda a achar os pares?', fim: 'Achou tudo! Essas lembranças são minhas preferidas 💜' },
 ];
 const FLORES = [[28, 60], [68, 52], [61, 71]];  // na Vila
 // dentro do castelo: 3 salas antes de encontrar o escudeiro
@@ -1048,9 +1102,9 @@ const carregar = () => { try { return JSON.parse(localStorage.getItem(CHAVE)); }
 // ---- fanfarra e confete ----
 let mudo = (() => { try { return localStorage.getItem('aventura-mudo') === '1'; } catch { return false; } })();
 const FANFARRA = new Audio('sons/fanfarra.mp3'); FANFARRA.preload = 'auto'; FANFARRA.volume = .6;
-function tocarMusica(nome) {
+function tocarMusica(nome, forcar) {
   const m = MUSICAS[nome], el = document.getElementById('yt');
-  if (!m || mudo || el.dataset.id === m[1]) return;
+  if (!m || (mudo && !forcar) || el.dataset.id === m[1]) return;
   el.dataset.id = m[1]; el.hidden = false; el.classList.toggle('mini', nome === 'final'); el.classList.remove('aberto');
   const t = TRILHA.find(x => x.m.toLowerCase() === m[0].toLowerCase()) || (MSG_EXTRA[m[0]] && { s: MSG_EXTRA[m[0]] });
   el.innerHTML = `<p><span class="yt-t">🎵 ${esc(m[0])}</span><button aria-label="Parar a música">✕</button></p>${t ? `<div class="yt-msg">${t.trecho ? `<i>“${esc(t.trecho)}”</i><br>` : ''}${esc(t.s)}</div>` : ''}<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&playsinline=1&rel=0" title="${esc(m[0])}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
@@ -1178,12 +1232,12 @@ const com = n => (n.a ? `${n.a} ${n.nome}` : n.nome);
 const BICHOS = [
   { img: 'amb-theo', nome: 'Theo', fase: 1, h: 5.6, casa: { x: 50, y: 65 }, raio: 9, vel: .09, diz: ['Títia! 🥰', 'Amo também! ❤️'] },
   { img: 'amb-snow', nome: 'Snow', fase: 5, h: 5.4, casa: { x: 50, y: 88 }, raio: 14, vel: .13, diz: ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*pede carinho*'] },
-  { img: 'amb-manu', nome: 'Manu', fase: 5, h: 6.2, casa: { x: 54, y: 68 }, raio: 6, vel: .07, diz: ['Oi, tia! 👋'] },
+  { img: 'amb-manu', nome: 'Manu', fase: 4, h: 6.2, casa: { x: 36, y: 72 }, raio: 5, vel: .07, diz: ['Oi, tia! 👋'] },
   { img: 'amb-rebeca', nome: 'Rebeca', fase: 2, h: 5.8, casa: { x: 25, y: 55 }, raio: 6, vel: .07, diz: ['Olha as minhas flores! 🌸'] },
-  { img: 'amb-anna', nome: 'Anna Isabel', fase: 0, h: 7, casa: { x: 58, y: 30 }, raio: 6, vel: .07, diz: ['Feliz aniversário, tia! 💜'] },
-  { img: 'amb-gabriela', nome: 'Gabriela', fase: 6, h: 7.2, casa: { x: 60, y: 30 }, raio: 5, vel: .07, diz: ['Alguém falou em bolo? 🍰'] },
-  { img: 'amb-sthefany', nome: 'Sthefany', fase: 6, h: 7.4, casa: { x: 40, y: 75 }, raio: 6, vel: .08, diz: ['Bora dançar? 💃'] },
-  { img: 'amb-isabela', nome: 'Isabela', fase: 5, h: 6.6, casa: { x: 46, y: 62 }, raio: 5, vel: .07, diz: ['Eu e a Manu amamos flores! 🌷'] },
+  { img: 'amb-anna', nome: 'Anna Isabel', fase: 7, h: 8.4, casa: { x: 62, y: 78 }, raio: 4, vel: .05, missao: true, diz: ['Feliz aniversário, tia! 💜'] },
+  { img: 'amb-gabriela', nome: 'Gabriela', fase: 6, h: 8.4, casa: { x: 62, y: 60 }, raio: 4, vel: .05, missao: true, diz: ['Alguém falou em bolo? 🍰'] },
+  { img: 'amb-sthefany', nome: 'Sthefany', fase: 3, h: 8.4, casa: { x: 40, y: 64 }, raio: 4, vel: .05, missao: true, diz: ['Bora fazer chover pétalas? 🌸'] },
+  { img: 'amb-isabela', nome: 'Isabela', fase: 4, h: 6.4, casa: { x: 30, y: 70 }, raio: 5, vel: .07, diz: ['Eu e a Manu amamos flores! 🌷'] },
   { img: 'npc-cayo', nome: 'Cayo', fase: 8, h: 9.4, casa: { x: 40, y: 22 }, raio: 0, vel: 0, porta: true, diz: ['Atenção, reino: a aniversariante chegou! 📯', 'Pode entrar, o escudeiro tá te esperando! 🏰', 'Que show foi aquele, hein? 🎸'] },
   { img: 'amb-gato', nome: 'Paçoca', fase: 8, h: 4.2, casa: { x: 45, y: 40 }, raio: 9, vel: .06, diz: ['Miau 💛', 'Purr...', '*se espreguiça*'] },
 ];
@@ -1208,9 +1262,8 @@ const FASES = [
 const NOTAS_POS = FASES.flatMap((f, fi) => f.notas.map(([x, y]) => [x, y, fi]));
 // onde o Theo se esconde (no Bosque das Pinturas)
 const ESCONDERIJOS = [[8, 85], [92, 85], [50, 90], [90, 15], [30, 15], [60, 20]];
-// lugares com joguinho (a festa fica na Colina da Música)
+// cantinhos do reino
 const LUGARES = [
-  { id: 'festa', nome: 'Festa · pista de dança', ic: '🎶', x: 62, y: 57, fase: 6 },
   // cantinhos: cada fase tem pelo menos um, com a sua surpresa
   { id: 'rancho', nome: 'Rancho', ic: '🤠', x: 74, y: 38, fase: 0, txt: '🤠 No rancho tem um chapéu de caubói do seu tamanho. O Randerson jura que ficou melhor em você!' },
   { id: 'cavalete', nome: 'Poça de tinta', ic: '🎨', x: 22, y: 78, fase: 1, txt: '🎨 Pegadinhas de tinta no chão... são do Theo! Ele passou correndo por aqui.' },
@@ -1253,9 +1306,10 @@ function desenharFase() {
     + `<button class="portao${fase < FASES.length - 1 ? ' saida' : ''}" style="left:${PORTAO.x}%;top:${PORTAO.y}%"><span class="balao" aria-hidden="true"></span></button>`
     + `<div class="heroi" id="heroi"><span class="sombra"></span><img src="img/heroi-vitoria.webp" alt="${ELA}, a aventureira"></div>`
     + Array.from({ length: reduz ? 0 : 14 }, () => `<i class="brilho" style="left:${10 + Math.random() * 80}%;top:${10 + Math.random() * 80}%;animation-delay:${-Math.random() * 8}s;animation-duration:${6 + Math.random() * 6}s"></i>`).join('')
-    + aqui.map(b => `<button class="bicho" data-b="${BICHOS.indexOf(b)}" aria-label="${b.nome}"><span class="sombra"></span><img src="img/${b.img}.webp" alt="" style="height:${b.h}cqh"></button>`).join('')
+    + aqui.map(b => { const m = b.missao && MISSOES.find(x => x.quem === b.nome), pend = m && estado(m) !== 'feita';
+      return `<button class="bicho${m ? ' destaque' : ''}${pend ? ' agora' : ''}" data-b="${BICHOS.indexOf(b)}" aria-label="${b.nome}${pend ? ': tem um desafio' : ''}"><span class="sombra"></span>${m ? '<span class="balao" aria-hidden="true"></span>' : ''}<img src="img/${b.img}.webp" alt="" style="height:${b.h}cqh">${m ? `<small>${b.nome === 'Gabriela' ? 'Gabi' : b.nome}</small>` : ''}</button>`; }).join('')
     + (reduz ? '' : '<i class="nuvem n1"></i><i class="nuvem n2"></i>' + [[27, 55], [63, 30], [72, 80]].map(([x, y], i) => `<i class="borboleta" style="left:${x}%;top:${y}%;animation-delay:${-i * 2.3}s">🦋</i>`).join(''))
-    + LUGARES.map((l, i) => l.fase !== fase ? '' : `<button class="lugar" data-l="${i}" style="left:${l.x}%;top:${l.y}%;z-index:${Math.round(l.y * 10)}" aria-label="${l.nome}"><span aria-hidden="true">${l.ic}</span><small>${l.nome}</small></button>`).join(''));
+    + LUGARES.map((l, i) => l.fase !== fase ? '' : `<button class="lugar${extra.cantinhos.includes(l.id) ? ' visto' : ''}" data-l="${i}" style="left:${l.x}%;top:${l.y}%;z-index:${Math.round(l.y * 10)}" aria-label="${l.nome}"><span aria-hidden="true">${l.ic}</span><small>${l.nome}</small></button>`).join(''));
   BICHOS.forEach(b => { b.el = null; });
   aqui.forEach(b => { const casa = b.segue ? heroi : b.casa;
     Object.assign(b, { x: casa.x, y: casa.y, alvo: null, espera: Math.random() * 2, esq: false, el: mundoEl.querySelector(`.bicho[data-b="${BICHOS.indexOf(b)}"]`) });
@@ -1416,6 +1470,8 @@ function bussolaEMapa() {
     const fora = sx < 0 || sx > vw || sy < 60 || sy > vh;
     bussolaEl.hidden = !fora;
     if (fora) {
+      const rosto = NPCS[cap]?.aqui ? `<img src="img/${NPCS[cap].img}.webp" alt="">` : '✨';
+      if (bussolaEl.dataset.r !== rosto) { bussolaEl.dataset.r = rosto; bussolaEl.querySelector('span').innerHTML = rosto; }
       const cx = vw / 2, cy = vh / 2, ang = Math.atan2(sy - cy, sx - cx);
       const k = Math.min((vw / 2 - m) / Math.abs(Math.cos(ang) || 1e-6), (vh / 2 - m - 40) / Math.abs(Math.sin(ang) || 1e-6));
       bussolaEl.style.left = `${cx + Math.cos(ang) * k}px`; bussolaEl.style.top = `${cy + Math.sin(ang) * k}px`;
@@ -1454,15 +1510,6 @@ function tocarBicho(b) {
   if (b.nome === 'Theo' && !esconde.ativo) return irAte(b, async () => {
     const k = await falar(b, 'Títia! 🙈 (O Theo cobre os olhinhos e sai correndo. Parece que ele quer brincar de esconde-esconde!)', [['Bora!', 'primary'], ['Depois', 'ghost']]);
     if (k === 0) esconde.comecar(b);
-  });
-  const JOGO = { Rebeca: ['Tia! Vamos fazer uma chuva de pétalas? Pega com a cesta as pétalas e os corações, e foge das abelhas! 🌸', 'jardim', f => JOGOS.petalas(f), 'Que lindo, tia! 🌸', 'petalas'],
-    Isabela: ['Tia! Eu e a Manu amamos flores. Joga a memória das flores comigo? 🌷', 'jardim', f => JOGOS.memoria(f, PARES_FLORES, topoLivre('💐')), 'Você é demais, tia! 💐', 'flores'],
-    Gabriela: ['Tia, bora fazer um bolo? Pega os ingredientes e deixa a cebola, a pimenta e o alho de fora! 🍰', 'cozinha', f => JOGOS.bolo(f), 'Que bolo lindo! 🍰💕', null] }[b.nome];
-  if (JOGO) return irAte(b, async () => {
-    const k = await falar(b, JOGO[0], [['Vamos!', 'primary'], ['Depois', 'ghost']]);
-    if (k !== 0) return;
-    cenaAtual = JOGO[1];
-    JOGO[2](() => { ganharXp(30); if (JOGO[4]) conquistar(JOGO[4]); fecharPainel(); balaozinho(b, JOGO[3]); });
   });
   balaozinho(b);
 }
@@ -1519,15 +1566,21 @@ const esconde = {
   },
 };
 // missões extras
-const estado = m => extra.miss[m.quem];
+const estado = m => m && extra.miss[m.quem];
 function premiar(m) {
   extra.miss[m.quem] = 'feita'; ganharXp(40); plim(); confete();
-  canal(`🎒 <b>${ELA}</b> ajudou ${m.quem}! +40 XP`, 'conq'); aviso(`🎒 Missão de ${m.quem} completa! +40 XP`);
+  canal(`🎒 <b>${ELA}</b> venceu o desafio de ${m.quem}! +40 XP`, 'conq'); aviso(`🎒 Desafio de ${m.quem} completo! +40 XP`);
   if (MISSOES.every(x => estado(x) === 'feita')) conquistar('ajudante');
   salvar(); desenharFlores();
 }
 async function falarMissao(b) {
   const m = MISSOES.find(x => x.quem === b.nome), e = estado(m);
+  if (m.tipo === 'jogo') {
+    const k = await falar(b, e === 'feita' ? 'Joga de novo comigo, tia? 🥰' : m.pedido, [[e === 'feita' ? 'Bora!' : 'Vamos!', 'primary'], ['Depois', 'ghost']]);
+    if (k !== 0) return;
+    cenaAtual = m.cena;
+    return m.jogo(() => { fecharPainel(); if (m.conq) conquistar(m.conq); if (estado(m) !== 'feita') premiar(m); else ganharXp(10); balaozinho(b, m.fim); desenharFase(); });
+  }
   if (e === 'feita') return balaozinho(b, '💕 Obrigada de novo, tia!');
   if ((m.tipo === 'flores' && extra.flores.length >= FLORES.length) || (m.tipo !== 'entregar' && e === 'pegou')) {
     await falar(b, m.fim, [['De nada! 🥰', 'primary']]); return premiar(m);
@@ -1563,10 +1616,11 @@ function abrirLugar(l) {
   if (pausado()) return;
   if (l.txt) {
     aviso(l.txt); plim();
+    mundoEl.querySelector(`.lugar[data-l="${LUGARES.indexOf(l)}"]`)?.classList.add('visto');
     if (!extra.cantinhos.includes(l.id)) { extra.cantinhos.push(l.id); ganharXp(5); if (LUGARES.filter(x => x.txt).every(x => extra.cantinhos.includes(x.id))) conquistar('curiosa'); salvar(); }
     return;
   }
-  if (l.id === 'festa') {
+  if (false) {
     const n = NPCS.findIndex(x => x.nome === 'Cayo');
     falar(n, `A festa da vila não para aqui na tenda! Bora dançar? Toque nas faixas quando as notas passarem na linha dourada! 🕺`, [['Bora dançar!', 'primary'], ['Depois', 'ghost']])
       .then(k => { if (k === 0) cenaAtual = 'festa', JOGOS.danca(nota => { if (nota >= 70) conquistar('pista'); const m = MISSOES.find(x => x.tipo === 'danca'); if (estado(m) === 'ativa') { extra.miss[m.quem] = 'pegou'; salvar(); canal('💃 Volte e conte para a Sthefany!', 'sis'); } }); });
@@ -2416,18 +2470,21 @@ function final() {
   setTimeout(() => {
     f.innerHTML = `<div class="final-cena"><img src="img/final.webp" alt="${ELE}, o escudeiro, esperando no salão do castelo com flores e um bolo de aniversário">
         <div class="final-titulo"><p class="kicker">${FINAL.kicker}</p><h1>${FINAL.titulo}</h1></div></div>
+      <button class="ouvir" id="ouvir">🎵 Tocar “A Bênção”</button>
       <div class="card final-carta">
-        <div class="carta"><h2 class="title">A carta do escudeiro</h2>${CARTA.map(t => `<p class="abre">${t}</p>`).join('')}<div class="selo" aria-hidden="true">♥</div></div>
+        <div class="carta"><h2 class="title">A carta do escudeiro</h2>${CARTA.map((t, k) => `<p class="abre" style="animation-delay:${.4 + k * .35}s">${t}</p>`).join('')}<div class="selo" aria-hidden="true">♥</div></div>
         <p class="premio">${FINAL.premio}</p>
         <ul class="vales">${FINAL.vales.map(v => `<li>${v}</li>`).join('')}</ul>
         <p class="despedida">${FINAL.despedida}</p>
         <div class="epilogo"><h3>Epílogo</h3><p>${FINAL.epilogo}</p></div>
-        <div class="creditos"><h3>Os moradores desta aventura</h3><dl>${CREDITOS.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p class="creditos-fim">nada acontece por acaso</p></div>
+        <div class="creditos"><h3>Os moradores desta aventura</h3><ul class="elenco">${CREDITOS.map(([a, b, im], k) => `<li style="animation-delay:${k * .12}s"><img src="img/${im}.webp" alt=""><b>${esc(b)}</b><small>${esc(a)}</small></li>`).join('')}</ul><p class="creditos-fim">nada acontece por acaso</p></div>
         <div class="actions"><button class="primary" id="vila-de-novo">Voltar à vila</button><button class="ghost" id="recomecar">Jogar a aventura de novo</button></div>
       </div>
       ${reduz ? '' : Array.from({ length: 16 }, () => `<i class="coracao" style="left:${Math.random() * 100}%;animation-delay:${Math.random() * 6}s;animation-duration:${5 + Math.random() * 4}s">${Math.random() < .5 ? '❤️' : '💛'}</i>`).join('')}`;
     f.hidden = false; f.scrollTop = 0;
-    fanfarra(); confete(); setTimeout(confete, 2200); pararMusica(); setTimeout(() => tocarMusica('final'), 4000);
+    fanfarra(); confete(); setTimeout(confete, 2200); pararMusica();
+    const ouvir = f.querySelector('#ouvir'); ouvir.onclick = () => { pararMusica(); tocarMusica('final', true); ouvir.textContent = '🎵 Tocando “A Bênção”'; };
+    setTimeout(() => { if (!mudo) ouvir.click(); }, 1800);  // ainda dentro do toque que abriu o final, para o celular deixar tocar
     extra.fim = true; salvar();
     f.querySelector('#vila-de-novo').onclick = () => { f.hidden = true; chamarEscudeiro(); canal(`💞 <b>${ELE}</b> agora passeia pela vila com <b>${ELA}</b>!`, 'conq'); };
     f.querySelector('#recomecar').onclick = () => { try { localStorage.removeItem(CHAVE); } catch {} for (let k = BICHOS.length - 1; k >= 0; k--) if (BICHOS[k].segue) BICHOS.splice(k, 1); f.hidden = true; cap = -1; xp = 0; extra = novoExtra(); fase = 0; Object.assign(heroi, FASES[0].inicio); desenharFase(); start(); };

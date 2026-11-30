@@ -448,7 +448,7 @@
   .bicho.sumiu { visibility:hidden; }
 
   /* ===== interface de MMO: missão, bússola, minimapa, canal da vila, diário ===== */
-  .missao { position:fixed; z-index:99; left:10px; top:calc(max(10px, env(safe-area-inset-top)) + 58px); max-width:min(60vw, 330px); padding:6px 12px; border-radius:12px; pointer-events:none;
+  .missao { position:fixed; z-index:99; left:10px; top:calc(max(10px, env(safe-area-inset-top)) + 58px); max-width:min(66vw, 330px); padding:6px 12px; border-radius:12px; pointer-events:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     font:700 13px/1.3 'Alegreya Sans', sans-serif; color:var(--parch); background:#2a180bcc; border:2px solid var(--gold3); box-shadow:0 6px 14px #0008; }
   .missao b { color:var(--gold2); }
   @media (max-width:600px) { .missao { top:calc(max(10px, env(safe-area-inset-top)) + 106px); } }
@@ -682,6 +682,57 @@
   /* no computador o fundo já mostra a cena: desfocado, para não repetir a pintura três vezes */
   .painel.com-cena { background:#0b0f2499; }
   .painel.com-cena::before { content:''; position:fixed; inset:-20px; z-index:-1; background:var(--cena) center / cover; filter:blur(6px) brightness(.6); }
+  /* grafite: lata de spray */
+  .lata { display:flex; align-items:center; gap:8px; max-width:340px; margin:8px auto 2px; font-size:22px; }
+  .lata .bar { flex:1; height:12px; }
+  .lata .bar i { transition:width .15s; background:linear-gradient(180deg, #d6f3ff, #5fd3ff 50%, #2b7fb0); box-shadow:0 0 8px #5fd3ff; }
+  .lata button { padding:6px 12px; font-size:14px; white-space:nowrap; }
+  .lata button.pulsa { animation:pulsar .6s infinite alternate; border-color:var(--gold); }
+  .lata button.chacoalha { animation:chacoalhar .25s; }
+  @keyframes chacoalhar { 25% { transform:rotate(-10deg) } 75% { transform:rotate(10deg) } }
+  @keyframes pulsar { to { transform:scale(1.07); box-shadow:0 0 14px #ffd36e; } }
+  /* Rad: pega o Theo */
+  .cavaletes { position:relative; display:grid; grid-template-columns:repeat(3, 1fr); gap:8px 10px; max-width:340px; margin:10px auto 6px; padding:10px; border-radius:14px;
+    background:radial-gradient(ellipse at 50% 120%, #5a8f3c, #2f5a2a 70%); box-shadow:inset 0 0 18px #0006; }
+  .cavalete { position:relative; aspect-ratio:3/4; border:0; padding:0; background:none; overflow:hidden; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .cavalete::before, .cavalete::after { content:''; position:absolute; bottom:0; width:6px; height:52%; background:linear-gradient(90deg, #7a4f26, #9b6a37); border-radius:3px; }
+  .cavalete::before { left:24%; rotate:12deg; } .cavalete::after { right:24%; rotate:-12deg; }
+  .cavalete .tela { position:absolute; left:8%; right:8%; top:8%; height:54%; z-index:2; border:4px solid #8a5a2b; border-radius:3px; background:#fffdf5;
+    background-image:radial-gradient(circle at 30% 40%, var(--tinta) 0 14%, transparent 15%), radial-gradient(circle at 68% 62%, #fff0 0 0), linear-gradient(160deg, transparent 55%, var(--tinta) 56% 62%, transparent 63%); box-shadow:0 3px 6px #0005; }
+  .cavalete .quem { position:absolute; left:50%; bottom:-4%; height:78%; z-index:3; translate:-50% 105%; transition:translate .16s ease-out; pointer-events:none; display:flex; align-items:flex-end; justify-content:center; }
+  .cavalete .quem img { height:100%; width:auto; filter:drop-shadow(0 3px 3px #0007); }
+  .cavalete .lata-t { font-size:44px; line-height:1; margin-bottom:12%; }
+  .cavalete.sobe .quem { translate:-50% 0; }
+  .cavalete.pego::after { animation:none; }
+  .cavalete.pego .tela { animation:balancar .3s; }
+  @keyframes balancar { 30% { rotate:-5deg } 70% { rotate:5deg } }
+  .respingo { position:absolute; inset:0; z-index:5; pointer-events:none; border-radius:14px; animation:respingo .7s ease-out forwards;
+    background:radial-gradient(circle at var(--x) 40%, #ff6b8bdd 0 18%, transparent 19%), radial-gradient(circle at calc(var(--x) + 18%) 62%, #6bc5ffcc 0 12%, transparent 13%), radial-gradient(circle at calc(var(--x) - 16%) 70%, #ffd36bcc 0 10%, transparent 11%); }
+  @keyframes respingo { from { transform:scale(.4); opacity:1 } 60% { transform:scale(1.05); opacity:1 } to { opacity:0 } }
+  /* forca: dica */
+  #dica-l { display:block; margin:10px auto 0; padding:7px 14px; font-size:14px; }
+  /* piadas: balões */
+  .ceu-baloes { position:relative; height:min(46vh, 330px); margin:6px -6px 4px; overflow:hidden; border-radius:14px; background:linear-gradient(#bfe6ff, #eaf6ff 70%, #fff7e6); box-shadow:inset 0 0 14px #0002; }
+  .balao-r { position:absolute; top:0; left:50%; width:32%; min-height:104px; padding:12px 7px 20px; border:0; border-radius:50% 50% 46% 46% / 56% 56% 44% 44%; color:#3a2416;
+    background:radial-gradient(circle at 32% 26%, #fff9 0 9%, transparent 10%), var(--c); box-shadow:inset -6px -8px 0 #0002, 0 4px 8px #0003;
+    font:700 12.5px/1.15 'Alegreya Sans', sans-serif; display:flex; hyphens:auto; overflow-wrap:anywhere; align-items:center; justify-content:center; text-align:center; touch-action:manipulation; }
+  .balao-r::after { content:''; position:absolute; left:50%; top:100%; width:1.5px; height:46px; background:#0005; }
+  .balao-r span { pointer-events:none; }
+  .balao-r.estourou { animation:estourar .3s ease-out forwards; pointer-events:none; }
+  .balao-r.estourou.certo { animation:subir .8s ease-in forwards; }
+  @keyframes estourar { 50% { scale:1.25; opacity:.8 } to { scale:.2; opacity:0 } }
+  @keyframes subir { 20% { scale:1.15; filter:brightness(1.2) drop-shadow(0 0 10px #ffd36e) } to { scale:1.1; opacity:0 } }
+  /* versículos: monte palavra por palavra */
+  .versiculo { font:italic 600 18px/1.6 'Alegreya', serif; text-align:center; margin:6px 0 2px; }
+  .monta i { display:inline-block; min-width:42px; border-bottom:2px solid var(--gold3); margin:0 2px; font-style:normal; color:#2f6f4b; }
+  .monta i.cheio { border-color:transparent; animation:pop .25s ease; }
+  .fichas { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:12px 0 4px; }
+  .fichas button { padding:9px 14px; border-radius:10px; border:2px solid var(--gold3); background:linear-gradient(#fffaf0, #f3e2bf); font:700 16px 'Alegreya Sans', sans-serif; color:#3a2416; box-shadow:0 3px 0 #8b6532; }
+  .fichas button.usada { visibility:hidden; }
+  .fichas button.treme { animation:tremer .35s; border-color:#b8323f; }
+  /* pênaltis: vento */
+  .vento { position:absolute; left:8px; top:6px; z-index:2; padding:2px 8px; border-radius:999px; background:#0006; color:#fff; font:800 13px 'Alegreya Sans', sans-serif; }
+  .gemas.trocando .gema { transition:transform .5s ease; }
 </style>
 </head>
 <body>
@@ -725,8 +776,8 @@ const CARTA = [
 const CAPITULOS = [
   { emo: '🎨', cena: 'fogueira', jogo: 'grafite', titulo: 'O Grafite do ROS',
     fala: `E aí, irmã! Bem-vinda ao Velho Oeste. Aqui toda parede boa leva a marca ROS 😎. O seu escudeiro passou por aqui e deixou um pedaço da carta comigo, mas só entrego pra quem assinar uma obra junto comigo. Pega a lata e pinta por cima do molde! 🎨` },
-  { emo: '🖌️', cena: 'atelie', jogo: 'familia', titulo: 'A Família da Rad',
-    fala: `Irmã!! Eu ia pintar um quadro aqui no bosque, mas o Theo resolveu pintar a floresta inteira primeiro 😂. Vamos ver se você conhece mesmo a nossa família (e o nosso pequeno furacão). Acertou, o pedaço é seu!` },
+  { emo: '🖌️', cena: 'atelie', jogo: 'theo', titulo: 'O Pequeno Pintor',
+    fala: `Irmã!! Socorro! 😂 O Theo pegou os meus pincéis e está se escondendo atrás dos cavaletes do bosque. Pega ele 10 vezes antes que ele pinte a floresta inteira! Cuidado com as latas de tinta... e se o Snow aparecer, vale em dobro! 🐶` },
   { emo: '🌷', cena: 'jardim', jogo: 'forca', titulo: 'As Palavras do Jardim',
     fala: `Oi, ${ELA}! 🌷 Ciane: o Rangel plantou umas palavras escondidas no jardim. Rangel: e a Ciane escondeu o regador de novo 😅. Descubra as letras antes que as flores murchem, e o pedaço da carta é seu!` },
   { emo: '⚽', cena: 'futebol', jogo: 'penaltis', titulo: 'Os Pênaltis do Henrique',
@@ -734,13 +785,13 @@ const CAPITULOS = [
   { emo: '⏳', cena: 'torre', jogo: 'quebracabeca', titulo: 'O Quadro do Vale do Tempo',
     fala: `Tia! Aqui no Vale do Tempo eu achei um quadro seu com o tio. Só que o tempo passou por ele e embaralhou tudo! ⏳ Monta de novo pra mim? 🖼️` },
   { emo: '😂', cena: 'portao', jogo: 'piadas', titulo: 'A Dupla da Risada',
-    fala: `Filha! 🥰 Diego: antes do pedaço da carta, tem prova de piada! Fran: ai, Diego... Filha, responde rapidinho pra ele parar 😂. Valendo!` },
+    fala: `Filha! 🥰 Diego: antes do pedaço da carta, tem prova de piada! Fran: ai, Diego... Filha, estoura o balão com a resposta certa antes que ele voe, pra ele parar 😂. Valendo!` },
   { emo: '🎸', cena: 'festa', jogo: 'guitarra', titulo: 'O Show do Cayo',
     fala: `Chegou a aniversariante! 🎉 Aqui é o Cayo, arauto oficial do castelo. Lá na porta eu vou te anunciar pro reino inteiro, mas antes a Colina pede um show! Escolhe a música e toca comigo! 🎸` },
   { emo: '🎤', cena: 'palco', jogo: 'sequencia', titulo: 'A Canção da Luzia',
     fala: `Graça e Paz, filha! 🙏 Aqui no Lago eu sempre canto pro Senhor, porque Ele foi fiel em cada ano da sua vida. Agora é você quem vai cantar: escute a melodia das gemas e toque na mesma ordem. 🎶` },
   { emo: '📖', cena: 'biblioteca', jogo: 'versiculos', titulo: 'O Amor de 1 Coríntios 13',
-    fala: `Que alegria te ver, ${ELA}! 📖 O meu filho deixou o último pedaço da carta comigo, e pediu que ele viesse junto com a Palavra. Complete os versículos sobre o amor e o pedaço é seu.` },
+    fala: `Que alegria te ver, ${ELA}! 📖 O meu filho deixou o último pedaço da carta comigo, e pediu que ele viesse junto com a Palavra. Monte os versículos sobre o amor, palavra por palavra, e o pedaço é seu.` },
 ];
 // Galeria do castelo: quem disse? (sem o nome dentro da frase)
 const QUEM_DISSE = [
@@ -765,13 +816,28 @@ const FORCA = [
   { dica: 'O que todo mundo te diz hoje', p: 'PARABÉNS' },
   { dica: 'Onde a gente está agora', p: 'JARDIM' },
   { dica: 'O melhor presente que Deus deu', p: 'FAMÍLIA' },
+  { dica: 'Flor que vira o rosto para o sol', p: 'GIRASSOL' },
+  { dica: 'O que a Ciane escondeu de novo', p: 'REGADOR' },
+  { dica: 'Ela visita todas as flores e faz mel', p: 'ABELHA' },
+  { dica: 'Pequenininha, vira uma planta inteira', p: 'SEMENTE' },
+  { dica: 'Vem embrulhado e com laço', p: 'PRESENTE' },
+  { dica: 'Anel de quem casou', p: 'ALIANÇA' },
+  { dica: 'Não pode faltar na festa de hoje', p: 'BOLO' },
+  { dica: 'O que eu te desejo neste ano novo de vida', p: 'FELICIDADE' },
+  { dica: 'Colorida, aparece no céu depois da chuva', p: 'ARCOÍRIS' },
+  { dica: 'Flor de pétalas brancas e miolo amarelo', p: 'MARGARIDA' },
+  { dica: 'Ela pousa nas flores e tem asas coloridas', p: 'BORBOLETA' },
 ];
-// Lucas: versículos de 1 Coríntios 13 (NVI)
-const VERSICULOS = [
-  { p: '“O amor é paciente, o amor é...” (1 Coríntios 13:4)', o: ['bondoso', 'apressado', 'orgulhoso'], c: 0 },
-  { p: '“Tudo sofre, tudo crê, tudo espera, tudo...” (1 Coríntios 13:7)', o: ['suporta', 'esquece', 'reclama'], c: 0 },
-  { p: '“Assim, permanecem agora estes três: a fé, a esperança e o amor. O maior deles, porém, é...” (1 Coríntios 13:13)', o: ['o amor', 'a fé', 'a esperança'], c: 0 },
+// Lucas: versículos de 1 Coríntios 13 (NVI) para montar palavra por palavra (ini = começo já escrito; fim = as palavras que ela monta)
+const VERSOS = [
+  { ref: '1 Coríntios 13:4', ini: 'O amor é paciente,', fim: 'o amor é bondoso.' },
+  { ref: '1 Coríntios 13:5', ini: 'Não maltrata, não procura seus interesses,', fim: 'não se ira facilmente, não guarda rancor.' },
+  { ref: '1 Coríntios 13:6', ini: 'O amor não se alegra com a injustiça,', fim: 'mas se alegra com a verdade.' },
+  { ref: '1 Coríntios 13:7', ini: 'Tudo sofre,', fim: 'tudo crê, tudo espera, tudo suporta.' },
+  { ref: '1 Coríntios 13:8', ini: 'O amor', fim: 'nunca perece.' },
+  { ref: '1 Coríntios 13:13', ini: 'Assim, permanecem agora estes três: a fé, a esperança e o amor.', fim: 'O maior deles, porém, é o amor.' },
 ];
+const INTRUSAS = ['orgulho', 'pressa', 'sempre', 'inveja', 'esquece', 'reclama', 'cansa', 'talvez', 'dinheiro'];
 // Diego e Fran: piadinhas (4 sorteadas a cada jogo)
 const PIADAS = [
   { p: 'Qual é o contrário de volátil?', o: ['Vem cá, sobrinho!', 'Fica, titia!', 'Sei lá, primo!'], c: 0 },
@@ -895,7 +961,7 @@ const CONQUISTAS = [
   { id: 'flores', ic: '💐', t: 'Memória das flores', d: 'Jogou a memória das flores com a Isabela' },
   { id: 'abracos', ic: '🤗', t: 'Abraço coletivo', d: 'Mandou corações e fez carinho na família e nos bichos' },
   { id: 'ajudante', ic: '🎒', t: 'Ajudante da vila', d: 'Completou todas as missões extras' },
-  { id: 'curiosa', ic: '🔎', t: 'Curiosa da vila', d: 'Visitou todos os cantinhos da Vila' },
+  { id: 'curiosa', ic: '🔎', t: 'Curiosa da vila', d: 'Visitou todos os cantinhos do reino' },
   { id: 'todos', ic: '👨‍👩‍👧‍👦', t: 'A família toda', d: 'Conversou com todos da vila' },
 ];
 // missões extras: quem pede, o que é e as falas (o desenho delas é genérico por enquanto)
@@ -910,13 +976,18 @@ const MISSOES = [
 ];
 const FLORES = [[28, 60], [68, 52], [61, 71]];  // na Vila
 // dentro do castelo: 3 salas antes de encontrar o escudeiro
-const ENIGMAS = [
+const ENIGMAS_POOL = [
   { p: 'O que é, o que é: quanto mais se reparte, mais cresce?', o: ['O amor', 'O bolo', 'O tempo'], c: 0 },
   { p: 'O que é, o que é: tem teclas, mas não abre porta; tem notas, mas não é dinheiro?', o: ['O piano', 'O cofre', 'O caderno'], c: 0 },
-  { p: 'A porta só abre com a frase de vocês dois: “Até o infinito e...”', o: ['amém', 'além', 'depois'], c: 0 },
+  { p: 'O que é, o que é: tem coroa, mas não é rei; tem escamas, mas não é peixe?', o: ['O abacaxi', 'O dragão', 'A sereia'], c: 0 },
+  { p: 'O que é, o que é: quanto mais se tira, maior fica?', o: ['O buraco', 'O bolo', 'A saudade'], c: 0 },
+  { p: 'O que é, o que é: tem dentes, mas não morde?', o: ['O pente', 'O jacaré', 'O garfo'], c: 0 },
+  { p: 'O que é, o que é: anda com os pés na cabeça?', o: ['O piolho', 'O chapéu', 'O palhaço'], c: 0 },
+  { p: 'O que é, o que é: cai em pé e corre deitado?', o: ['A chuva', 'O gato', 'A bola'], c: 0 },
 ];
+const ENIGMA_FINAL = { p: 'A porta só abre com a frase de vocês dois: “Até o infinito e...”', o: ['amém', 'além', 'depois'], c: 0 };
 const SALAS = [
-  { cena: 'salao', t: 'O Salão de Entrada', d: 'Uma porta enorme com um cadeado de coração. Para abrir, só respondendo aos enigmas.', jogo: fim => JOGOS.charadas(fim, 0, ENIGMAS, 'Enigma') },
+  { cena: 'salao', t: 'O Salão de Entrada', d: 'Uma porta enorme com um cadeado de coração. Para abrir, só respondendo aos enigmas.', jogo: fim => JOGOS.charadas(fim, 0, [...embaralhar(ENIGMAS_POOL).slice(0, 2), ENIGMA_FINAL], 'Enigma') },
   { cena: 'escada', t: 'A Grande Escadaria', d: 'O escudeiro está lá em cima! Suba pulando as velas, os vasos e... a Paçoca, que resolveu deitar na escada.', jogo: fim => JOGOS.escada(fim) },
   { cena: 'galeria', t: 'A Galeria da Família', d: 'Os quadros da galeria estão sem nome. Descubra quem disse cada frase e a última porta se abre.', jogo: fim => JOGOS.quemDisse(fim) },
 ];
@@ -1120,12 +1191,16 @@ const ESCONDERIJOS = [[8, 85], [92, 85], [50, 90], [90, 15], [30, 15], [60, 20]]
 // lugares com joguinho (a festa fica na Colina da Música)
 const LUGARES = [
   { id: 'festa', nome: 'Festa · pista de dança', ic: '🎶', x: 62, y: 57, fase: 6 },
-  // cantinhos da Vila: cada um tem a sua surpresa
+  // cantinhos: cada fase tem pelo menos um, com a sua surpresa
+  { id: 'rancho', nome: 'Rancho', ic: '🤠', x: 74, y: 38, fase: 0, txt: '🤠 No rancho tem um chapéu de caubói do seu tamanho. O Randerson jura que ficou melhor em você!' },
+  { id: 'cavalete', nome: 'Poça de tinta', ic: '🎨', x: 22, y: 78, fase: 1, txt: '🎨 Pegadinhas de tinta no chão... são do Theo! Ele passou correndo por aqui.' },
+  { id: 'fonte', nome: 'Fonte', ic: '⛲', x: 34, y: 76, fase: 2, txt: '⛲ Você jogou uma moedinha na fonte e agradeceu a Deus por mais um ano. 🙏' },
+  { id: 'barraca', nome: 'Barraquinha', ic: '🛍️', x: 70, y: 62, fase: 3, txt: '🛍️ Você ganhou um chaveiro do Mengão! ❤️🖤 (o Henrique tentou trocar por um do Palmeiras 💚)' },
+  { id: 'relogio', nome: 'Relógio de sol', ic: '🕰️', x: 50, y: 30, fase: 4, txt: '🕰️ O relógio do Vale do Tempo marca: hora de ser feliz!' },
   { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 19, y: 51, fase: 5, txt: '🍿 Pipoca quentinha! A Fran grita lá de longe: “Pega mais, filha, hoje pode!”' },
-  { id: 'barraca', nome: 'Barraquinha', ic: '🛍️', x: 30, y: 46.5, fase: 5, txt: '🛍️ Você ganhou um chaveiro do Mengão! ❤️🖤 (o Henrique tentou trocar por um do Palmeiras 💚)' },
   { id: 'cinema', nome: 'Cineminha', ic: '🎬', x: 22, y: 81, fase: 5, txt: '🎬 Sessão especial de hoje: “Vitória & Lucas, a aventura”. Classificação: livre, com muito amor.' },
-  { id: 'relogio', nome: 'Relógio da torre', ic: '🕰️', x: 80, y: 82, fase: 5, txt: '🕰️ O relógio da torre marca: hora de ser feliz!' },
   { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 72, y: 39.5, fase: 5, txt: '🏪 Lojinha da vila: hoje tudo tem desconto de aniversário!' },
+  { id: 'barco', nome: 'Barquinho', ic: '🛶', x: 58, y: 26, fase: 7, txt: '🛶 Um barquinho com o nome “Vitória” pintado à mão. Alguém andou caprichando...' },
 ];
 let fase = 0, BLOQUEIOS = BLOQUEIOS_VILA, PORTAO = FASES[0].saida;
 const U = () => Math.min(W, H);  // medida base: a mesma em mapa em pé ou deitado
@@ -1177,7 +1252,7 @@ function irParaFase(f) {
   if (cena) return; cena = true;
   const c = document.createElement('div'); c.className = 'troca'; document.body.append(c);
   setTimeout(() => {
-    fase = f; extra.fase = f; salvar();
+    fase = f; extra.fase = f; salvar(); pararMusica(); perto = null;
     Object.assign(heroi, FASES[f].inicio); alvo = null; aoChegar = null;
     desenharFase(); camera(true);
     const fx = document.createElement('div'); fx.className = 'faixa';
@@ -1534,7 +1609,7 @@ function balaozinho(b, frase) {
   f.textContent = `${b.nome}: ${frase || b.diz[Math.random() * b.diz.length | 0]}`; b.el.append(f);
   b.el.classList.remove('feliz'); void b.el.offsetWidth; b.el.classList.add('feliz');
   b.falando = true; b.el.style.zIndex = 1600;  // balão por cima dos nomes dos moradores
-  clearTimeout(b.tFala); b.tFala = setTimeout(() => { f.remove(); b.falando = false; b.el.style.zIndex = Math.round(b.y * 10); }, 2600);
+  clearTimeout(b.tFala); b.tFala = setTimeout(() => { f.remove(); b.falando = false; if (b.el) b.el.style.zIndex = Math.round(b.y * 10); }, 2600);
 }
 function poeira() {
   const p = document.createElement('i'); p.className = 'poeira'; p.style.left = `${heroi.x}%`; p.style.top = `${heroi.y}%`;
@@ -1670,10 +1745,10 @@ function emoCanvas(g, e, x, y, t) {
 // ================= PAINEL (desafios, prólogo, pedaços) =================
 let aoFechar = null;
 let cenaAtual = null;  // cena pintada do desafio aberto (img/cenas/)
-function fecharPainel() { painel.hidden = true; cenaAtual = null; pararJogo(); app.querySelectorAll('iframe').forEach(f => f.remove()); hud(); desenharMundo(); }  // o vídeo do show não pode continuar tocando escondido
+function fecharPainel() { painel.hidden = true; cenaAtual = null; perto = null; pararJogo(); app.querySelectorAll('iframe').forEach(f => f.remove()); hud(); desenharMundo(); }  // o vídeo do show não pode continuar tocando escondido
 const iconeCap = i => `<div class="crest"><span class="crest-emo">${CAPITULOS[i].emo}</span></div>`;
 function view(html, topo, brilho) {
-  pararJogo(); aoFechar = fecharPainel;
+  pararJogo(); aoFechar = fecharPainel; pararMusica();
   const fundo = cenaAtual ? `url(img/cenas/${cenaAtual}.webp)` : '';
   painel.style.setProperty('--cena', fundo || 'none'); painel.classList.toggle('com-cena', !!fundo);
   app.innerHTML = `<div class="card" role="dialog" aria-modal="true">${fundo ? `<div class="cena-img" style="background-image:${fundo}"></div>` : ''}${topo}<button class="fechar" aria-label="Voltar para a vila">✕</button><div class="card-corpo">${html}</div></div>`;
@@ -1783,59 +1858,129 @@ const JOGOS = {
       else { b.classList.add('errado'); b.disabled = true; erroSom(); app.querySelector('#msg').textContent = 'Quase! Tenta outra.'; }
     });
   },
-  // Randerson: grafite da marca ROS (pinte por cima do molde)
+  // Randerson: grafite contra o relógio. O molde e o muro são sorteados; a lata esvazia e precisa ser sacudida
   grafite(fim) {
-    const CORES = ['#ff5fa2', '#5fd3ff', '#ffe08a', '#8ff0b4', '#c77dff']; let cor = 0, pintando = false, feito = false;
-    view(`<p class="kicker">Marca ROS · <span id="pct">0</span>%</p><h2>Grafite o muro!</h2>
+    const MOLDES = [{ t: 'ROS', f: 118 }, { t: 'ROS', f: 118 }, { t: 'V♥L', f: 96 }, { t: '30', f: 160 }, { forma: 'coracao' }, { forma: 'estrela' }];
+    const MUROS = [['#9c4a33', '#7a3624'], ['#6d6a75', '#55525c'], ['#a8794a', '#835a33'], ['#3f5c7a', '#2f465e'], ['#5b7a4a', '#465f39']];
+    const molde = MOLDES[Math.random() * MOLDES.length | 0], [muro, junta] = MUROS[Math.random() * MUROS.length | 0];
+    const CORES = embaralhar(['#ff5fa2', '#5fd3ff', '#ffe08a', '#8ff0b4', '#c77dff', '#ff9f43']).slice(0, 5);
+    const META = 80, TEMPO = 40;
+    let cor = 0, pintando = false, feito = false, tempo = TEMPO, tinta = 100, sacudidas = 0;
+    view(`<p class="kicker">⏱ <span id="tmp">${tempo}</span>s · <span id="pct">0</span>% de ${META}%</p><h2>Grafite o muro!</h2>
       <canvas class="petalas" width="320" height="240" style="aspect-ratio:4/3;touch-action:none" aria-label="Passe o dedo por cima do molde para pintar"></canvas>
+      <div class="lata"><span aria-hidden="true">🥫</span><div class="bar"><i id="tinta" style="width:100%"></i></div><button class="ghost" id="sacudir">Sacudir a lata</button></div>
       <div class="cores" role="group" aria-label="Cor da lata">${CORES.map((c, i) => `<button data-v="${i}" class="${i ? '' : 'on'}" style="--c:${c}" aria-label="Cor ${i + 1}" aria-pressed="${!i}"></button>`).join('')}</div>
-      <p class="note" id="msg" role="status">Passe o dedo por cima do molde para pintar.</p>`, topoJogo());
-    const cv = app.querySelector('canvas'), g = cv.getContext('2d'), msg = app.querySelector('#msg');
-    g.fillStyle = '#9c4a33'; g.fillRect(0, 0, 320, 240); g.strokeStyle = '#7a3624'; g.lineWidth = 2;  // muro de tijolos
+      <p class="note" id="msg" role="status">Pinte por cima do molde antes do tempo acabar. A tinta acabou? Sacuda a lata!</p>`, topoJogo());
+    const cv = app.querySelector('canvas'), g = cv.getContext('2d'), msg = app.querySelector('#msg'), barra = app.querySelector('#tinta'), btS = app.querySelector('#sacudir');
+    g.fillStyle = muro; g.fillRect(0, 0, 320, 240); g.strokeStyle = junta; g.lineWidth = 2;  // muro de tijolos
     for (let y = 0; y < 240; y += 20) { g.beginPath(); g.moveTo(0, y); g.lineTo(320, y); g.stroke(); for (let x = (y / 20) % 2 ? 0 : 20; x < 320; x += 40) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 20); g.stroke(); } }
+    const forma = c => {
+      c.beginPath();
+      if (molde.forma === 'coracao') { c.moveTo(160, 212); c.bezierCurveTo(20, 130, 50, 18, 160, 78); c.bezierCurveTo(270, 18, 300, 130, 160, 212); }
+      else { for (let i = 0; i < 10; i++) { const r = i % 2 ? 46 : 108, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(160 + r * Math.cos(a), 128 + r * Math.sin(a)); } }
+      c.closePath();
+    };
     const m = document.createElement('canvas'); m.width = 320; m.height = 240; const mg = m.getContext('2d');
-    mg.font = '900 118px Impact, "Arial Black", sans-serif'; mg.textAlign = 'center'; mg.textBaseline = 'middle'; mg.fillText('ROS', 160, 122);
+    const fonte = `900 ${molde.f}px Impact, "Arial Black", sans-serif`;
+    if (molde.forma) { forma(mg); mg.fill(); } else { mg.font = fonte; mg.textAlign = 'center'; mg.textBaseline = 'middle'; mg.fillText(molde.t, 160, 124); }
     const px = mg.getImageData(0, 0, 320, 240).data, alvos = [];
     for (let y = 4; y < 240; y += 8) for (let x = 4; x < 320; x += 8) if (px[(y * 320 + x) * 4 + 3] > 128) alvos.push({ x, y, ok: false });
-    g.font = mg.font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeStyle = '#ffffffcc'; g.lineWidth = 2.5; g.setLineDash([7, 5]); g.strokeText('ROS', 160, 122); g.setLineDash([]);  // contorno do molde
-    g.fillStyle = '#fff6'; alvos.forEach(a => { g.beginPath(); g.arc(a.x, a.y, 1.4, 0, 7); g.fill(); });
+    g.strokeStyle = '#ffffffcc'; g.lineWidth = 2.5; g.setLineDash([7, 5]);  // contorno do molde
+    if (molde.forma) { forma(g); g.stroke(); } else { g.font = fonte; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeText(molde.t, 160, 124); }
+    g.setLineDash([]); g.fillStyle = '#fff6'; alvos.forEach(a => { g.beginPath(); g.arc(a.x, a.y, 1.4, 0, 7); g.fill(); });
     on('.cores button', (v, b) => { cor = +v; app.querySelectorAll('.cores button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); });
+    const mostrarTinta = () => { barra.style.width = `${tinta}%`; btS.classList.toggle('pulsa', tinta < 15); };
+    btS.onclick = () => { if (feito) return; tinta = Math.min(100, tinta + 34); sacudidas++; mostrarTinta(); btS.classList.remove('chacoalha'); void btS.offsetWidth; btS.classList.add('chacoalha');
+      const a = som(); if (a) [0, .05, .1].forEach(d => tom(1800 + Math.random() * 600, a.currentTime + d, .04, 'square', .02)); };
     const pintar = e => {
       if (feito) return;
+      if (tinta <= 0) { msg.textContent = 'A lata secou! Sacuda a lata 🥫'; return; }
       const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 320, y = (e.clientY - r.top) / r.height * 240;
       g.fillStyle = CORES[cor];
       for (let k = 0; k < 16; k++) { const a = Math.random() * 7, d = Math.random() * 13; g.globalAlpha = .7; g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, 2.4, 0, 7); g.fill(); }
+      if (Math.random() < .04) { g.globalAlpha = .6; g.fillRect(x - 1.5, y, 3, 10 + Math.random() * 22); }  // escorrido de spray
       g.globalAlpha = 1;
+      const dentro = px[(Math.round(Math.min(239, Math.max(0, y))) * 320 + Math.round(Math.min(319, Math.max(0, x)))) * 4 + 3] > 128 || alvos.some(a => Math.hypot(a.x - x, a.y - y) < 9);
+      tinta = Math.max(0, tinta - (dentro ? .7 : 2.2)); mostrarTinta();  // fora do molde gasta tinta à toa
+      if (!dentro && tinta > 0) msg.textContent = 'Fora do molde gasta tinta! Capricha no traço 🎯';
       alvos.forEach(a => { if (!a.ok && Math.hypot(a.x - x, a.y - y) < 15) a.ok = true; });
       const pct = Math.round(alvos.filter(a => a.ok).length / alvos.length * 100); app.querySelector('#pct').textContent = pct;
-      if (pct >= 85) { feito = true; msg.textContent = 'Obra-prima! Assinada: ROS ✍️'; depois(1000, fim); }
+      if (pct >= META) { feito = true; pararJogo(); const est = tempo > TEMPO * .5 ? 3 : tempo > TEMPO * .25 ? 2 : 1;
+        msg.textContent = `Obra-prima! ${'⭐'.repeat(est)} Assinada: ROS ✍️`; plim(); confete(); depois(1300, fim); }
     };
     cv.addEventListener('pointerdown', e => { pintando = true; cv.setPointerCapture(e.pointerId); pintar(e); });
     cv.addEventListener('pointermove', e => { if (pintando) pintar(e); });
     cv.addEventListener('pointerup', () => { pintando = false; });
+    timers.push(setInterval(() => {
+      if (feito) return;
+      tempo--; app.querySelector('#tmp').textContent = tempo;
+      if (tempo <= 0) { feito = true; pararJogo(); msg.innerHTML = 'O tempo acabou! O Randerson tem outro muro pra você.<br><button class="primary" id="denovo">Pintar outro muro</button>'; app.querySelector('#denovo').onclick = () => JOGOS.grafite(fim); }
+    }, 1000));
+  },
+  // Rad: o Theo pegou os pincéis e se esconde atrás dos cavaletes. Theo vale 1, Snow vale 2, lata de tinta tira 1
+  theo(fim) {
+    const META = 10, N = 6; let pegou = 0, tempo = 35, acabou = false, vivos = 0;
+    view(`<p class="kicker">Pegou: <span id="pts">0</span>/${META} · ⏱ <span id="tmp">${tempo}</span>s</p><h2>Pega o Theo!</h2>
+      <div class="cavaletes">${Array.from({ length: N }, (_, i) => `<button class="cavalete" data-v="${i}" aria-label="Cavalete ${i + 1}" style="--tinta:${['#ff6b8b', '#6bc5ff', '#ffd36b', '#8ff0b4', '#c77dff', '#ff9f43'][Math.random() * 6 | 0]}"><span class="tela"></span><span class="quem"></span></button>`).join('')}<div class="respingo" hidden></div></div>
+      <p class="note" id="msg" role="status">Toque no Theo quando ele aparecer! 🐶 O Snow vale 2. 🪣 Lata de tinta faz sujeira.</p>`, topoJogo());
+    const cav = [...app.querySelectorAll('.cavalete')], msg = app.querySelector('#msg'), resp = app.querySelector('.respingo');
+    const placar = () => { app.querySelector('#pts').textContent = pegou; };
+    const esconder = b => { b.classList.remove('sobe'); delete b.dataset.q; vivos = Math.max(0, vivos - 1); };
+    const surgir = () => {
+      if (acabou) return;
+      const livres = cav.filter(b => !b.dataset.q); if (!livres.length || vivos >= 2) return;
+      const b = livres[Math.random() * livres.length | 0], r = Math.random();
+      const q = r < .68 ? 'theo' : r < .82 ? 'snow' : 'tinta';
+      b.dataset.q = q; vivos++;
+      b.querySelector('.quem').innerHTML = q === 'tinta' ? '<span class="lata-t">🪣</span>' : `<img src="img/amb-${q}.webp" alt="">`;
+      b.setAttribute('aria-label', q === 'theo' ? 'Theo!' : q === 'snow' ? 'Snow!' : 'Lata de tinta');
+      void b.offsetWidth; b.classList.add('sobe');
+      const fica = Math.max(650, 1350 - pegou * 55) * (.85 + Math.random() * .3);
+      depois(fica, () => { if (b.dataset.q === q) { esconder(b); b.setAttribute('aria-label', 'Cavalete'); } });
+    };
+    cav.forEach(b => b.addEventListener('pointerdown', e => {
+      e.preventDefault(); const q = b.dataset.q; if (acabou || !q) return;
+      esconder(b); b.classList.remove('pego'); void b.offsetWidth; b.classList.add('pego');
+      const a = som();
+      if (q === 'tinta') { pegou = Math.max(0, pegou - 1); erroSom(); msg.textContent = 'Splash! Sujou tudo 😂'; resp.hidden = false; resp.style.setProperty('--x', `${20 + Math.random() * 60}%`); depois(700, () => { resp.hidden = true; }); }
+      else { pegou += q === 'snow' ? 2 : 1; msg.textContent = q === 'snow' ? 'Au au! O Snow vale 2! 🐶' : ['Peguei! 😄', 'Achou! 🥰', 'Títia! 😂', 'Pego no flagra! 🎨'][Math.random() * 4 | 0];
+        if (a) [523, 659, 784].forEach((f, k) => tom(f + (q === 'snow' ? 200 : 0), a.currentTime + k * .05, .12, 'triangle', .07)); }
+      placar();
+      if (pegou >= META) { acabou = true; pararJogo(); msg.textContent = 'Peguei o pintor! A Rad agradece 🖌️'; plim(); confete(); depois(1200, fim); }
+    }));
+    const ritmo = () => { surgir(); if (!acabou) depois(Math.max(420, 820 - pegou * 35) * (.7 + Math.random() * .6), ritmo); };
+    depois(600, ritmo);
+    timers.push(setInterval(() => {
+      if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
+      if (tempo <= 0) { acabou = true; pararJogo(); msg.innerHTML = 'O Theo fugiu com os pincéis! 😂<br><button class="primary" id="denovo">Tentar de novo</button>'; app.querySelector('#denovo').onclick = () => JOGOS.theo(fim); }
+    }, 1000));
   },
   // Henrique: 5 pênaltis, precisa de 3 gols. Toque 1 trava a mira (que passeia pelo gol), toque 2 trava a força
   penaltis(fim) {
-    let gols = 0, chutes = 0, etapa = 0, mx = 50, pw = 0, t0 = performance.now();
+    let gols = 0, chutes = 0, etapa = 0, mx = 50, pw = 0, t0 = performance.now(), vel = 2.4, fi = 0, vento = 0;
+    const sortear = () => { vel = 1.9 + Math.random() * 1.6; fi = Math.random() * 6; vento = [-2, -1, 0, 0, 1, 2][Math.random() * 6 | 0];
+      const v = app.querySelector('#vento'); if (v) v.textContent = vento ? `💨 Vento ${vento < 0 ? '←'.repeat(-vento) : '→'.repeat(vento)}` : '💨 Sem vento'; };
     view(`<p class="kicker">Gols: <span id="gols">0</span>/3 · Chutes: <span id="chutes">0</span>/5</p><h2>Bate o pênalti!</h2>
-      <div class="campo"><div class="gol"></div><img class="goleiro" src="img/npc-henrique.webp" alt="Henrique no gol"><i class="mira" aria-hidden="true"></i><i class="bola">⚽</i>
+      <div class="campo"><span class="vento" id="vento"></span><div class="gol"></div><img class="goleiro" src="img/npc-henrique.webp" alt="Henrique no gol"><i class="mira" aria-hidden="true"></i><i class="bola">⚽</i>
         <div class="forca-bar" aria-hidden="true"><i></i></div><div class="juizo" id="juizo" aria-live="polite"></div></div>
       <button class="primary" id="chutar">🎯 Travar a mira</button>
-      <p class="note" id="msg" role="status">1º toque: trava a mira. 2º toque: a força. Mira no cantinho, força na faixa amarela!</p>`, topoJogo());
+      <p class="note" id="msg" role="status">1º toque: trava a mira. 2º toque: a força. Olho no vento e no goleiro!</p>`, topoJogo());
     const gol = app.querySelector('.goleiro'), bola = app.querySelector('.bola'), mira = app.querySelector('.mira'), barra = app.querySelector('.forca-bar'),
       ponteiro = barra.querySelector('i'), juizo = app.querySelector('#juizo'), msg = app.querySelector('#msg'), bt = app.querySelector('#chutar');
     const loop = t => {
       const s = (t - t0) / 1000;
-      if (etapa === 0) { mx = 50 + 43 * Math.sin(s * 2.4); mira.style.left = `${mx}%`; }
+      if (etapa === 0) { mx = 50 + 43 * Math.sin(s * vel + fi); mira.style.left = `${mx}%`; }
+      if (etapa < 2) gol.style.left = `${50 + 12 * Math.sin(s * 1.3 + fi * 2)}%`;  // o goleiro balança antes do chute
       if (etapa === 1) { pw = (1 - Math.cos(s * 3.4)) / 2; ponteiro.style.bottom = `calc(${pw * 100}% - 2px)`; }
       quadro = requestAnimationFrame(loop);
     };
-    quadro = requestAnimationFrame(loop);
+    sortear(); quadro = requestAnimationFrame(loop);
     const chutar = () => {
       if (etapa === 0) { etapa = 1; t0 = performance.now(); barra.classList.add('ativa'); bt.textContent = '⚽ Chutar!'; return; }
       if (etapa !== 1) return;
       etapa = 2; bt.disabled = true;
-      const pulo = [22, 50, 78][Math.random() * 3 | 0], alcance = mx < 24 || mx > 76 ? 11 : 16;  // no cantinho é mais difícil pegar
+      mx = Math.max(4, Math.min(96, mx + vento * 5));  // o vento empurra a bola
+      const pulo = Math.random() < .3 ? Math.max(15, Math.min(85, mx + (Math.random() * 20 - 10))) : [22, 50, 78][Math.random() * 3 | 0], alcance = mx < 24 || mx > 76 ? 11 : 16;  // às vezes ele lê o chute; no cantinho é mais difícil pegar
       const trave = mx < 12 || mx > 88, alto = pw > .86, fraco = pw < .28;
       const entrou = !trave && !alto && !fraco && Math.abs(mx - pulo) > alcance;
       gol.style.left = `${fraco ? mx : pulo}%`; gol.classList.toggle('pulou-e', (fraco ? mx : pulo) < 40); gol.classList.toggle('pulou-d', (fraco ? mx : pulo) > 60);
@@ -1848,7 +1993,7 @@ const JOGOS = {
         juizo.textContent = ''; gol.style.left = '50%'; gol.classList.remove('pulou-e', 'pulou-d'); bola.style.left = '50%'; bola.style.bottom = '8%'; bola.style.scale = '1';
         if (gols >= 3) { msg.textContent = 'Craque! O Henrique aprovou. 💚'; return depois(500, fim); }
         if (chutes >= 5 || gols + 5 - chutes < 3) { msg.textContent = 'Faltou pouco! Bora de novo?'; return depois(1200, () => JOGOS.penaltis(fim)); }
-        etapa = 0; t0 = performance.now(); barra.classList.remove('ativa'); bt.disabled = false; bt.textContent = '🎯 Travar a mira';
+        etapa = 0; t0 = performance.now(); sortear(); barra.classList.remove('ativa'); bt.disabled = false; bt.textContent = '🎯 Travar a mira';
       });
     };
     bt.onclick = chutar;
@@ -1863,40 +2008,78 @@ const JOGOS = {
       <p class="note">As notas descem no ritmo da música. Toque nas cores quando elas passarem na linha!</p>`, topoJogo());
     on('.answers button', v => JOGOS.danca(fim, { ...SHOW[+v], faixas: matchMedia('(pointer:coarse)').matches ? 4 : 5, show: true }));
   },
-  // Rangel e Ciane: forca das flores
-  forca(fim, k = 0) {
-    const { dica, p } = FORCA[k], norm = c => c.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  // Rangel e Ciane: forca das flores (3 palavras sorteadas; a dica revela uma letra e custa uma flor)
+  forca(fim, k = 0, lista = embaralhar(FORCA).slice(0, 3)) {
+    const { dica, p } = lista[k], norm = c => c.normalize('NFD').replace(/[̀-ͯ]/g, '');
     let erros = 0; const chutes = new Set();
-    view(`<p class="kicker" style="white-space:nowrap">Palavra ${k + 1} de ${FORCA.length} · <span id="flores" class="flores-forca"></span></p><h2>${dica}</h2>
+    view(`<p class="kicker" style="white-space:nowrap">Palavra ${k + 1} de ${lista.length} · <span id="flores" class="flores-forca"></span></p><h2>${dica}</h2>
       <div class="slots" aria-live="polite">${[...p].map(() => '<span></span>').join('')}</div>
       <div class="letras">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l => `<button data-v="${l}">${l}</button>`).join('')}</div>
+      <button class="ghost" id="dica-l">💡 Revelar uma letra (custa uma flor)</button>
       <p class="note" id="msg" role="status">Cada letra errada faz uma flor murchar.</p>`, topoJogo());
     const slots = [...app.querySelectorAll('.slots span')], msg = app.querySelector('#msg');
     const tk = e => { const l = e.key.toUpperCase(); if (/^[A-Z]$/.test(l)) app.querySelector(`.letras button[data-v="${l}"]`)?.click(); };
     addEventListener('keydown', tk); limpar.push(() => removeEventListener('keydown', tk));
     const pintar = () => { [...p].forEach((c, i) => { const v = chutes.has(norm(c)); slots[i].textContent = v ? c : ''; slots[i].classList.toggle('cheio', v); });
-      app.querySelector('#flores').textContent = '🌸'.repeat(6 - erros) + '🥀'.repeat(erros); };
+      app.querySelector('#flores').textContent = '🌸'.repeat(Math.max(0, 6 - erros)) + '🥀'.repeat(Math.min(6, erros)); };
+    const checar = () => {
+      if ([...p].every(c => chutes.has(norm(c)))) { app.querySelector('.slots').classList.add('certo'); msg.textContent = 'Isso! 🌷'; app.querySelectorAll('.letras button, #dica-l').forEach(x => { x.disabled = true; }); depois(900, () => k + 1 < lista.length ? JOGOS.forca(fim, k + 1, lista) : fim()); return true; }
+      if (erros >= 6) { msg.textContent = `As flores murcharam! Era ${p}. Vem outra palavra!`; app.querySelectorAll('.letras button, #dica-l').forEach(x => { x.disabled = true; });
+        const outra = embaralhar(FORCA.filter(f => !lista.includes(f)))[0]; if (outra) lista = lista.map((f, i) => i === k ? outra : f); depois(1800, () => JOGOS.forca(fim, k, lista)); return true; }
+    };
     on('.letras button', (l, b) => {
       if (b.disabled) return; b.disabled = true; chutes.add(l);
       const tem = [...p].some(c => norm(c) === l); b.classList.add(tem ? 'acertou' : 'errou');
       if (!tem) { erros++; erroSom(); } else { const a = som(); if (a) tom(660, a.currentTime, .12, 'sine', .06); }
-      pintar();
-      if ([...p].every(c => chutes.has(norm(c)))) { app.querySelector('.slots').classList.add('certo'); msg.textContent = 'Isso! 🌷'; depois(900, () => k + 1 < FORCA.length ? JOGOS.forca(fim, k + 1) : fim()); }
-      else if (erros >= 6) { msg.textContent = `As flores murcharam! Era ${p}. Bora de novo?`; app.querySelectorAll('.letras button').forEach(x => { x.disabled = true; }); depois(1800, () => JOGOS.forca(fim, k)); }
+      pintar(); checar();
     });
+    app.querySelector('#dica-l').onclick = () => {
+      const faltam = [...new Set([...p].map(norm).filter(c => /[A-Z]/.test(c) && !chutes.has(c)))]; if (!faltam.length || erros >= 5) return;
+      const l = faltam[Math.random() * faltam.length | 0]; chutes.add(l); erros++;
+      const b = app.querySelector(`.letras button[data-v="${l}"]`); if (b) { b.disabled = true; b.classList.add('acertou'); }
+      pintar(); checar();
+    };
     pintar();
   },
-  // Diego e Fran: 4 piadinhas sorteadas
+  // Diego e Fran: piadas com as respostas em balões; estoure o balão certo antes que ele voe
   piadas(fim) {
     // não repete as piadas da última jogada: guarda as já vistas neste navegador
     let vistas = []; try { vistas = JSON.parse(localStorage.getItem('aventura-piadas')) || []; } catch {}
     let pool = PIADAS.filter(q => !vistas.includes(q.p)); if (pool.length < 4) { pool = PIADAS; vistas = []; }
     const escolha = embaralhar(pool).slice(0, 4);
     try { localStorage.setItem('aventura-piadas', JSON.stringify([...vistas, ...escolha.map(q => q.p)])); } catch {}
-    JOGOS.charadas(fim, 0, escolha, 'Piada');
+    JOGOS.baloes(fim, 0, escolha);
   },
-  // Rad: a família e o Theo
-  familia(fim) { JOGOS.charadas(fim, 0, FAMILIA_QUIZ, 'Pergunta'); },
+  baloes(fim, k, lista, risadas = 0) {
+    const q = lista[k]; let acabou = false, ult = 0;
+    view(`<p class="kicker">Piada ${k + 1} de ${lista.length} · 😂 ${'●'.repeat(risadas)}${'○'.repeat(lista.length - risadas)}</p><h2>${esc(q.p)}</h2>
+      <div class="ceu-baloes" aria-label="Balões com as respostas"></div>
+      <p class="note" id="msg" role="status">Estoure o balão com a resposta certa antes que ele voe!</p>`, topoJogo());
+    const ceu = app.querySelector('.ceu-baloes'), msg = app.querySelector('#msg'), H = ceu.clientHeight || 280;
+    const CORES = embaralhar(['#ff6b8b', '#6bc5ff', '#ffd36b', '#8ff0b4', '#c77dff']);
+    const faixas = embaralhar([18, 50, 82]);
+    const bs = embaralhar(q.o.map((t, j) => ({ t, j }))).map((o, i) => ({ ...o, x: faixas[i] + (Math.random() * 6 - 3), y: H * .35 + i * 75 + Math.random() * 40, v: 30 + Math.random() * 22, fs: Math.random() * 6 }));
+    bs.forEach((b, i) => {
+      b.el = document.createElement('button'); b.el.className = 'balao-r'; b.el.style.setProperty('--c', CORES[i]); b.el.style.left = `${b.x}%`;
+      b.el.innerHTML = `<span>${esc(b.t)}</span>`; ceu.append(b.el);
+      b.el.onclick = () => {
+        if (acabou || b.fora) return;
+        if (b.j === q.c) { acabou = true; b.el.classList.add('estourou', 'certo'); plim(); depois(800, () => k + 1 < lista.length ? JOGOS.baloes(fim, k + 1, lista, risadas + 1) : fim()); msg.textContent = ['Kkkkk! 😂', 'O Diego riu sozinho! 🤣', 'A Fran revirou os olhos 🙄😂', 'Essa foi boa! 😆'][Math.random() * 4 | 0]; }
+        else { b.fora = true; b.el.classList.add('estourou'); erroSom(); msg.textContent = 'Essa não! Tenta outro balão.'; }
+      };
+    });
+    const loop = t => {
+      const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t;
+      bs.forEach(b => {
+        if (b.fora || (acabou && b.j === q.c)) return;
+        b.y -= b.v * dt;
+        if (b.y < -110) { b.y = H + 10 + Math.random() * 40; b.v = Math.min(75, b.v + 6); b.x = Math.min(84, Math.max(16, b.x + (Math.random() * 16 - 8))); b.el.style.left = `${b.x}%`; }
+        b.el.style.transform = `translate(calc(-50% + ${Math.sin(t / 650 + b.fs) * 8}px), ${b.y}px)`;
+      });
+      quadro = requestAnimationFrame(loop);
+    };
+    quadro = requestAnimationFrame(loop);
+  },
   // Jardineira: quebra-cabeça 3x3 com o quadro do casal; toque em duas peças para trocar
   quebracabeca(fim) {
     const N = 9, ok = o => o.every((v, i) => v === i);
@@ -1919,8 +2102,27 @@ const JOGOS = {
       if (ok(ordem)) { tela.classList.add('pronto'); app.querySelector('#msg').textContent = 'Que quadro lindo! Vocês dois no jardim.'; depois(1600, fim); }
     });
   },
-  // Lucas: completar versículos de 1 Coríntios 13 (mesmo formato das charadas)
-  versiculos(fim) { JOGOS.charadas(fim, 0, VERSICULOS, 'Versículo'); },
+  // Lucas: monte os versículos de 1 Coríntios 13, palavra por palavra (3 sorteados, com palavras intrusas)
+  versiculos(fim, k = 0, lista = embaralhar(VERSOS).slice(0, 3)) {
+    const v = lista[k], certas = v.fim.split(' '), limpa = w => w.toLowerCase().replace(/[.,;:]/g, '');
+    const intrusas = embaralhar(INTRUSAS.filter(w => !certas.map(limpa).includes(w))).slice(0, 2);
+    const fichas = embaralhar([...certas.map((w, i) => ({ w, i })), ...intrusas.map(w => ({ w, i: -1 }))]);
+    let pos = 0, erros = 0;
+    view(`<p class="kicker">Versículo ${k + 1} de ${lista.length}</p><h2>Monte o versículo</h2>
+      <p class="versiculo">“${esc(v.ini)} <span class="monta">${certas.map(() => '<i></i>').join(' ')}</span>”</p><p class="ref">(${v.ref})</p>
+      <div class="fichas">${fichas.map((f, j) => `<button data-v="${j}">${esc(f.w)}</button>`).join('')}</div>
+      <p class="note" id="msg" role="status">Toque nas palavras na ordem certa. Cuidado: duas não são do versículo!</p>`, topoJogo());
+    const buracos = [...app.querySelectorAll('.monta i')], msg = app.querySelector('#msg');
+    on('.fichas button', (j, b) => {
+      const f = fichas[+j]; if (b.disabled) return;
+      if (f.i === pos || (f.i >= 0 && certas[f.i] === certas[pos])) {
+        b.disabled = true; b.classList.add('usada'); buracos[pos].textContent = certas[pos]; buracos[pos].classList.add('cheio'); pos++;
+        const a = som(); if (a) tom(ESCALA([0, 2, 4, 5, 7, 9, 11, 12][pos % 8]), a.currentTime, .2, 'sine', .08);
+        if (pos === certas.length) { msg.textContent = erros ? 'Amém! 🙏' : 'Perfeito, sem errar nenhuma! 🙏✨'; app.querySelectorAll('.fichas button').forEach(x => { x.disabled = true; }); plim();
+          depois(1300, () => k + 1 < lista.length ? JOGOS.versiculos(fim, k + 1, lista) : fim()); }
+      } else { erros++; b.classList.remove('treme'); void b.offsetWidth; b.classList.add('treme'); erroSom(); msg.textContent = f.i < 0 ? `“${f.w}” não está nesse versículo!` : 'Essa vem depois. Qual é a próxima?'; }
+    });
+  },
   // 3. Bolo: toque nos ingredientes de bolo que aparecem; cebola, pimenta e alho tiram ponto
   bolo(fim) {
     const BONS = ['🥚', '🍓', '🍫', '🥛', '🧈', '🍯', '🍒'], RUINS = ['🧅', '🌶️', '🧄'], META = 10;
@@ -1984,10 +2186,12 @@ const JOGOS = {
     const acender = (i, ms = 420) => { const a = som(); if (a) tom(ESCALA([0, 4, 7, 12][i]), a.currentTime, ms / 1000 + .1, 'sine', .14); bt[i].classList.add('acesa'); depois(ms, () => bt[i].classList.remove('acesa')); };
     const mostrar = () => {
       ouvindo = false; pos = 0; tit.textContent = 'Observe as gemas...'; app.querySelector('#rod').textContent = rodada + 1;
-      seq.forEach((g, k) => depois(700 + k * 650, () => acender(g)));
-      depois(700 + seq.length * 650, () => { ouvindo = true; tit.textContent = 'Agora você! Toque na mesma ordem.'; });
+      const passo = 650 - rodada * 110; seq.forEach((g, k) => depois(700 + k * passo, () => acender(g, passo - 200)));
+      depois(700 + seq.length * passo, () => { ouvindo = true; tit.textContent = 'Agora você! Toque na mesma ordem.'; });
     };
-    const nova = () => { seq = Array.from({ length: 3 + rodada }, () => Math.random() * 4 | 0); mostrar(); };
+    const nova = () => { seq = Array.from({ length: 3 + rodada }, () => Math.random() * 4 | 0);
+      if (rodada === 2) { const caixa = app.querySelector('.gemas'); embaralhar(bt).forEach(b => caixa.append(b)); msg.textContent = 'Opa! As gemas trocaram de lugar! 👀'; depois(1400, () => { msg.textContent = ''; }); }
+      mostrar(); };
     on('.gema', v => {
       if (!ouvindo) return;
       acender(+v, 220);
@@ -2050,11 +2254,17 @@ const JOGOS = {
   // Pista de dança da festa: as notas descem; toque na faixa quando passarem na linha dourada (teclas D F J K ou setas)
   danca(fim, o = {}) {
     const NF = o.faixas || 4, BPM = o.bpm || 112, BATIDA = 60 / BPM, QUEDA = 1.6, LEAD = o.v ? 3 : 2.2;
-    const BASE = [0, 1, 2, 3, 3, 2, 1, 0, 0, 2, 1, 3, 1, 1, 2, 2, 0, 3, 0, 3, 1, 2, 1, 2, 3, 2, 1, 0, 0, 1, 2, 3];
-    const PADRAO = (o.show ? [...BASE, ...BASE] : BASE).map((v, b) => (v + (NF > 4 ? b >> 3 : 0)) % NF);
+    // as notas são sorteadas a cada jogo: frases de 4 batidas, com pausas e às vezes a mesma faixa repetida
+    const PADRAO = []; let ultF = Math.random() * NF | 0;
+    for (let b = 0; b < (o.show ? 64 : 32); b++) {
+      if (b > 3 && b % 8 === 7 && Math.random() < .5) { PADRAO.push(null); continue; }
+      let f = Math.random() < .25 ? ultF : (ultF + (Math.random() < .5 ? 1 : NF - 1) * (1 + (Math.random() * 2 | 0))) % NF;
+      PADRAO.push(ultF = f);
+    }
     const NOTAS = [69, 72, 74, 76, 79];  // pentatônica para a melodia de quem acerta
-    const notas = PADRAO.map((f, b) => ({ f, t: LEAD + b * BATIDA }));
-    PADRAO.slice(16).forEach((f, b) => { if (b % 3 === 1) notas.push({ f: (f + 2) % NF, t: LEAD + (16 + b + .5) * BATIDA }); });
+    const notas = PADRAO.map((f, b) => f === null ? null : { f, t: LEAD + b * BATIDA }).filter(Boolean);
+    PADRAO.slice(16).forEach((f, b) => { if (f !== null && Math.random() < .3) notas.push({ f: (f + 2) % NF, t: LEAD + (16 + b + .5) * BATIDA }); });
+    if (o.show) PADRAO.slice(40).forEach((f, b) => { if (f !== null && Math.random() < .12) notas.push({ f: (f + 1 + (Math.random() * (NF - 1) | 0)) % NF, t: LEAD + (40 + b) * BATIDA }); });  // acordes no fim do show
     notas.sort((a, b) => a.t - b.t);
     const CORES = NF > 4 ? ['#3fbf5f', '#e84a4a', '#f2d13d', '#4a8be8', '#f29a3d'] : ['#ff5fa2', '#7fd3ff', '#8ff0b4', '#ffe08a'];
     const TECLAS = NF > 4 ? [['a'], ['s'], ['d'], ['f'], ['g']] : [['d', 'arrowleft'], ['f', 'arrowdown'], ['j', 'arrowup'], ['k', 'arrowright']], ROT = NF > 4 ? 'ASDFG' : 'DFJK';

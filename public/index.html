@@ -23,6 +23,8 @@
 <meta name="theme-color" content="#121833">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/escudo.webp" type="image/webp">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1011,6 +1013,30 @@
   body:has(#painel:not([hidden])) .yt .yt-msg { display:none !important; }
   body:has(#painel:not([hidden])) .yt iframe { position:absolute !important; width:2px !important; height:2px !important; opacity:.01; pointer-events:none; }
   .ouvir-c { margin-top:6px; min-height:36px; padding:6px 14px; border-radius:999px; border:2px solid var(--gold3); background:#fff8e6; font:700 14px 'Alegreya Sans', sans-serif; color:var(--ruby); cursor:pointer; }
+  /* segurar no celular não seleciona texto nem abre o menu de copiar */
+  button, .painel .card, .mundo, .topo, .lado, .acao, .jogo { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  .login-i, input, textarea { -webkit-user-select:text; user-select:text; }
+  /* teatrinho */
+  .palco { position:relative; height:min(36vh, 250px); margin:6px -4px 10px; border-radius:12px; overflow:hidden; border:4px solid #7a1a2c; box-shadow:inset 0 -18px 24px #0006; background:#2a180b; }
+  .palco-fundo { position:absolute; inset:0; background:center / cover; filter:saturate(1.05); }
+  .palco::after { content:''; position:absolute; left:0; right:0; bottom:0; height:18%; background:linear-gradient(#8a5a2b, #5a3616); border-top:3px solid #c08a4a; }
+  .bonecos { position:absolute; left:0; right:0; bottom:12%; display:flex; justify-content:center; align-items:flex-end; gap:6%; z-index:1; }
+  .boneco { height:min(22vh, 150px); filter:drop-shadow(0 4px 3px #0008); animation:boneco 1.4s ease-in-out infinite; transform-origin:50% 100%; }
+  .boneco.ela { animation-delay:-.7s; }
+  @keyframes boneco { 0%, 100% { translate:0 0; rotate:-3deg; } 50% { translate:0 -6px; rotate:3deg; } }
+  .cortina { position:absolute; top:0; bottom:0; width:51%; z-index:2; background:repeating-linear-gradient(90deg, #a3182e 0 18px, #7d0f22 18px 30px); box-shadow:0 0 18px #0009; transition:translate .6s ease; }
+  .cortina.esq { left:0; } .cortina.dir { right:0; }
+  .palco.abre .cortina.esq { translate:-92% 0; } .palco.abre .cortina.dir { translate:92% 0; }
+  .ato-linha { margin:4px 0 2px; font:italic 600 16px Alegreya, Georgia, serif; color:var(--ruby); }
+  .ato-fala { margin:0 0 12px; font:600 17px/1.4 Alegreya, Georgia, serif; color:var(--ink); }
+  @media (prefers-reduced-motion:reduce) { .boneco { animation:none; } .cortina { transition:none; } }
+  /* prêmios */
+  .premios-lista { list-style:none; padding:0; margin:6px 0 12px; display:grid; gap:6px; text-align:left; }
+  .premios-lista li { display:grid; grid-template-columns:32px 1fr; column-gap:8px; align-items:center; padding:8px 10px; border-radius:10px; background:#fff8e6; border:1px solid #e0cfa6; }
+  .premios-lista li span { grid-row:span 2; font-size:24px; text-align:center; } .premios-lista li i { font-style:normal; color:var(--ruby); }
+  .premios-lista li small { color:#7a5a2a; font:600 13px 'Alegreya Sans', sans-serif; }
+  .premios-wpp { display:inline-block; text-decoration:none; margin-bottom:10px; }
+  .premios-t { margin-top:18px; }
 </style>
 </head>
 <body>
@@ -1307,7 +1333,7 @@ let cap = -1, xp = 0;  // cap = capítulo atual (0..7); 8 = carta completa, cast
 const lvl = () => 1 + Math.floor(xp / 100);
 
 // ---- progresso salvo neste navegador ----
-const CHAVE = 'aventura-v4';  // v3: jornada em fases na ordem nova  // v2: 8 capítulos (o progresso da versão de 5 recomeça)
+const CHAVE = 'aventura-v5';  // v5: recomeço geral depois do reino novo  // v3: jornada em fases na ordem nova  // v2: 8 capítulos (o progresso da versão de 5 recomeça)
 // extra: notas achadas, conquistas, com quem já conversou e contadores dos joguinhos da vila
 const novoExtra = () => ({ cantinhos: [], carinhos: 0, notas: [], conq: [], falou: [], bolas: 0, abracos: 0, castelo: 0, miss: {}, flores: [] });
 let extra = novoExtra();
@@ -1355,6 +1381,9 @@ function chimbal(t0, vol = .08) {
   const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = 7000;
   g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .05); s.connect(f).connect(g).connect(a.destination); s.start(t0);
 }
+// palmas: estalinhos de ruído curtinho
+const aplauso = () => { const a = som(); if (!a || mudo) return; for (let k = 0; k < 14; k++) { const t = a.currentTime + k * .05 + Math.random() * .03, n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * .03, a.sampleRate), d = b.getChannelData(0);
+  for (let q = 0; q < d.length; q++) d[q] = (Math.random() * 2 - 1) * (1 - q / d.length); n.buffer = b; const g = a.createGain(); g.gain.value = .12; n.connect(g).connect(a.destination); n.start(t); } };
 const plim = () => { const a = som(); if (a) [784, 988, 1319].forEach((f, k) => tom(f, a.currentTime + k * .07, .35, 'sine', .1)); };
 // melodia da vila: caixinha de música em pentatônica, bem baixinho, só depois do primeiro toque (regra dos navegadores)
 const MELODIA = [0, 2, 4, 7, 9, 7, 4, 2, 0, 4, 7, 12, 9, 7, 4, 7], ESCALA = n => 392 * 2 ** (n / 12);
@@ -1499,7 +1528,7 @@ const LUGARES = [
   { id: 'barraca', nome: 'Barraca da feira', ic: '🛍️', x: 64, y: 82, fase: 3, cena: 'futebol', tipo: 'roleta', t: 'A roleta da barraquinha', d: 'Gire a roleta e veja o que você ganha!', premios: [['❤️', 'Chaveiro do Mengão'], ['💚', 'Chaveiro do Palmeiras (o Henrique que deu 😂)'], ['⚽', 'Bola autografada pelo Henrique'], ['🧣', 'Cachecol rubro-negro'], ['🎟️', 'Ingresso pro próximo jogo'], ['🍫', 'Barra de chocolate']] },
   { id: 'relogio', nome: 'Relógio de sol', ic: '🕰️', x: 50, y: 41, fase: 4, cena: 'torre', tipo: 'estrelas', t: 'As estrelas do relógio', d: 'Ligue as estrelas de 1 a 10, arrastando ou tocando, antes que o sol se ponha.', premio: ['⏳', 'Ampulheta do Vale'], txt: 'Um coração no céu do Vale: a hora certa de ser feliz é hoje, e dura o dia inteiro. ⏳' },
   { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 19, y: 74, fase: 5, cena: 'festa', tipo: 'ponto', t: 'O ponto da pipoca', d: 'Segure para esquentar e solte para esfriar. Deixe o fogo na faixa verde (ela anda!) até encher.', premio: ['🍿', 'Saquinho de pipoca'], txt: 'Saquinho cheio! A Fran grita lá de longe: “Pega mais, filha, hoje pode!” 🍿' },
-  { id: 'cinema', nome: 'Teatrinho da praça', ic: '🎬', x: 52, y: 80, fase: 5, cena: 'festa', tipo: 'trailer', t: 'Sessão especial', d: 'Hoje o teatrinho da praça só apresenta uma história: “Vitória & Junior, a aventura”. Classificação livre, com muito amor.', premio: ['🎬', 'Ingresso da sessão especial'] },
+  { id: 'cinema', nome: 'Teatrinho da praça', ic: '🎭', x: 52, y: 80, fase: 5, cena: 'festa', tipo: 'trailer', t: 'A peça de hoje: a sua aventura', d: 'Os fantoches da praça ensaiaram a história do seu dia, do bilhete até aqui. Sente no banquinho e aplauda cada ato!', premio: ['🎬', 'Ingresso da sessão especial'] },
   { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 78, y: 41, fase: 5, cena: 'portao', tipo: 'raspa', t: 'Raspadinha da lojinha', d: 'Hoje é aniversário, então a raspadinha é por conta da casa! Raspe com o dedo.', premios: [['💐', 'Buquê de flores'], ['🧁', 'Cupcake de aniversário'], ['💍', 'Anel de brilhante (de mentirinha 😂)'], ['🎀', 'Laço de cabelo'], ['🕯️', 'Vela perfumada'], ['📔', 'Caderninho de anotações']] },
   { id: 'barco', nome: 'Barquinho', ic: '🛶', x: 66, y: 47, fase: 7, cena: 'palco', tipo: 'remar', t: 'O barquinho “Vitória”', d: 'Um barquinho com o seu nome pintado à mão! Reme até o meio do lago: toque nos remos, um de cada vez.', premio: ['🛶', 'Remo do barquinho'], txt: 'No meio do lago, tudo fica em silêncio... e dá pra ouvir a Luzia cantando lá da margem. 🎶' },
 ];
@@ -1598,6 +1627,13 @@ function montarMundo() {
   requestAnimationFrame(passo);
 }
 // chega perto de algo antes de interagir
+// vai até exatamente aquele ponto (as notas e flores se pegam ao pisar em cima)
+function irEm(x, y) {
+  if (pausado()) return;
+  const dest = livre(x, y) ? { x, y } : { x, y: y + 2 }, via = rota(heroi, dest);
+  if (via) { alvo = via; aoChegar = () => irEm(x, y); } else { alvo = dest; aoChegar = null; }
+  marcarAlvo(dest);
+}
 function irAte(p, depois) {
   if (pausado()) return;
   const lado = p.x > 50 ? -7 : 7;
@@ -1663,7 +1699,7 @@ function desenharNotas() {
     if (extra.notas.includes(i) || f !== fase) return;
     mundoEl.insertAdjacentHTML('beforeend', `<button class="nota" data-n="${i}" style="left:${x}%;top:${y}%;z-index:${Math.round(y * 10)};animation-delay:${-i * .3}s" aria-label="Nota musical escondida"><span><img class="ico-img" src="img/icones/extra-nota.webp" alt="🎵" draggable="false"></span></button>`);
   });
-  mundoEl.querySelectorAll('.nota').forEach(b => b.onclick = e => { e.stopPropagation(); const [x, y] = NOTAS_POS[+b.dataset.n]; irAte({ x, y }, () => {}); });
+  mundoEl.querySelectorAll('.nota').forEach(b => b.onclick = e => { e.stopPropagation(); irEm(...NOTAS_POS[+b.dataset.n]); });
 }
 function pegarNota(i) {
   if (extra.notas.includes(i) || cap < 0) return;
@@ -1873,7 +1909,7 @@ function abrirLugar(l) {
   if (l.tipo) {
     cenaAtual = l.cena;
     return JOGOS.cantinho(l, premio => {
-      if (premio) { extra.lembrancas ||= []; if (!extra.lembrancas.some(p => p[1] === premio[1])) extra.lembrancas.push(premio); }
+      if (premio) { extra.lembrancas ||= []; if (!extra.lembrancas.some(p => p[1] === premio[1])) extra.lembrancas.push(premio); guardarPremio(premio, l.nome); }
       mundoEl.querySelector(`.lugar[data-l="${LUGARES.indexOf(l)}"]`)?.classList.add('visto');
       if (!extra.cantinhos.includes(l.id)) { extra.cantinhos.push(l.id); ganharXp(15); if (LUGARES.every(x => extra.cantinhos.includes(x.id))) conquistar('curiosa'); }
       salvar();
@@ -1902,6 +1938,7 @@ function diario() {
     <h3>Missões extras (${MISSOES.filter(m => estado(m) === 'feita').length}/${MISSOES.length})</h3>
     <ol class="trilha">${MISSOES.map(m => `<li class="${estado(m) === 'feita' ? '' : 'nao'}">${estado(m) === 'feita' ? '✅' : estado(m) ? '⏳' : '❔'} <b>${m.quem}</b>${estado(m) ? `<small>${esc(m.pedido)}</small>` : '<small>Fale com ela no mapa dela</small>'}</li>`).join('')}</ol>
     ${extra.fim ? '<h3>Seus vales</h3><div class="vales-box"></div>' : ''}
+    <h3>Prêmios dos cantinhos</h3>${premiosHTML()}
     <h3>Conquistas (${extra.conq.length}/${CONQUISTAS.length})</h3>
     <div class="conqs">${CONQUISTAS.map(q => `<div class="${extra.conq.includes(q.id) ? '' : 'nao'}"><span>${q.ic}</span><div><b>${q.t}</b><br>${q.d}</div></div>`).join('')}</div>
     <h3>As canções da família (${extra.notas.length}/${TRILHA.length})</h3>
@@ -2111,7 +2148,7 @@ function boasVindas() {
   setTimeout(() => conquistar('passos'), 1500);
 }
 // ---- quem está jogando: a aniversariante (resgata os vales) ou visitante (joga tudo, mas não resgata) ----
-const QUEM = 'aventura-quem', VALES_K = 'aventura-vales', WPP = '5561995111876';
+const QUEM = 'aventura-quem-v5', VALES_K = 'aventura-vales-v5', PREMIOS_K = 'aventura-premios-v5', WPP = '5561995111876';
 // resposta da pergunta secreta, embaralhada em sha-256 (o texto da resposta não fica no código)
 const SENHA = ['fd86ba4a00c63dc88c39b784d4f812c7ea7732d9f3ead33d940dcfd80d2571a6', '55d0d2e055ef0bcd5e0136bb5d586b14a9d41ca2c1c9094cd7251ae7ed09e1a5'];
 const lerJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -2178,6 +2215,23 @@ function ligarVales(box) {
   const sou = box.querySelector('[data-a="souela"]');
   if (sou) sou.onclick = () => { box.querySelector('.vale-login').innerHTML = `${formLogin()}<button class="vale-bt" id="entrar">Entrar</button>`; ligarLogin(box, () => ligarVales(box)); box.querySelector('#resp').focus(); };
 }
+// lista dos prêmios que ela ganhou nos cantinhos (roleta, raspadinha...), para o Junior dar de verdade depois
+function guardarPremio(premio, onde) { const r = lerJSON(PREMIOS_K, []); r.push({ ic: premio[0], nome: premio[1], onde, quando: agora() }); gravarJSON(PREMIOS_K, r); }
+function premiosHTML() {
+  const r = lerJSON(PREMIOS_K, []), cont = {};
+  r.forEach(p => { const k = p.ic + ' ' + p.nome; (cont[k] ||= { ...p, n: 0 }).n++; });
+  const itens = Object.values(cont);
+  if (!itens.length) return '<p class="note">Ainda nenhum. A roleta, a raspadinha e os outros cantinhos dão prêmios.</p>';
+  return `<ul class="premios-lista">${itens.map(p => `<li><span>${p.ic}</span><b>${esc(p.nome)}</b>${p.n > 1 ? ` <i>×${p.n}</i>` : ''}<small>${esc(p.onde)}</small></li>`).join('')}</ul>
+    ${ehEla() ? `<a class="vale-bt premios-wpp" href="${linkPremios()}" target="_blank" rel="noopener">💌 Mandar a lista pro ${ELE}</a>` : ''}`;
+}
+function linkPremios() {
+  const r = lerJSON(PREMIOS_K, []), cont = {};
+  r.forEach(p => { const k = p.ic + ' ' + p.nome; cont[k] = (cont[k] || 0) + 1; });
+  const linhas = Object.entries(cont).map(([k, n]) => `• ${k}${n > 1 ? ` (×${n})` : ''}`).join('\n');
+  return `https://wa.me/${WPP}?text=${encodeURIComponent(`🎁 Prêmios que eu ganhei na Aventura da Aniversariante\n\n${linhas}\n\nAgora é com você, escudeiro! 😘`)}`;
+}
+addEventListener('contextmenu', e => { if (!e.target.closest('input, textarea, a')) e.preventDefault(); });
 function start() {
   if (!quem) return login(start);
   const s = carregar();
@@ -2769,8 +2823,8 @@ const JOGOS = {
         <div class="ponto-campo"><div class="termo"><i class="zona-v" id="zona"></i><i class="agulha" id="agulha"></i></div><div class="panela" id="panela">${icoLugar(l)}</div><div class="ponto-prog"><i id="prog"></i></div></div>
         <button class="primary" id="fogo" style="touch-action:none">🔥 Segure para esquentar</button><p class="note" id="msg" role="status"></p>`, topo);
       const zonaEl = app.querySelector('#zona'), ag = app.querySelector('#agulha'), pr = app.querySelector('#prog'), pan = app.querySelector('#panela'), msg = app.querySelector('#msg'), bt = app.querySelector('#fogo');
-      const on1 = e => { e.preventDefault(); segura = true; }, off1 = () => { segura = false; };
-      bt.addEventListener('pointerdown', on1); bt.addEventListener('pointerup', off1); bt.addEventListener('pointercancel', off1); bt.addEventListener('pointerleave', off1);
+      const on1 = e => { e.preventDefault(); try { bt.setPointerCapture(e.pointerId); } catch {} segura = true; }, off1 = () => { segura = false; };
+      bt.addEventListener('pointerdown', on1); bt.addEventListener('pointerup', off1); bt.addEventListener('pointercancel', off1); bt.addEventListener('lostpointercapture', off1); bt.addEventListener('contextmenu', e => e.preventDefault());
       const tk = e => { if (e.key === ' ') { e.preventDefault(); segura = e.type !== 'keyup'; } };
       addEventListener('keydown', tk); addEventListener('keyup', tk); limpar.push(() => { removeEventListener('keydown', tk); removeEventListener('keyup', tk); });
       let estouro = 0;
@@ -2789,17 +2843,26 @@ const JOGOS = {
         if (tempo <= 0) { acabou = true; msg.innerHTML = 'A pipoqueira apagou!<br><button class="primary" id="de-novo">Tentar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
       return;
     }
-    if (l.tipo === 'trailer') {  // cineminha: um "trailer" com as cenas da aventura
-      const CENAS = embaralhar([['quarto', 'Uma manhã de aniversário... e um escudeiro desaparecido.'], ['muralha', 'Um muro, uma lata de spray e um irmão grafiteiro.'], ['jardim', 'Flores, palavras escondidas e um regador perdido.'], ['futebol', 'Um pênalti decisivo contra o craque do Palmeiras.'], ['festa', 'Um show inesquecível na Colina da Música.'], ['biblioteca', 'E uma carta escrita com todo o amor do mundo.']]).slice(0, 4);
+    if (l.tipo === 'trailer') {  // teatrinho da praça: uma peça de fantoches que conta a aventura dela até aqui
+      const feitos = CAPITULOS.map((c, i) => i).filter(i => i < cap);
+      const atos = [{ fundo: `img/cenas/quarto.webp`, bonecos: [], linha: 'Era uma vez uma aventureira...', fala: 'Ela acordou no dia do aniversário e o escudeiro tinha sumido. Só ficou um bilhete.' },
+        ...feitos.map(i => { const n = NPCS[i], f = FASES[n.fase]; return { fundo: f.mapa, bonecos: [n.img], linha: `${f.hora}, em ${f.nome}`, fala: `${CAPITULOS[i].titulo}, com ${n.nome}. Mais um pedaço da carta!` }; }),
+        { fundo: FASES[FASES.length - 1].mapa, bonecos: [], linha: 'Continua...', fala: feitos.length < CAPITULOS.length ? `Ainda faltam ${CAPITULOS.length - feitos.length} pedaços. Quando as estrelas aparecerem, o escudeiro espera no castelo.` : 'Todos os pedaços juntos. O castelo está aberto!' }];
       let k = 0;
-      const quadroT = () => {
-        const [c, frase] = CENAS[k];
-        view(`<p class="kicker">🎬 ${esc(l.t)} · cena ${k + 1} de ${CENAS.length}</p><div class="trailer" style="background-image:url(img/cenas/${c}.webp)"><p>${esc(frase)}</p></div>
-          <button class="primary" id="prox">${k + 1 < CENAS.length ? `Próxima cena ${ICO.play}` : 'Fim do trailer 🍿'}</button>`, topo);
-        app.querySelector('#prox').onclick = () => (++k < CENAS.length ? quadroT() : fecho(l.premio));
+      const ato = () => {
+        const a = atos[k], ultimo = k === atos.length - 1;
+        view(`<p class="kicker">${esc(l.nome)} · ato ${k + 1} de ${atos.length}</p>
+          <div class="palco"><div class="palco-fundo" style="background-image:url(${a.fundo})"></div>
+            <div class="bonecos">${a.bonecos.map(b => `<img class="boneco" src="img/${b}.webp" alt="">`).join('')}<img class="boneco ela" src="img/heroi-vitoria.webp" alt=""></div>
+            <div class="cortina esq"></div><div class="cortina dir"></div></div>
+          <p class="ato-linha">${esc(a.linha)}</p><p class="ato-fala">${esc(a.fala)}</p>
+          <button class="primary" id="prox">${ultimo ? '👏 Aplaudir de pé' : `👏 Aplaudir e ver o próximo ato`}</button>`, topo);
+        requestAnimationFrame(() => app.querySelector('.palco')?.classList.add('abre'));
+        app.querySelector('#prox').onclick = () => { aplauso(); const pc = app.querySelector('.palco'); pc.classList.remove('abre');
+          depois(reduz ? 0 : 650, () => (++k < atos.length ? ato() : fecho(l.premio))); };
       };
-      view(`<p class="kicker">${esc(l.nome)}</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p><button class="primary" id="ver">🍿 Assistir ao trailer</button>`, topo);
-      app.querySelector('#ver').onclick = quadroT;
+      view(`<p class="kicker">${esc(l.nome)}</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p><button class="primary" id="ver">🎭 Abrir as cortinas</button>`, topo);
+      app.querySelector('#ver').onclick = ato;
     }
   },
   // Lucas: monte os versículos de 1 Coríntios 13, palavra por palavra (3 sorteados, com palavras intrusas)
@@ -3147,6 +3210,7 @@ function final() {
         <div class="carta"><h2 class="title">A carta do escudeiro</h2>${CARTA.map(t => `<p class="abre">${t}</p>`).join('')}<div class="selo" aria-hidden="true">♥</div></div>
         <p class="premio">${FINAL.premio}</p>
         <div class="vales-box"></div>
+        <h3 class="premios-t">E os prêmios que você ganhou pelo caminho</h3>${premiosHTML()}
         <p class="despedida">${FINAL.despedida}</p>
         <div class="epilogo"><h3>Epílogo</h3><p>${FINAL.epilogo}</p></div>
         <div class="creditos"><h3>Os moradores desta aventura</h3><ul class="elenco">${CREDITOS.map(([a, b, im], k) => `<li style="animation-delay:${k * .12}s"><span class="fotos">${im.split(',').map(x => `<img src="img/${x}.webp" alt="">`).join('')}</span><b>${esc(b)}</b><small>${esc(a)}</small></li>`).join('')}</ul><p class="creditos-fim">nada acontece por acaso</p></div>

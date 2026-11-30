@@ -1003,7 +1003,7 @@ const CREDITOS = [
   ['A rainha das pétalas', 'Sthefany', 'amb-sthefany'],
   ['As floristas', 'Rebeca, Manu e Isabela', 'amb-rebeca'],
   ['O pequeno furacão', 'Theo', 'amb-theo'],
-  ['Os mascotes', 'Snow e Paçoca', 'amb-snow'],
+  ['O mascote', 'Snow', 'amb-snow'],
 ];
 const FINAL = {
   kicker: 'Você me encontrou!',
@@ -1058,7 +1058,6 @@ const FRASES = {
   'Anna Isabel': ['Guardei as lembranças do casamento! 💜', 'Feliz aniversário, tia!', 'Joga memória comigo?'],
   'Gabriela': ['Alguém falou em bolo? 🍰', 'Hoje é dia de festa!', 'Tia, você está linda!'],
   'Sthefany': ['Bora fazer chover pétalas? 🌸', 'Feliz aniversário, tia! 🎉', 'Você tá linda hoje!'],
-  'Paçoca': ['Miau 💛', 'Purr...', '*se espreguiça*', '*ignora todo mundo com classe*'],
 };
 const DICAS = ['💡 Há 16 notas musicais escondidas pela vila: cada uma é uma canção da família.', '💡 Toque no Theo para brincar de esconde-esconde.', '💡 Toque no Snow para jogar a bolinha.', '💡 A Gabi, a Sthefany e a Anna Isabel têm um desafio extra pra você: procure o ! nelas.', '💡 Na Vila, a pipoqueira e os outros cantinhos têm surpresas.', '💡 O botão ❤️ manda um coração pra quem estiver perto.'];
 // conquistas (aparecem no diário 📖)
@@ -1099,7 +1098,7 @@ const ENIGMAS_POOL = [
 const ENIGMA_FINAL = { p: 'A porta só abre com a frase de vocês dois: “Até o infinito e...”', o: ['amém', 'além', 'depois'], c: 0 };
 const SALAS = [
   { cena: 'salao', t: 'O Salão de Entrada', d: 'Uma porta enorme com um cadeado de coração. Para abrir, só respondendo aos enigmas.', jogo: fim => JOGOS.charadas(fim, 0, [...embaralhar(ENIGMAS_POOL).slice(0, 2), ENIGMA_FINAL], 'Enigma') },
-  { cena: 'escada', t: 'A Grande Escadaria', d: 'O escudeiro está lá em cima! Suba pulando as velas, os vasos e... a Paçoca, que resolveu deitar na escada.', jogo: fim => JOGOS.escada(fim) },
+  { cena: 'escada', t: 'A Grande Escadaria', d: 'O escudeiro está lá em cima! Suba pulando as velas, os vasos e... as bolinhas que o Snow espalhou pela escada.', jogo: fim => JOGOS.escada(fim) },
   { cena: 'galeria', t: 'A Galeria da Família', d: 'Os quadros da galeria estão sem nome. Descubra quem disse cada frase e a última porta se abre.', jogo: fim => JOGOS.quemDisse(fim) },
 ];
 // a festa da vila: na pista, a batida é da vila; os nomes são músicas que a família ama
@@ -1268,15 +1267,15 @@ const com = n => (n.a ? `${n.a} ${n.nome}` : n.nome);
 // quem anda sozinho pela vila (h = altura em % da altura do mapa; casa = onde passeia)
 const BICHOS = [
   { img: 'amb-theo', nome: 'Theo', fase: 1, h: 5.6, casa: { x: 50, y: 65 }, raio: 9, vel: .09, diz: ['Títia! 🥰', 'Amo também! ❤️'] },
-  { img: 'amb-snow', nome: 'Snow', fase: 5, h: 5.4, casa: { x: 50, y: 88 }, raio: 14, vel: .13, diz: ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*pede carinho*'] },
+  { img: 'amb-snow', nome: 'Snow', fase: 7, h: 5.4, casa: { x: 34, y: 66 }, raio: 12, vel: .13, diz: ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*pede carinho*'] },
+  { img: 'amb-snow', nome: 'Snow', fase: 8, h: 5.4, casa: { x: 50, y: 34 }, raio: 8, vel: .12, diz: ['Au au! ❤️', '*fica de guarda com o Cayo* 🐾', '*abana o rabo*'] },
   { img: 'amb-manu', nome: 'Manu', fase: 4, h: 6.2, casa: { x: 36, y: 72 }, raio: 5, vel: .07, diz: ['Oi, tia! 👋'] },
   { img: 'amb-rebeca', nome: 'Rebeca', fase: 2, h: 5.8, casa: { x: 25, y: 55 }, raio: 6, vel: .07, diz: ['Olha as minhas flores! 🌸'] },
   { img: 'amb-anna', nome: 'Anna Isabel', fase: 7, h: 8.4, casa: { x: 62, y: 78 }, raio: 4, vel: .05, missao: true, diz: ['Feliz aniversário, tia! 💜'] },
   { img: 'amb-gabriela', nome: 'Gabriela', fase: 6, h: 8.4, casa: { x: 62, y: 60 }, raio: 4, vel: .05, missao: true, diz: ['Alguém falou em bolo? 🍰'] },
-  { img: 'amb-sthefany', nome: 'Sthefany', fase: 3, h: 8.4, casa: { x: 40, y: 64 }, raio: 4, vel: .05, missao: true, diz: ['Bora fazer chover pétalas? 🌸'] },
+  { img: 'amb-sthefany', nome: 'Sthefany', fase: 6, h: 8.4, casa: { x: 42, y: 74 }, raio: 4, vel: .05, missao: true, diz: ['Bora fazer chover pétalas? 🌸'] },
   { img: 'amb-isabela', nome: 'Isabela', fase: 4, h: 6.4, casa: { x: 30, y: 70 }, raio: 5, vel: .07, diz: ['Eu e a Manu amamos flores! 🌷'] },
   { img: 'npc-cayo', nome: 'Cayo', fase: 8, h: 9.4, casa: { x: 40, y: 22 }, raio: 0, vel: 0, porta: true, diz: ['Atenção, reino: a aniversariante chegou! 📯', 'Pode entrar, o escudeiro tá te esperando! 🏰', 'Que show foi aquele, hein? 🎸'] },
-  { img: 'amb-gato', nome: 'Paçoca', fase: 8, h: 4.2, casa: { x: 45, y: 40 }, raio: 9, vel: .06, diz: ['Miau 💛', 'Purr...', '*se espreguiça*'] },
 ];
 const INICIO = { x: 50, y: 89.5 };
 // áreas bloqueadas da vila, em % (x0, y0, x1, y1): castelo, morros, loja, barraca, tenda, torre e bordas
@@ -1549,14 +1548,13 @@ function tocarBicho(b) {
   if (b.porta) return balaozinho(b);
   if (MISSOES.some(m => m.quem === b.nome)) return irAte(b, () => falarMissao(b));
   if (b.nome === 'Snow') return irAte(b, () => brincarBicho(b, 'Au au! 🐶 (O Snow abana o rabo, todo animado.)', ['🎾 Jogar a bolinha', '🤗 Fazer carinho', '🦴 Dar um petisco'], '🎾', ['*rola de barriga pra cima* 🥰', 'Au! 🦴 *senta bonitinho*']));
-  if (b.nome === 'Paçoca') return irAte(b, () => brincarBicho(b, 'Miau... 🐱 (A Paçoca te olha como quem diz: “e aí, vai me dar atenção?”)', ['🧶 Brincar com o novelo', '🤗 Fazer carinho', '🐟 Dar um peixinho'], '🧶', ['*ronrona alto* 💛', '*come tudo e lambe o bigode* 🐟']));
   if (b.nome === 'Theo' && !esconde.ativo) return irAte(b, async () => {
     const k = await falar(b, 'Títia! 🙈 (O Theo cobre os olhinhos e sai correndo. Parece que ele quer brincar de esconde-esconde!)', [['Bora!', 'primary'], ['Depois', 'ghost']]);
     if (k === 0) esconde.comecar(b);
   });
   balaozinho(b);
 }
-// Snow e Paçoca: três jeitos de brincar
+// Snow: três jeitos de brincar
 async function brincarBicho(b, texto, opcoes, item, frases) {
   const k = await falar(b, texto, opcoes.map(o => [o, '']));
   if (k === 0) return jogarBolinha(b, item);
@@ -2443,7 +2441,7 @@ const JOGOS = {
     });
     nova();
   },
-  // Escadaria: ela sobe correndo; toque (ou espaço/seta para cima) para pular velas, vasos e a Paçoca
+  // Escadaria: ela sobe correndo; toque (ou espaço/seta para cima) para pular velas, vasos e as bolinhas do Snow
   escada(fim) {
     const META = 10;
     let passou = 0, y = 0, vy = 0, obst = [], prox = 1, ult = 0, fundoX = 0, acabou = false;
@@ -2463,7 +2461,7 @@ const JOGOS = {
       if (!acabou) {
         vy -= 1100 * dt; y = Math.max(0, y + vy * dt); if (y === 0) vy = 0;
         fundoX = (fundoX + 60 * dt) % 427;
-        if ((prox -= dt) <= 0) { prox = 1.1 + Math.random() * .8; obst.push({ x: 340, ic: ['🕯️', '🏺', '🐈'][Math.random() * 3 | 0] }); }
+        if ((prox -= dt) <= 0) { prox = 1.1 + Math.random() * .8; obst.push({ x: 340, ic: ['🕯️', '🏺', '🎾'][Math.random() * 3 | 0] }); }
         obst.forEach(o => { o.x -= 170 * dt;
           if (!o.bateu && o.x < X + 18 && o.x > X - 18 && y < 26) { o.bateu = true; msg.textContent = 'Ops! Pula na hora certa.'; const a = som(); if (a) tom(160, a.currentTime, .25, 'sawtooth', .07); }
           if (!o.contou && o.x < X - 20) { o.contou = true; if (!o.bateu) { passou++; app.querySelector('#pts').textContent = passou; msg.textContent = ''; } } });

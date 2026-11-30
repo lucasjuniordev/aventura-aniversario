@@ -898,6 +898,19 @@
   /* escadaria */
   .escada-cv { display:block; width:100%; max-width:320px; aspect-ratio:320 / 440; max-height:calc(100dvh - 300px); object-fit:contain; margin:6px auto 0; border-radius:12px; border:3px solid var(--gold3); background:#2a1d45; }
   #tocar[hidden] { display:none !important; }
+
+  /* ícones ilustrados */
+  .ico-img { width:1.35em; height:1.35em; object-fit:contain; display:block; -webkit-user-drag:none; user-select:none; }
+  .crest-emo .ico-img, .reward-emo .ico-img { width:1.25em; height:1.25em; }
+  .voando-emo .ico-img { width:100%; height:100%; }
+  .pedacos li span { filter:none !important; } .pedacos li .ico-img { width:25px; height:25px; filter:grayscale(1) brightness(.5) opacity(.85); }
+  .pedacos li.tem .ico-img { filter:drop-shadow(0 1px 1px #000a); }
+  .lugar span { width:max(58px, 7.6cqh) !important; height:max(58px, 7.6cqh) !important; background:none !important; border:0 !important; border-radius:0 !important;
+    box-shadow:none !important; filter:drop-shadow(0 0 5px #fff6c4) drop-shadow(0 5px 5px #0009) !important; }
+  .lugar span .ico-img { width:100%; height:100%; }
+  .lugar span::after { bottom:-5px; width:62%; height:9px; border:0; border-radius:50%; background:#0006; z-index:-1; }
+  .lugar::before { top:max(29px, 3.8cqh); width:max(58px, 7.6cqh); height:max(58px, 7.6cqh); }
+  .lugar.visto span { background:none !important; } .lugar.visto span .ico-img { filter:saturate(.45) brightness(.95); }
 </style>
 </head>
 <body>
@@ -1142,7 +1155,7 @@ const MISSOES = [
   { quem: 'Anna Isabel', tipo: 'jogo', cena: 'galeria', jogo: f => JOGOS.memoria(f, PARES, topoLivre('💜')), conq: 'flores',
     pedido: 'Tia! Eu guardei as lembranças do casamento, mas embaralhei tudo 🙈. Me ajuda a achar os pares?', fim: 'Achou tudo! Essas lembranças são minhas preferidas 💜' },
 ];
-const FLORES = [[28, 60], [68, 52], [61, 71]];  // na Vila
+const FLORES = [[24, 52], [58, 44], [24, 90]];  // na Vila
 // dentro do castelo: 3 salas antes de encontrar o escudeiro
 const ENIGMAS_POOL = [
   { p: 'O que é, o que é: quanto mais se reparte, mais cresce?', o: ['O amor', 'O bolo', 'O tempo'], c: 0 },
@@ -1265,7 +1278,7 @@ function confete() {
 function hud(brilho) {
   topoEl.innerHTML = `<div class="perfil${brilho ? ' ganhou' : ''}"><img src="img/aventureira.webp" alt="Retrato de ${ELA}">
       <div><b>${ELA}</b> <span class="lv">Nv ${lvl()}</span><div class="bar" role="progressbar" aria-label="Experiência" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${xp % 100}"><i style="width:${xp % 100}%"></i></div></div></div>
-    <ol class="pedacos" aria-label="Pedaços da carta: ${Math.max(0, cap)} de ${CAPITULOS.length}">${CAPITULOS.map((c, i) => `<li class="${i < cap ? 'tem' : ''}" data-i="${i}"><span>${c.emo}</span></li>`).join('')}</ol>
+    <ol class="pedacos" aria-label="Pedaços da carta: ${Math.max(0, cap)} de ${CAPITULOS.length}">${CAPITULOS.map((c, i) => `<li class="${i < cap ? 'tem' : ''}" data-i="${i}"><span>${icoJogo(i)}</span></li>`).join('')}</ol>
     <button class="mudo" aria-label="${mudo ? 'Ligar os sons' : 'Desligar os sons'}" aria-pressed="${mudo}">${mudo ? '🔇' : '🔊'}</button>`;
   topoEl.querySelector('.mudo').onclick = () => { mudo = !mudo; try { localStorage.setItem('aventura-mudo', mudo ? '1' : '0'); } catch {} hud(); musica(!mudo); if (mudo) pararMusica(); };
   missao();
@@ -1329,7 +1342,7 @@ const BICHOS = [
   { img: 'amb-snow', nome: 'Snow', fase: 8, h: 5.4, casa: { x: 50, y: 34 }, raio: 8, vel: .12, diz: ['Au au! ❤️', '*fica de guarda com o Cayo* 🐾', '*abana o rabo*'] },
   { img: 'amb-manu', nome: 'Manu', fase: 4, h: 6.2, casa: { x: 36, y: 72 }, raio: 5, vel: .07, diz: ['Oi, tia! 👋'] },
   { img: 'amb-rebeca', nome: 'Rebeca', fase: 2, h: 5.8, casa: { x: 25, y: 55 }, raio: 6, vel: .07, diz: ['Olha as minhas flores! 🌸'] },
-  { img: 'amb-anna', nome: 'Anna Isabel', fase: 5, h: 8.4, casa: { x: 79, y: 68 }, raio: 3, vel: .05, missao: true, diz: ['Feliz aniversário, tia! 💜'] },
+  { img: 'amb-anna', nome: 'Anna Isabel', fase: 5, h: 8.4, casa: { x: 74, y: 90 }, raio: 3, vel: .05, missao: true, diz: ['Feliz aniversário, tia! 💜'] },
   { img: 'amb-gabriela', nome: 'Gabriela', fase: 6, h: 8.4, casa: { x: 62, y: 60 }, raio: 4, vel: .05, missao: true, diz: ['Alguém falou em bolo? 🍰'] },
   { img: 'amb-sthefany', nome: 'Sthefany', fase: 6, h: 8.4, casa: { x: 42, y: 74 }, raio: 4, vel: .05, missao: true, diz: ['Bora fazer chover pétalas? 🌸'] },
   { img: 'amb-isabela', nome: 'Isabela', fase: 4, h: 6.4, casa: { x: 30, y: 70 }, raio: 5, vel: .07, diz: ['Eu e a Manu amamos flores! 🌷'] },
@@ -1337,8 +1350,8 @@ const BICHOS = [
 ];
 const INICIO = { x: 50, y: 89.5 };
 // áreas bloqueadas da vila, em % (x0, y0, x1, y1): castelo, morros, loja, barraca, tenda, torre e bordas
-const BLOQUEIOS_VILA = [[20, 0, 80, 17.5], [0, 0, 18, 22], [82, 0, 100, 21], [53, 23, 91, 38], [69, 38, 87, 46], [17, 33, 43, 45], [13.5, 40.5, 25, 50],
-  [8, 61, 37, 79], [70, 49.5, 90, 80], [0, 0, 8.5, 100], [91.5, 0, 100, 100], [0, 96.5, 100, 100]];
+const BLOQUEIOS_VILA = [[0, 0, 100, 29], [78, 0, 100, 36], [0, 8, 13, 36], [0, 57, 14, 66], [8, 67, 16, 82], [32, 69, 37, 82],
+  [43, 62, 57, 76], [76, 53, 100, 94], [0, 96.5, 100, 100]];
 const BORDAS = [[0, 0, 100, 1.5], [0, 98.5, 100, 100], [0, 0, 1.5, 100], [98.5, 0, 100, 100]];
 // as fases: cada morador no seu mapa, com o seu tema e a sua direção (w/h = tamanho do desenho; notas = onde ficam as notas da fase)
 const FASES = [
@@ -1347,7 +1360,7 @@ const FASES = [
   { nome: 'O Jardim Florido', mapa: 'img/mapas/jardim.webp', w: 1376, h: 768, inicio: { x: 4, y: 48 }, npc: { x: 86, y: 50 }, saida: { x: 90, y: 48 }, notas: [[40, 20], [60, 80]] },
   { nome: 'A Estrada do Craque', mapa: 'img/mapas/estrada.webp', w: 768, h: 1376, inicio: { x: 48, y: 96 }, npc: { x: 58, y: 28 }, saida: { x: 52, y: 3 }, notas: [[25, 60], [75, 40]] },
   { nome: 'O Vale do Tempo', mapa: 'img/mapas/vale.webp', w: 1376, h: 768, inicio: { x: 4, y: 52 }, npc: { x: 88, y: 47 }, saida: { x: 90, y: 52 }, notas: [[30, 75], [70, 25]] },
-  { nome: 'A Vila', mapa: 'img/mapas/vila-nova.webp', w: 1376, h: 768, inicio: { x: 4, y: 48 }, npc: { x: 66, y: 66 }, saida: { x: 96, y: 47 }, notas: [[35, 62], [90, 32]] },  // mapa novo (Flow, no estilo do Bosque)
+  { nome: 'A Vila', mapa: 'img/mapas/vila-nova.webp', w: 1376, h: 768, inicio: { x: 4, y: 48 }, npc: { x: 64, y: 58 }, saida: { x: 96, y: 47 }, notas: [[28, 44], [70, 86]] },  // mapa novo (Flow, no estilo do Bosque)
   { nome: 'A Colina da Música', mapa: 'img/mapas/colina.webp', w: 768, h: 1376, inicio: { x: 50, y: 9 }, npc: { x: 32, y: 46 }, saida: { x: 50, y: 97 }, notas: [[76, 11], [76, 87]] },
   { nome: 'O Lago da Paz', mapa: 'img/mapas/lago.webp', w: 1376, h: 768, inicio: { x: 96, y: 52 }, npc: { x: 14, y: 50 }, saida: { x: 3, y: 50 }, notas: [[60, 80], [35, 70]] },
   { nome: 'O Caminho do Castelo', mapa: 'img/mapas/castelo.webp', w: 768, h: 1376, inicio: { x: 55, y: 95 }, npc: { x: 38, y: 24 }, saida: { x: 52, y: 12 }, notas: [] },
@@ -1364,9 +1377,9 @@ const LUGARES = [
   { id: 'fonte', nome: 'Fonte', ic: '⛲', x: 34, y: 76, fase: 2, cena: 'jardim', tipo: 'mira', t: 'A moedinha da fonte', d: 'Jogue a moedinha bem no meio da fonte, quando a seta passar na faixa dourada.', bt: '🪙 Jogar a moedinha', premio: ['🪙', 'Moedinha da fonte'], txt: 'Plim! Caiu bem no meio. Mais do que um desejo, fica um agradecimento: obrigada, Deus, por mais um ano. 🙏' },
   { id: 'barraca', nome: 'Barraquinha', ic: '🛍️', x: 70, y: 62, fase: 3, cena: 'futebol', tipo: 'roleta', t: 'A roleta da barraquinha', d: 'Gire a roleta e veja o que você ganha!', premios: [['❤️', 'Chaveiro do Mengão'], ['💚', 'Chaveiro do Palmeiras (o Henrique que deu 😂)'], ['⚽', 'Bola autografada pelo Henrique'], ['🧣', 'Cachecol rubro-negro'], ['🎟️', 'Ingresso pro próximo jogo'], ['🍫', 'Barra de chocolate']] },
   { id: 'relogio', nome: 'Relógio de sol', ic: '🕰️', x: 50, y: 30, fase: 4, cena: 'torre', tipo: 'mira', t: 'A hora certa', d: 'O ponteiro de sombra está girando! Pare o relógio bem na hora de ser feliz.', bt: '⏸️ Parar o relógio', premio: ['⏳', 'Ampulheta do Vale'], txt: 'Hora certa: hora de ser feliz! E ela dura o dia inteiro. ⏳' },
-  { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 21, y: 60, fase: 5, cena: 'festa', tipo: 'toque', t: 'Estoura a pipoca!', d: 'A pipoqueira está a mil! Toque nas pipocas antes que elas caiam no chão.', item: '🍿', meta: 12, tempo: 12, premio: ['🍿', 'Saquinho de pipoca'], txt: 'Saquinho cheio! A Fran grita lá de longe: “Pega mais, filha, hoje pode!” 🍿' },
-  { id: 'cinema', nome: 'Cineminha', ic: '🎬', x: 53, y: 72, fase: 5, cena: 'festa', tipo: 'trailer', t: 'Sessão especial', d: 'Hoje só passa um filme: “Vitória & Junior, a aventura”. Classificação livre, com muito amor.', premio: ['🎬', 'Ingresso da sessão especial'] },
-  { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 76, y: 42, fase: 5, cena: 'portao', tipo: 'raspa', t: 'Raspadinha da lojinha', d: 'Hoje é aniversário, então a raspadinha é por conta da casa! Raspe com o dedo.', premios: [['💐', 'Buquê de flores'], ['🧁', 'Cupcake de aniversário'], ['💍', 'Anel de brilhante (de mentirinha 😂)'], ['🎀', 'Laço de cabelo'], ['🕯️', 'Vela perfumada'], ['📔', 'Caderninho de anotações']] },
+  { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 12, y: 84, fase: 5, cena: 'festa', tipo: 'toque', t: 'Estoura a pipoca!', d: 'A pipoqueira está a mil! Toque nas pipocas antes que elas caiam no chão.', item: '🍿', meta: 12, tempo: 12, premio: ['🍿', 'Saquinho de pipoca'], txt: 'Saquinho cheio! A Fran grita lá de longe: “Pega mais, filha, hoje pode!” 🍿' },
+  { id: 'cinema', nome: 'Cineminha', ic: '🎬', x: 50, y: 86, fase: 5, cena: 'festa', tipo: 'trailer', t: 'Sessão especial', d: 'Hoje só passa um filme: “Vitória & Junior, a aventura”. Classificação livre, com muito amor.', premio: ['🎬', 'Ingresso da sessão especial'] },
+  { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 84, y: 43, fase: 5, cena: 'portao', tipo: 'raspa', t: 'Raspadinha da lojinha', d: 'Hoje é aniversário, então a raspadinha é por conta da casa! Raspe com o dedo.', premios: [['💐', 'Buquê de flores'], ['🧁', 'Cupcake de aniversário'], ['💍', 'Anel de brilhante (de mentirinha 😂)'], ['🎀', 'Laço de cabelo'], ['🕯️', 'Vela perfumada'], ['📔', 'Caderninho de anotações']] },
   { id: 'barco', nome: 'Barquinho', ic: '🛶', x: 58, y: 26, fase: 7, cena: 'palco', tipo: 'remar', t: 'O barquinho “Vitória”', d: 'Um barquinho com o seu nome pintado à mão! Reme até o meio do lago: toque nos remos, um de cada vez.', premio: ['🛶', 'Remo do barquinho'], txt: 'No meio do lago, tudo fica em silêncio... e dá pra ouvir a Luzia cantando lá da margem. 🎶' },
 ];
 let fase = 0, BLOQUEIOS = BLOQUEIOS_VILA, PORTAO = FASES[0].saida;
@@ -1403,7 +1416,7 @@ function desenharFase() {
     + aqui.map(b => { const m = b.missao && MISSOES.find(x => x.quem === b.nome), pend = m && estado(m) !== 'feita';
       return `<button class="bicho${m ? ' destaque' : ''}${pend ? ' agora' : ''}" data-b="${BICHOS.indexOf(b)}" aria-label="${b.nome}${pend ? ': tem um desafio' : ''}"><span class="sombra"></span>${m ? '<span class="balao" aria-hidden="true"></span>' : ''}<img src="img/${b.img}.webp" alt="" style="height:${b.h}cqh">${m ? `<small>${b.nome === 'Gabriela' ? 'Gabi' : b.nome}</small>` : ''}</button>`; }).join('')
     + (reduz ? '' : '<i class="nuvem n1"></i><i class="nuvem n2"></i>' + [[27, 55], [63, 30], [72, 80]].map(([x, y], i) => `<i class="borboleta" style="left:${x}%;top:${y}%;animation-delay:${-i * 2.3}s">🦋</i>`).join(''))
-    + LUGARES.map((l, i) => l.fase !== fase ? '' : `<button class="lugar${extra.cantinhos.includes(l.id) ? ' visto' : ''}" data-l="${i}" style="left:${l.x}%;top:${l.y}%;z-index:${Math.round(l.y * 10)}" aria-label="${l.nome}"><span aria-hidden="true">${l.ic}</span><small>${l.nome}</small></button>`).join(''));
+    + LUGARES.map((l, i) => l.fase !== fase ? '' : `<button class="lugar${extra.cantinhos.includes(l.id) ? ' visto' : ''}" data-l="${i}" style="left:${l.x}%;top:${l.y}%;z-index:${Math.round(l.y * 10)}" aria-label="${l.nome}"><span aria-hidden="true">${icoLugar(l)}</span><small>${l.nome}</small></button>`).join(''));
   BICHOS.forEach(b => { b.el = null; });
   aqui.forEach(b => { const casa = b.segue ? heroi : b.casa;
     Object.assign(b, { x: casa.x, y: casa.y, alvo: null, espera: Math.random() * 2, esq: false, el: mundoEl.querySelector(`.bicho[data-b="${BICHOS.indexOf(b)}"]`) });
@@ -1935,7 +1948,10 @@ function emoCanvas(g, e, x, y, t) {
 let aoFechar = null;
 let cenaAtual = null;  // cena pintada do desafio aberto (img/cenas/)
 function fecharPainel() { painel.hidden = true; cenaAtual = null; perto = null; pararJogo(); app.querySelectorAll('iframe').forEach(f => f.remove()); hud(); desenharMundo(); }  // o vídeo do show não pode continuar tocando escondido
-const iconeCap = i => `<div class="crest"><span class="crest-emo">${CAPITULOS[i].emo}</span></div>`;
+// ícones ilustrados (gerados no Flow): um por jogo e um por cantinho
+function icoJogo(i) { return `<img class="ico-img" src="img/icones/jogo-${CAPITULOS[i].jogo}.webp" alt="${CAPITULOS[i].emo}" draggable="false">`; }
+function icoLugar(l) { return `<img class="ico-img" src="img/icones/lugar-${l.id}.webp" alt="${l.ic}" draggable="false">`; }
+const iconeCap = i => `<div class="crest"><span class="crest-emo">${icoJogo(i)}</span></div>`;
 function view(html, topo, brilho) {
   pararJogo(); aoFechar = fecharPainel; pararMusica();
   const fundo = cenaAtual ? `url(img/cenas/${cenaAtual}.webp)` : '';
@@ -1996,7 +2012,7 @@ function capituloCompleto() {
   const i = cap, antes = lvl();
   cap++; xp += 100; salvar(); fanfarra(); confete();
   const ultimo = cap >= CAPITULOS.length;
-  view(`<p class="kicker">Pedaço ${i + 1} de ${CAPITULOS.length} encontrado!</p><div class="reward"><span class="reward-emo">${CAPITULOS[i].emo}</span></div>
+  view(`<p class="kicker">Pedaço ${i + 1} de ${CAPITULOS.length} encontrado!</p><div class="reward"><span class="reward-emo">${icoJogo(i)}</span></div>
     <p class="pedaco">“${CARTA[i]}”</p><div><span class="xp">+100 XP</span>${lvl() > antes ? `<span class="xp">${ICO.subir} Nível ${lvl()}!</span>` : ''}</div>
     <button class="primary">${ultimo ? 'A carta está completa! Ir ao castelo' : 'Guardar na mochila'}</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`, true);
   canal(`📜 <b>${esc(NPCS[i].nome)}</b> entregou o pedaço ${i + 1} da carta para <b>${ELA}</b>!`, 'sis');
@@ -2008,7 +2024,7 @@ function capituloCompleto() {
 function voar(i) {
   const dest = topoEl.querySelector(`.pedacos li[data-i="${i}"]`); if (!dest || reduz) return;
   const r = dest.getBoundingClientRect(), img = document.createElement('span');
-  img.textContent = CAPITULOS[i].emo; img.className = 'voando voando-emo'; document.body.append(img);
+  img.innerHTML = icoJogo(i); img.className = 'voando voando-emo'; document.body.append(img);
   img.animate([{ left: `${innerWidth / 2 - 50}px`, top: `${innerHeight / 2 - 50}px`, width: '100px', height: '100px', opacity: 1 },
     { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, opacity: .9 }], { duration: 750, easing: 'cubic-bezier(.5,0,.2,1)' })
     .onfinish = () => { img.remove(); dest.classList.add('chegou'); setTimeout(() => dest.classList.remove('chegou'), 600); };
@@ -2389,13 +2405,13 @@ const JOGOS = {
   cantinho(l, ganhou) {
     const fecho = premio => {
       ganhou(premio); plim(); confete();
-      view(`<p class="kicker">${esc(l.nome)}</p><div class="reward"><span class="reward-emo">${premio ? premio[0] : l.ic}</span></div><h2>${premio ? esc(premio[1]) : esc(l.t)}</h2>
+      view(`<p class="kicker">${esc(l.nome)}</p><div class="reward"><span class="reward-emo">${premio ? premio[0] : icoLugar(l)}</span></div><h2>${premio ? esc(premio[1]) : esc(l.t)}</h2>
         ${l.txt ? `<p>${l.txt}</p>` : ''}${premio ? '<p class="note">Guardado nas suas lembranças, no diário 📖</p>' : ''}
-        <div class="actions"><button class="primary" id="ok">Voltar ao mapa</button><button class="ghost" id="denovo">Brincar de novo</button></div>`, topoLivre(l.ic), true);
+        <div class="actions"><button class="primary" id="ok">Voltar ao mapa</button><button class="ghost" id="denovo">Brincar de novo</button></div>`, topoLivre(icoLugar(l)), true);
       app.querySelector('#ok').onclick = fecharPainel; app.querySelector('#denovo').onclick = () => JOGOS.cantinho(l, ganhou);
     };
     const sorteio = () => l.premios[Math.random() * l.premios.length | 0];
-    const topo = topoLivre(l.ic);
+    const topo = topoLivre(icoLugar(l));
     if (l.tipo === 'mira') {  // uma seta passa pela barra; toque quando ela estiver na faixa dourada (3 chances)
       let tent = 3, x = 0, dir = 1, vel = 70 + Math.random() * 45, ult = 0, parado = false;
       const z0 = 18 + Math.random() * 56, zl = 13 + Math.random() * 6;

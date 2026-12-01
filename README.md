@@ -47,6 +47,15 @@ Tocar em qualquer coisa do mapa (morador, cantinho, bicho ou nota) faz ela andar
 - Barquinho: 3 raias, desviar das pedras até a ilha (3 batidas e volta).
 - Revanche: na aba Por jogo do ranking, "Jogar de novo" para qualquer jogo já vencido; conta recorde e não mexe na história nem nos prêmios.
 
+## Jogar de novo
+
+No final e no diário há três caminhos, cada um explicado na tela e com confirmação:
+- Nova jornada: volta ao prólogo com o mesmo nome; recordes, ranking, prêmios e vales resgatados continuam; capítulos, notas e conquistas recomeçam e o tempo da aventura conta de novo.
+- Outra pessoa vai jogar: confirma que os recordes subiram pro ranking, apaga o jogador deste celular (progresso, nome, id e recordes locais) e volta à tela do nome; vales e lista de prêmios da aniversariante ficam.
+- Só melhorar um jogo: leva à revanche no ranking.
+
+A lista de prêmios só guarda o que a aniversariante ganha.
+
 ## Desempenho (01/12)
 
 Medido com Playwright em tela de Pixel 7, CPU 6x mais lenta e 4G lenta (`qa/perf.js`, antes x depois, média de 2 rodadas):

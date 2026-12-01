@@ -1073,6 +1073,13 @@
   .link { border:0; background:none; padding:4px 2px; min-height:32px; font:inherit; font-weight:700; color:#8a3a2a; text-decoration:underline; cursor:pointer; }
   .answers.musicas { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .answers.musicas button { min-height:64px; padding:8px 10px; font-size:15px; line-height:1.15; text-align:center; justify-content:center; }
   .answers.musicas button::before { display:none; }
+  .jogar-novo { display:grid; gap:10px; margin-top:6px; text-align:left; }
+  .jogar-novo-t { margin-top:20px; }
+  .jn-op { display:grid; grid-template-columns:40px 1fr; gap:10px; padding:12px; border-radius:14px; background:#fffaf0; border:1px solid #c9a46a66; }
+  .jn-op > b, .jn-op > p, .jn-op > .jn-sim { grid-column:1 / -1; }
+  .jn-ic { font-size:28px; line-height:1; }
+  .jn-op b { font-size:18px; } .jn-op p { margin:4px 0 10px; font-size:15px; line-height:1.45; } .jn-op strong { color:#7a2d1f; }
+  .jn-op button { min-height:44px; } .jn-sim { display:flex; gap:8px; flex-wrap:wrap; }
   .rank-jogar { margin-top:12px; text-align:center; }
   .pedaco.lacrado { font-style:normal; opacity:.85; }
   .carta .assinatura { text-align:right; font-style:italic; }
@@ -2093,13 +2100,15 @@ function diario() {
     <h3>Missões extras (${MISSOES.filter(m => estado(m) === 'feita').length}/${MISSOES.length})</h3>
     <ol class="trilha">${MISSOES.map(m => `<li class="${estado(m) === 'feita' ? '' : 'nao'}">${estado(m) === 'feita' ? '✅' : estado(m) ? '⏳' : '❔'} <b>${m.quem}</b>${estado(m) ? `<small>${esc(m.pedido)}</small>` : '<small>Fale com ela no mapa dela</small>'}</li>`).join('')}</ol>
     ${extra.fim && ehEla() ? '<h3>Seus vales</h3><div class="vales-box"></div>' : ''}
-    <h3>Prêmios dos cantinhos</h3>${premiosHTML()}
+    ${ehEla() ? `<h3>Prêmios dos cantinhos</h3>${premiosHTML()}` : ''}
     <h3>Conquistas (${extra.conq.length}/${CONQUISTAS.length})</h3>
     <div class="conqs">${CONQUISTAS.map(q => `<div class="${extra.conq.includes(q.id) ? '' : 'nao'}"><span>${q.ic}</span><div><b>${q.t}</b><br>${q.d}</div></div>`).join('')}</div>
     <h3>As canções da família (${extra.notas.length}/${TRILHA.length})</h3>
     <ol class="trilha">${TRILHA.map((t, i) => extra.notas.includes(i) ? `<li><b>🎵 ${t.m}</b> <small>${t.momento || ''}</small><br>${t.s}<br><button class="ouvir-c" data-c="${i}">▶ Ouvir</button></li>` : `<li class="nao">🎵 Canção ainda escondida no reino</li>`).join('')}</ol>
+    <h3>Jogar de novo</h3><div class="jogar-novo"></div>
     </div><button class="primary">Voltar ao mapa</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`);
   on('.primary', fecharPainel);
+  ligarJogarDeNovo(app.querySelector('.jogar-novo'));
   const vb = app.querySelector('.vales-box'); if (vb) ligarVales(vb);
   app.querySelectorAll('.ouvir-c').forEach(b => b.onclick = () => tocarCancao(+b.dataset.c, true));
 }
@@ -2468,6 +2477,41 @@ function revanche(jogo) {
     on('#denovo', () => revanche(jogo)); on('#ver', () => ranking('jogo', jogo));
   });
 }
+// jogar de novo: nova jornada (mesmo nome, recordes continuam), outra pessoa (jogador novo neste celular) ou revanche (um jogo só, pelo ranking)
+function novaJornada() {
+  try { localStorage.removeItem(CHAVE); } catch {}
+  for (let k = BICHOS.length - 1; k >= 0; k--) if (BICHOS[k].segue) BICHOS.splice(k, 1);
+  document.getElementById('final').hidden = true; document.body.classList.remove('no-final'); painel.hidden = true; pararJogo(); pararMusica();
+  cap = -1; xp = 0; extra = novoExtra(); fase = 0; Object.assign(heroi, FASES[0].inicio); desenharFase(); start();
+}
+async function outroJogador(msg) {
+  await enviarRecordes();   // antes de sair, garante que os recordes deste jogador subiram pro ranking
+  if (Object.values(lerJSON(REC_K, {})).some(v => !v.env)) { msg.textContent = 'Sem internet agora: os seus recordes ainda não subiram pro ranking. Tente de novo com internet para não perder.'; return; }
+  [CHAVE, QUEM, NOME_K, ID_K, REC_K, COROA_K, 'aventura-piadas'].forEach(k => { try { localStorage.removeItem(k); } catch {} });   // vales e prêmios da aniversariante ficam
+  location.reload();
+}
+function ligarJogarDeNovo(box) {
+  if (!box) return;
+  box.innerHTML = `<div class="jn-op"><span class="jn-ic" aria-hidden="true">🔁</span><div><b>Nova jornada</b>
+      <p>Começa a história de novo, do prólogo, <strong>com o seu nome</strong>. Seus recordes e sua posição no ranking <strong>continuam</strong> (vale sempre o melhor). Capítulos, notas e conquistas desta jornada recomeçam, e o tempo da aventura conta de novo.</p>
+      <button class="vale-bt" data-jn="nova">Começar nova jornada</button></div></div>
+    <div class="jn-op"><span class="jn-ic" aria-hidden="true">👤</span><div><b>Outra pessoa vai jogar</b>
+      <p>Volta para a tela do nome para <strong>outra pessoa jogar neste celular</strong>, do zero e com recordes próprios. Os seus recordes <strong>continuam no ranking</strong> com o seu nome.</p>
+      <button class="vale-bt" data-jn="outro">Trocar de jogador</button></div></div>
+    <div class="jn-op"><span class="jn-ic" aria-hidden="true">🎮</span><div><b>Só melhorar um jogo</b>
+      <p>Quer bater o seu tempo em um jogo sem recomeçar a história? Use a <strong>revanche</strong>: 🏆 Ranking, aba Por jogo, “Jogar de novo”.</p>
+      <button class="ghost" data-jn="rank">Abrir o ranking</button></div></div>
+    <p class="note jn-msg" role="status"></p>`;
+  const msg = box.querySelector('.jn-msg');
+  box.querySelector('[data-jn="rank"]').onclick = () => { document.getElementById('final').hidden = true; ranking('jogo'); };
+  const confirmar = (qual, texto, sim, acao) => { const op = box.querySelector(`[data-jn="${qual}"]`).parentElement;
+    const antes = op.innerHTML;
+    op.innerHTML = `<b>Tem certeza?</b><p>${texto}</p><div class="jn-sim"><button class="vale-bt" data-c="sim">${sim}</button><button class="ghost" data-c="nao">Voltar</button></div>`;
+    op.querySelector('[data-c="nao"]').onclick = () => { op.innerHTML = antes; ligarJogarDeNovo(box); };
+    op.querySelector('[data-c="sim"]').onclick = acao; };
+  box.querySelector('[data-jn="nova"]').onclick = () => confirmar('nova', 'A história volta pro começo e o progresso desta jornada recomeça. Seu nome, seus recordes e o ranking continuam.', 'Sim, nova jornada', novaJornada);
+  box.querySelector('[data-jn="outro"]').onclick = () => confirmar('outro', `Você sai do jogo neste celular${nome ? ` (como ${esc(nome)})` : ''} e a próxima pessoa começa do zero. Seus recordes continuam no ranking.`, 'Sim, trocar de jogador', () => outroJogador(msg));
+}
 function pedirNome(seguir) {
   view(`<p class="kicker">Ranking</p><h2>Trocar nome</h2><label class="login-l" for="nome">Seu nome</label>
     <input id="nome" class="login-i" type="text" maxlength="18" autocomplete="nickname" enterkeyhint="go" value="${esc(nome || '')}">
@@ -2506,7 +2550,7 @@ function ligarVales(box) {
 
 }
 // lista dos prêmios que ela ganhou nos cantinhos (roleta, raspadinha...), para o Junior dar de verdade depois
-function guardarPremio(premio, onde) { const r = lerJSON(PREMIOS_K, []); r.push({ ic: premio[0], nome: premio[1], onde, quando: agora() }); gravarJSON(PREMIOS_K, r); }
+function guardarPremio(premio, onde) { if (!ehEla()) return; const r = lerJSON(PREMIOS_K, []); r.push({ ic: premio[0], nome: premio[1], onde, quando: agora() }); gravarJSON(PREMIOS_K, r); }
 function premiosHTML() {
   const r = lerJSON(PREMIOS_K, []), cont = {};
   r.forEach(p => { const k = p.ic + ' ' + p.nome; (cont[k] ||= { ...p, n: 0 }).n++; });
@@ -3602,7 +3646,8 @@ function final() {
         : `<div class="carta"><h2 class="title">Uma cartinha pra você</h2>${cartinha().map(t => `<p class="abre">${t}</p>`).join('')}<p class="abre assinatura">Um abraço,<br>${ELE}, o escudeiro</p><div class="selo" aria-hidden="true">♥</div></div>`}
         <div class="creditos"><h3>Os moradores desta aventura</h3><ul class="elenco">${CREDITOS.map(([a, b, im], k) => `<li style="animation-delay:${k * .12}s"><span class="fotos">${im.split(',').map(x => `<img src="img/${x}.webp" alt="">`).join('')}</span><b>${esc(b)}</b><small>${esc(a)}</small></li>`).join('')}</ul><p class="creditos-fim">nada acontece por acaso</p></div>
         <div class="final-rank"><p>${extra.fim ? '' : `Você terminou em <b>${fmtT(extra.tempo || 0)}</b> com <b>${xp} XP</b>.`}</p><button class="vale-bt" id="ver-rank">🏆 Ver o ranking</button></div>
-        <div class="actions"><button class="primary" id="vila-de-novo">Passear pelo reino</button><button class="ghost" id="recomecar">Jogar a aventura de novo</button></div>
+        <div class="actions"><button class="primary" id="vila-de-novo">Passear pelo reino</button></div>
+        <h3 class="jogar-novo-t">Jogar de novo</h3><div class="jogar-novo"></div>
       </div>
       ${reduz ? '' : Array.from({ length: 16 }, () => `<i class="coracao" style="left:${Math.random() * 100}%;animation-delay:${Math.random() * 6}s;animation-duration:${5 + Math.random() * 4}s">${Math.random() < .5 ? '❤️' : '💛'}</i>`).join('')}`;
     f.hidden = false; f.scrollTop = 0;
@@ -3613,7 +3658,7 @@ function final() {
     extra.fim = true; salvar(); if (dela) ligarVales(f.querySelector('.vales-box'));
     f.querySelector('#ver-rank').onclick = () => { f.hidden = true; chamarEscudeiro(); ranking('tempo'); };
     f.querySelector('#vila-de-novo').onclick = () => { f.hidden = true; chamarEscudeiro(); canal(`💞 <b>${ELE}</b> agora passeia pelo reino com <b>${ELA}</b>!`, 'conq'); };
-    f.querySelector('#recomecar').onclick = () => { try { localStorage.removeItem(CHAVE); } catch {} for (let k = BICHOS.length - 1; k >= 0; k--) if (BICHOS[k].segue) BICHOS.splice(k, 1); f.hidden = true; cap = -1; xp = 0; extra = novoExtra(); fase = 0; Object.assign(heroi, FASES[0].inicio); desenharFase(); start(); };
+    ligarJogarDeNovo(f.querySelector('.jogar-novo'));
     f.querySelector('#vila-de-novo').focus({ preventScroll: true });
   }, reduz ? 0 : 450);
   setTimeout(() => clarao.remove(), 1400);

@@ -237,6 +237,8 @@
 
   /* ---- roteiro ---- */
   .bilhete { font:italic 600 18px/1.5 Alegreya, Georgia, serif; color:var(--ink); background:#fffaf0; border:2px dashed #c9a462; border-radius:10px; padding:12px 14px; }
+  .como { list-style:none; margin:10px auto 6px; padding:0; max-width:420px; text-align:left; display:grid; gap:8px; }
+  .como li { padding:8px 12px; border-radius:10px; background:#fffaf0; border:1px solid #e2c991; font:500 15.5px/1.4 'Alegreya Sans', sans-serif; color:#3b2412; }
   .pedaco { font:italic 700 21px/1.45 Alegreya, Georgia, serif; color:var(--ruby2); margin:6px 6px 14px; }
   .answers button.certo { --g:#2f8f5b; border-color:#2f8f5b; background:linear-gradient(180deg, #eafff1, #c9efd6); }
   .answers button.errado { --g:#b8323f; opacity:.6; animation:tremer .35s; }
@@ -479,7 +481,8 @@
   @media not ((hover:hover) and (pointer:fine)) { .canal { display:none; bottom:auto; top:calc(max(10px, env(safe-area-inset-top)) + 150px); width:min(68vw, 280px); } .canal p { font-size:12px; }
     body.canal-aberto .canal { display:flex; } body.canal-aberto .canal p { animation:none; opacity:1; }
     .mundo .npc:not(.perto) small, .lugar:not(.perto) small { display:none !important; } }
-  .canal p { margin:0; padding:3px 9px; border-radius:8px; font:600 12.5px/1.3 'Alegreya Sans', sans-serif; color:#fff4da; background:#0b0f24a8; text-shadow:0 1px 2px #000; animation:canal 12s ease forwards; }
+  .canal p { margin:0; padding:3px 9px; border-radius:8px; font:600 12.5px/1.3 'Alegreya Sans', sans-serif; color:#fff4da; background:#0b0f24a8; text-shadow:0 1px 2px #000; animation:canal 30s ease forwards; }
+  body.canal-aberto .canal p { animation:none; opacity:1; }
   .canal p b { color:var(--gold2); }
   .canal p.sis { color:#bfe9ff; } .canal p.conq { color:#ffe08a; }
   @keyframes canal { 0% { opacity:0; transform:translateX(-10px); } 4%, 85% { opacity:1; transform:none; } 100% { opacity:0; } }
@@ -1348,11 +1351,11 @@ const CONQUISTAS = [
 // desafios extras: Anna Isabel, Gabi e Sthefany (cada uma com o seu minijogo; o ! aparece nelas até vencer)
 const CHAMA = { 'Anna Isabel': 'mana', 'Gabriela': 'best', 'Sthefany': 'Vitória' };   // como cada uma chama a aniversariante (as crianças falam tia)
 const MISSOES = [
-  { quem: 'Sthefany', tipo: 'jogo', cena: 'jardim', jogo: f => JOGOS.petalas(f), conq: 'petalas',
+  { quem: 'Sthefany', tipo: 'jogo', cena: 'jardim', jogo: f => JOGOS.petalas(f), como: ['petalas', 'Chuva de pétalas', '🌸'], conq: 'petalas',
     pedido: 'Vitória! Bora fazer uma chuva de pétalas pra você? Pega com a cesta as pétalas e os corações, e foge das abelhas! 🌸', fim: 'Que lindo, Vitória! Rainha das pétalas! 🌸👑' },
-  { quem: 'Gabriela', tipo: 'jogo', cena: 'cozinha', jogo: f => JOGOS.bolo(f), conq: null,
+  { quem: 'Gabriela', tipo: 'jogo', cena: 'cozinha', jogo: f => JOGOS.bolo(f), como: ['bolo', 'O bolo de camadas', '🍰'], conq: null,
     pedido: 'Best, aniversário sem bolo não existe! Me ajuda a empilhar as camadas? Toque na hora certa pra cada uma cair bem em cima da outra! 🍰', fim: 'Que bolo lindo, best! Vou guardar o primeiro pedaço pra você! 🍰💕' },
-  { quem: 'Anna Isabel', tipo: 'jogo', cena: 'galeria', jogo: f => JOGOS.memoria(f, PARES, topoLivre('💜')), conq: 'flores',
+  { quem: 'Anna Isabel', tipo: 'jogo', cena: 'galeria', jogo: f => JOGOS.memoria(f, PARES, topoLivre('💜')), como: ['memoria', 'As lembranças do casamento', '💜'], conq: 'flores',
     pedido: 'Mana! Eu guardei as lembranças do casamento, mas embaralhei tudo 🙈. Me ajuda a achar os pares?', fim: 'Achou tudo! Essas lembranças são minhas preferidas 💜' },
 ];
 const FLORES = [[24, 52], [58, 44], [24, 90]];  // na Vila
@@ -1368,9 +1371,9 @@ const ENIGMAS_POOL = [
 ];
 const ENIGMA_FINAL = { p: 'A porta só abre com a frase de vocês dois: “Até o infinito e...”', o: ['amém', 'além', 'depois'], c: 0 };
 const SALAS = [
-  { cena: 'salao', t: 'O Salão de Entrada', d: 'Uma porta enorme com um cadeado de coração. Para abrir, só respondendo aos enigmas.', jogo: fim => JOGOS.charadas(fim, 0, [...embaralhar(ENIGMAS_POOL).slice(0, 2), ENIGMA_FINAL], 'Enigma') },
-  { cena: 'escada', t: 'A Grande Escadaria', d: 'O escudeiro está lá em cima! Suba pulando as velas, os vasos e... as sandálias que o Snow espalhou pela escada.', jogo: fim => JOGOS.escada(fim) },
-  { cena: 'galeria', t: 'A Galeria da Família', d: 'Os quadros da galeria estão sem nome. Ligue cada frase a quem disse e a última porta se abre.', jogo: fim => JOGOS.quemDisse(fim) },
+  { como: 'charadas', cena: 'salao', t: 'O Salão de Entrada', d: 'Uma porta enorme com um cadeado de coração. Para abrir, só respondendo aos enigmas.', jogo: fim => JOGOS.charadas(fim, 0, [...embaralhar(ENIGMAS_POOL).slice(0, 2), ENIGMA_FINAL], 'Enigma') },
+  { como: 'escada', cena: 'escada', t: 'A Grande Escadaria', d: 'O escudeiro está lá em cima! Suba pulando as velas, os vasos e... as sandálias que o Snow espalhou pela escada.', jogo: fim => JOGOS.escada(fim) },
+  { como: 'quemDisse', cena: 'galeria', t: 'A Galeria da Família', d: 'Os quadros da galeria estão sem nome. Ligue cada frase a quem disse e a última porta se abre.', jogo: fim => JOGOS.quemDisse(fim) },
 ];
 // a festa da vila: na pista, a batida é da vila; os nomes são músicas que a família ama
 const FESTA = ["I'm a Believer", "Don't Stop Believin'", "Summer Of '69", 'Vejo Enfim a Luz Brilhar', 'Sentimentos São', 'Heaven'];
@@ -1553,8 +1556,8 @@ function canal(html, tipo = '') {
   const c = document.getElementById('canal'), p = document.createElement('p');
   p.className = tipo; p.innerHTML = html; c.append(p);
   const pc = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  while (c.children.length > (pc ? 4 : 8)) c.firstElementChild.remove();
-  if (pc) return setTimeout(() => p.remove(), 12000);
+  while (c.children.length > 8) c.firstElementChild.remove();
+  if (pc) return;  // no computador some sozinha depois de ~25s; o 💬 mostra as últimas de novo
   if (!document.body.classList.contains('canal-aberto')) { const b = document.getElementById('nao-lidas'); b.textContent = +b.textContent + 1; b.hidden = false; }
 }
 // ---- conquistas ----
@@ -1882,7 +1885,7 @@ const bussolaEl = document.getElementById('bussola');
 mini.onclick = () => { mini.hidden = true; };
 document.getElementById('bt-mapa').onclick = () => { if (!pausado()) mapaJornada(); };
 document.getElementById('bt-rank').onclick = () => { if (!pausado()) ranking(); };
-document.getElementById('bt-canal').onclick = () => { const b = document.getElementById('nao-lidas'); b.hidden = true; b.textContent = ''; if (matchMedia('(hover:hover) and (pointer:fine)').matches) return; document.body.classList.toggle('canal-aberto'); };
+document.getElementById('bt-canal').onclick = () => { const b = document.getElementById('nao-lidas'); b.hidden = true; b.textContent = ''; document.body.classList.toggle('canal-aberto'); };
 function bussolaEMapa() {
   const a = alvoMissao();
   if (a) {
@@ -2038,6 +2041,7 @@ async function falarMissao(b) {
     const k = await falar(b, e === 'feita' ? `Joga de novo comigo, ${CHAMA[b.nome] || 'tia'}? 🥰` : m.pedido, [[e === 'feita' ? 'Bora!' : 'Vamos!', 'primary'], ['Depois', 'ghost']]);
     if (k !== 0) return;
     cenaAtual = m.cena;
+    if (m.como) await comoJogar(m.como[0], m.como[1], topoLivre(m.como[2]));
     return m.jogo(() => { fecharPainel(); if (m.conq) conquistar(m.conq); if (estado(m) !== 'feita') premiar(m); else ganharXp(10); balaozinho(b, m.fim); desenharFase(); });
   }
   if (e === 'feita') return balaozinho(b, `💕 Obrigada de novo, ${CHAMA[b.nome] || 'tia'}!`);
@@ -2071,10 +2075,12 @@ function mochila() {
   return itens;
 }
 // lugares com joguinho
-function abrirLugar(l) {
+async function abrirLugar(l) {
   if (pausado()) return;
   if (l.tipo) {
-    cenaAtual = l.cena; const t0 = Date.now();
+    cenaAtual = l.cena;
+    await comoJogar(l.tipo, l.t, topoLivre(icoLugar(l)), l.d);
+    const t0 = Date.now();
     return JOGOS.cantinho(l, premio => {
       if (l.tipo !== 'trailer') { const ms = Date.now() - t0; if (recorde('lugar-' + l.id, ms)) aviso(`🏆 Recorde no ${l.nome}: ${fmtT(ms)}`); }
       if (premio) { extra.lembrancas ||= []; if (!extra.lembrancas.some(p => p[1] === premio[1])) extra.lembrancas.push(premio); guardarPremio(premio, l.nome); }
@@ -2148,13 +2154,14 @@ function passear(dt) {
     posicionar(b.el, b.x, b.y, b.falando ? 1600 : Math.round(b.y * 10));
   });
 }
+const lerMs = (txt, min = 4000) => Math.min(10000, Math.max(min, 1500 + String(txt).length * 70));  // tempo pra ler com calma
 function balaozinho(b, frase) {
   b.el.querySelector('.fala-bicho')?.remove();
   const f = document.createElement('span'); f.className = 'fala-bicho'; f.setAttribute('role', 'status');
   f.textContent = `${b.nome}: ${frase || b.diz[Math.random() * b.diz.length | 0]}`; b.el.append(f);
   b.el.classList.remove('feliz'); void b.el.offsetWidth; b.el.classList.add('feliz');
   b.falando = true; b.el.style.zIndex = 1600;  // balão por cima dos nomes dos moradores
-  clearTimeout(b.tFala); b.tFala = setTimeout(() => { f.remove(); b.falando = false; if (b.el) b.el.style.zIndex = Math.round(b.y * 10); }, 2600);
+  clearTimeout(b.tFala); b.tFala = setTimeout(() => { f.remove(); b.falando = false; if (b.el) b.el.style.zIndex = Math.round(b.y * 10); }, lerMs(f.textContent));
 }
 function poeira() {
   const p = document.createElement('i'); p.className = 'poeira'; p.style.left = `${heroi.x}%`; p.style.top = `${heroi.y}%`;
@@ -2236,7 +2243,7 @@ function desenharMundo() {
 }
 function aviso(txt) {
   avisoEl.textContent = txt; avisoEl.hidden = false;
-  clearTimeout(aviso.t); aviso.t = setTimeout(() => { avisoEl.hidden = true; }, 3600);
+  clearTimeout(aviso.t); aviso.t = setTimeout(() => { avisoEl.hidden = true; }, lerMs(txt, 4500));
 }
 
 // ================= FALAS (caixa de diálogo de RPG, letra por letra) =================
@@ -2469,8 +2476,11 @@ function ranking(aba = 'pontos', jogo) {
 const podeRevanche = jogo => { if (typeof extra === 'undefined' || !extra) return false;
   if (jogo.startsWith('lugar-')) return extra.cantinhos.includes(jogo.slice(6));
   const i = CAPITULOS.findIndex(c => c.jogo === jogo); return i >= 0 && (i < cap || !!extra.fim); };
-function revanche(jogo) {
-  const l = jogo.startsWith('lugar-') && LUGARES.find(x => 'lugar-' + x.id === jogo), i = CAPITULOS.findIndex(c => c.jogo === jogo), t0 = Date.now(), porPts = RANK_PONTOS.has(jogo);
+async function revanche(jogo) {
+  const l = jogo.startsWith('lugar-') && LUGARES.find(x => 'lugar-' + x.id === jogo), i = CAPITULOS.findIndex(c => c.jogo === jogo), porPts = RANK_PONTOS.has(jogo);
+  cenaAtual = l ? l.cena : CAPITULOS[i].cena;
+  if (l) await comoJogar(l.tipo, l.t, topoLivre(icoLugar(l)), l.d); else await comoJogar(jogo, CAPITULOS[i].titulo, topoJogo());
+  const t0 = Date.now();
   placarJogo = null;
   if (l) { cenaAtual = l.cena; return JOGOS.cantinho(l, () => { const ms = Date.now() - t0; rankCache = null; if (recorde(jogo, ms)) aviso(`🏆 Novo recorde no ${l.nome}: ${fmtT(ms)}`); else aviso(`⏱ ${fmtT(ms)}`); }); }
   cenaAtual = CAPITULOS[i].cena;
@@ -2602,7 +2612,9 @@ async function falarCom(i) {
   const k = await falar(i, c.fala, [['Aceitar o desafio', 'primary'], ['Agora não', 'ghost']]);
   if (k !== 0) return;
   await faixaCapitulo(cap);
-  cenaAtual = c.cena; placarJogo = null; const t0 = Date.now();
+  cenaAtual = c.cena;
+  await comoJogar(c.jogo, c.titulo, topoJogo());
+  placarJogo = null; const t0 = Date.now();
   JOGOS[c.jogo](() => { const ms = Date.now() - t0, pts = placarJogo; placarJogo = null;
     const novo = RANK_PONTOS.has(c.jogo) ? recorde(c.jogo, null, pts) : recorde(c.jogo, ms); capituloCompleto(RANK_PONTOS.has(c.jogo) ? null : ms, pts, novo); });
 }
@@ -2645,8 +2657,48 @@ function castelo() {
   const k = extra.castelo || 0;
   if (k >= SALAS.length) return final();
   const s = SALAS[k]; cenaAtual = s.cena;
-  view(`<p class="kicker">Dentro do castelo · sala ${k + 1} de ${SALAS.length}</p><h2>${s.t}</h2><p>${s.d}</p><button class="primary">Entrar</button>`, topoLivre('🏰'));
+  view(`<p class="kicker">Dentro do castelo · sala ${k + 1} de ${SALAS.length}</p><h2>${s.t}</h2><p>${s.d}</p>${COMO[s.como] ? `<ul class="como">${COMO[s.como].map(r => `<li>${r}</li>`).join('')}</ul>` : ''}<button class="primary">▶ Começar</button>`, topoLivre('🏰'));
   on('.primary', () => { cenaAtual = s.cena; s.jogo(() => { extra.castelo = k + 1; ganharXp(50); canal(`🏰 <b>${ELA}</b> passou por ${s.t}!`, 'sis'); castelo(); }); });
+}
+// ================= COMO JOGAR =================
+// antes de cada jogo: as regras com calma e um botão Começar; o relógio (e o ranking por tempo) só contam depois dele
+const COMO = {
+  grafite: ['🎨 Pinte por cima do molde nos 3 muros antes do tempo acabar.', '🥫 A lata esvazia! Quando a tinta acabar, balance o celular como uma latinha de spray (ou use o botão que aparece).'],
+  theo: ['🐶 Toque no Theo quando ele aparecer atrás dos cavaletes: faça 12 pontos em 35 segundos.', '🐕 O Snow vale 2.', '⚠️ A Bel e o primo de roupa colorida tiram 1, e a 🪣 suja a tela.'],
+  forca: ['🌷 Descubra 3 palavras compridas, letra por letra.', '🥀 Cada letra errada murcha uma das 4 flores.', '⏱ São 45 segundos por palavra. A dica revela uma letra, mas custa uma flor.'],
+  penaltis: ['⚽ Faça 3 gols em 7 chutes.', '🎯 1º toque trava a mira, que passeia pelo gol. 2º toque trava a força.', '💨 Olho no vento, que empurra a bola, e no Henrique, que às vezes adivinha o canto.'],
+  quebracabeca: ['🖼️ Monte o quadro de 16 peças em 3 minutos.', '🔄 Toque em duas peças para trocar. Toque duas vezes na mesma para girar.', '👀 Dá pra espiar o quadro pronto 2 vezes.'],
+  piadas: ['😂 São 8 piadas, e as respostas sobem em balões.', '🎈 Estoure o balão da resposta certa antes que ele voe. Cada piada sobe mais rápido.', '❤️ 5 vidas: errar o balão ou deixar o certo fugir custa uma (nunca duas seguidas).'],
+  guitarra: ['🎸 Escolha a música. As notas descem pela estrada no ritmo dela.', '👆 Toque na faixa quando a nota chegar no círculo (no computador: D, F, J e K).', '⭐ 16 acertos seguidos ligam o modo estrela. Vale pontos no ranking.'],
+  sequencia: ['💎 As gemas acendem numa melodia: depois, toque nelas na mesma ordem.', '🔁 São 4 rodadas, cada uma mais longa e rápida. Na 3ª é de trás pra frente; na 4ª as gemas trocam de lugar.', '❤️ 3 vidas.'],
+  versiculos: ['📖 Monte 3 versículos de 1 Coríntios 13 tocando nas palavras na ordem certa.', '🚫 Cuidado: em cada um, duas palavras não são do versículo.'],
+  charadas: ['🔐 Responda aos enigmas para abrir o cadeado de coração.', '🙂 Errar não tem castigo: é só tentar outra resposta.'],
+  escada: ['🪜 Ela pula sozinha: toque do lado em que ela deve ir (ou use as setas).', '🕯️ Chegue a 40 degraus desviando das velas, dos vasos e das sandálias do Snow. Pegue os corações!', '❤️ 3 vidas.'],
+  quemDisse: ['🖼️ Toque numa frase e depois no retrato de quem disse.', '🚪 Ligue as 4 frases para abrir a última porta.'],
+  bolo: ['🍰 A camada vai e volta: toque para soltar bem em cima da anterior.', '✂️ O que sobrar pra fora cai. Empilhe 7 camadas.'],
+  memoria: ['🃏 Vire duas cartas por vez e ache todos os pares.', '🧠 Guarde onde estava cada desenho!'],
+  petalas: ['🧺 Arraste (ou use as setas) para mover a cesta: faça 25 pontos em 40 segundos.', '🌸 Pétala vale 1, 💗 coração vale 2 e 🐝 abelha tira 2.'],
+  // cantinhos (a descrição do lugar vem antes destas linhas)
+  mira: ['🎯 São 3 chances, e a corda fica mais rápida a cada erro.'],
+  potes: ['⏱ Você tem 25 segundos.'],
+  peixes: ['🐠 Os peixinhos passam rápido: conte com atenção e depois escolha o número.'],
+  roleta: ['🎡 Toque em Parar quando a ⭐ estiver chegando na setinha.'],
+  estrelas: ['⏱ Você tem 25 segundos antes do sol se pôr.'],
+  ponto: ['⏱ Você tem 35 segundos antes da pipoqueira apagar.'],
+  remar: ['🪨 Três batidas e o barco volta pra margem.', '⏱ Chegue à ilha em 30 segundos.'],
+};
+// mostra as regras e resolve quando a pessoa toca em Começar (fechar o cartão desiste do jogo)
+function comoJogar(chave, titulo, topo, intro = '') {
+  const regras = COMO[chave];
+  if (!regras) return Promise.resolve();
+  return new Promise(ok => {
+    view(`<p class="kicker">Como jogar</p><h2>${esc(titulo)}</h2>${intro ? `<p>${esc(intro)}</p>` : ''}
+      <ul class="como">${regras.map(r => `<li>${r}</li>`).join('')}</ul>
+      <p class="note">O relógio só começa quando você tocar em Começar.</p>
+      <button class="primary" id="comecar-jogo">▶ Começar</button>`, topo);
+    app.querySelector('#comecar-jogo').onclick = () => ok();
+    app.querySelector('#comecar-jogo').focus({ preventScroll: true });
+  });
 }
 // ================= MINIJOGOS =================
 let timers = [], quadro = null, limpar = [];

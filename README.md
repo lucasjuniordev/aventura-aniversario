@@ -47,6 +47,11 @@ Tocar em qualquer coisa do mapa (morador, cantinho, bicho ou nota) faz ela andar
 - Barquinho: 3 raias, desviar das pedras até a ilha (3 batidas e volta).
 - Revanche: na aba Por jogo do ranking, "Jogar de novo" para qualquer jogo já vencido; conta recorde e não mexe na história nem nos prêmios.
 
+## Como jogar e mensagens do mapa (01/12)
+
+- Antes de cada jogo (capítulos, cantinhos, desafios das meninas, revanche e salas do castelo) aparece um cartão "Como jogar" com as regras e o botão **▶ Começar**. O relógio, o ranking por tempo e tudo o que se mexe só começam depois desse toque. As regras ficam em `COMO`, no `index.html`.
+- Mensagens do mapa ficam mais tempo: balões dos moradores e avisos duram conforme o tamanho do texto (4 a 10 s); no computador o canal fica ~25 s, e o 💬 mostra as últimas 8 paradas, sem sumir.
+
 ## Jogar de novo
 
 No final e no diário há três caminhos, cada um explicado na tela e com confirmação:

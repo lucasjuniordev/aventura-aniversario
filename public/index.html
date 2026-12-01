@@ -1202,7 +1202,7 @@ const VERSOS = [
   { ref: '1 Coríntios 13:13', ini: 'Assim, permanecem agora estes três: a fé, a esperança e o amor.', fim: 'O maior deles, porém, é o amor.' },
 ];
 const INTRUSAS = ['orgulho', 'pressa', 'sempre', 'inveja', 'esquece', 'reclama', 'cansa', 'talvez', 'dinheiro'];
-// Diego e Fran: piadinhas (8 sorteadas a cada jogo, com 3 vidas)
+// Diego e Fran: piadinhas (8 sorteadas a cada jogo, com 5 vidas)
 const PIADAS = [
   { p: 'Qual é o contrário de volátil?', o: ['Vem cá, sobrinho!', 'Sólido, primo!', 'Sei lá, vovó!'], c: 0 },
   { p: 'O que o pato disse para a pata?', o: ['Vem quá!', 'Bom dia!', 'Cadê o pão?'], c: 0 },
@@ -3001,20 +3001,21 @@ const JOGOS = {
     try { localStorage.setItem('aventura-piadas', JSON.stringify([...vistas, ...escolha.map(q => q.p)])); } catch {}
     JOGOS.baloes(fim, 0, escolha);
   },
-  baloes(fim, k, lista, risadas = 0, vidas = 3) {
-    const q = lista[k]; let acabou = false, ult = 0;
+  baloes(fim, k, lista, risadas = 0, vidas = 5) {
+    const q = lista[k]; let acabou = false, ult = 0, protegido = 0;  // depois de perder uma vida, 2,5s sem perder outra
     const vel = 1 + k * .14;   // cada piada sobe mais rápido
-    const vidasTxt = () => '❤️'.repeat(vidas) + '🤍'.repeat(3 - vidas);
-    const perderVida = txt => { vidas--; app.querySelector('#vidas').textContent = vidasTxt(); erroSom(); msg.textContent = txt;
+    const vidasTxt = () => '❤️'.repeat(vidas) + '🤍'.repeat(5 - vidas);
+    const perderVida = txt => { const agora = performance.now(); if (agora < protegido) { msg.textContent = 'Ufa, essa passou! 😅'; return; } protegido = agora + 2500; vidas--; app.querySelector('#vidas').textContent = vidasTxt(); erroSom(); msg.textContent = txt;
       if (vidas <= 0) { acabou = true; pararJogo(); msg.innerHTML = 'Acabaram as vidas! O Diego quer contar tudo de novo 😂<br><button class="primary" id="denovo">Ouvir de novo</button>'; app.querySelector('#denovo').onclick = () => JOGOS.piadas(fim); } };
     view(`<p class="kicker">Piada ${k + 1} de ${lista.length} · <span id="vidas">${vidasTxt()}</span></p><h2>${esc(q.p)}</h2>
       <div class="ceu-baloes" aria-label="Balões com as respostas"></div>
-      <p class="note" id="msg" role="status">Estoure o balão certo antes que ele voe! Errar ou deixar fugir custa uma vida.</p>`, topoJogo());
+      <p class="note" id="msg" role="status">Estoure o balão certo antes que ele voe! Errar ou deixar fugir custa uma vida (uma de cada vez).</p>`, topoJogo());
     const ceu = app.querySelector('.ceu-baloes'), msg = app.querySelector('#msg'), H = ceu.clientHeight || 280;
     const CORES = embaralhar(['#ff6b8b', '#6bc5ff', '#ffd36b', '#8ff0b4', '#c77dff']);
     const faixas = embaralhar([18, 50, 82]);
     const bs = embaralhar(q.o.map((t, j) => ({ t, j }))).map((o, i) => ({ ...o, x: faixas[i] + (Math.random() * 6 - 3), y: H * .55 + i * 60 + Math.random() * 40, v: (38 + Math.random() * 22) * vel, fs: Math.random() * 6 }));
     bs.forEach((b, i) => {
+      b.v0 = b.v;  // a resposta certa que fugiu volta na velocidade do começo
       b.el = document.createElement('button'); b.el.className = 'balao-r'; b.el.style.setProperty('--c', CORES[i]); b.el.style.left = `${b.x}%`;
       b.el.innerHTML = `<span>${esc(b.t)}</span>`; ceu.append(b.el);
       b.el.onclick = () => {
@@ -3028,7 +3029,7 @@ const JOGOS = {
       bs.forEach(b => {
         if (b.fora || (acabou && b.j === q.c)) return;
         b.y -= b.v * dt;
-        if (b.y < -110) { if (b.j === q.c && !acabou) perderVida('A resposta certa fugiu! -1 vida'); if (acabou) return; b.y = H + 10 + Math.random() * 40; b.v = Math.min(110, b.v + 8); b.x = Math.min(84, Math.max(16, b.x + (Math.random() * 16 - 8))); b.el.style.left = `${b.x}%`; }
+        if (b.y < -110) { if (b.j === q.c && !acabou) perderVida('A resposta certa fugiu! -1 vida'); if (acabou) return; b.y = H + 10 + Math.random() * 40; b.v = b.j === q.c ? b.v0 : Math.min(110, b.v + 8); b.x = Math.min(84, Math.max(16, b.x + (Math.random() * 16 - 8))); b.el.style.left = `${b.x}%`; }
         b.el.style.transform = `translate(calc(-50% + ${Math.sin(t / 650 + b.fs) * 8}px), ${b.y}px)`;
       });
       quadro = requestAnimationFrame(loop);

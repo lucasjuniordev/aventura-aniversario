@@ -37,7 +37,7 @@ Tocar em qualquer coisa do mapa (morador, cantinho, bicho ou nota) faz ela andar
 ## Jogos mais difíceis (30/11 à noite)
 
 - Grafite (Randerson): 3 muros por jogo (o primeiro é sempre o ROS), a lata acaba mais rápido e, no celular, enche sacudindo o aparelho (acelerômetro; no iPhone pede permissão no primeiro toque; sem sensor aparece o botão).
-- Piadas (Diego e Fran): 8 piadas por jogo, 3 vidas; errar o balão ou deixar a resposta certa fugir custa uma vida, e cada piada sobe mais rápido. Banco com 46 piadas.
+- Piadas (Diego e Fran): 8 piadas por jogo, 5 vidas; errar o balão ou deixar a resposta certa fugir custa uma vida (nunca duas seguidas: depois de perder uma, 2,5 s de proteção, e a resposta certa que fugiu volta mais devagar), e cada piada sobe mais rápido. Banco com 46 piadas.
 - Forca (Rangel e Ciane): só palavras de 7 letras ou mais, 4 flores e 45 segundos por palavra.
 - Theo (Rad): mais rápido, até 3 ao mesmo tempo, e a Bel e o "primo" (Theo de roupa colorida) tiram ponto.
 - Show do Cayo: dura pelo menos metade da música (pergunta a duração ao YouTube; reserva em `SHOW[].dur`), com uma nota a cada 2 batidas e algumas no contratempo depois da metade.

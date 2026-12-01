@@ -1037,6 +1037,21 @@
   .premios-lista li small { color:#7a5a2a; font:600 13px 'Alegreya Sans', sans-serif; }
   .premios-wpp { display:inline-block; text-decoration:none; margin-bottom:10px; }
   .premios-t { margin-top:18px; }
+  .abas { display:flex; gap:6px; margin:12px 0 8px; padding:4px; border-radius:14px; background:#0001; }
+  .abas button { flex:1; min-height:44px; border:0; border-radius:10px; background:transparent; font:700 15px 'Alegreya Sans', sans-serif; color:var(--ink); cursor:pointer; }
+  .abas button[aria-selected="true"] { background:#fffaf0; box-shadow:0 1px 0 var(--gold3), 0 2px 6px #0002; }
+  .rank-jogo { width:100%; min-height:46px; padding:8px 12px; border-radius:12px; border:2px solid var(--gold3); background:#fffaf0; font:600 16px 'Alegreya Sans', sans-serif; color:var(--ink); }
+  .rank-jogo[hidden] { display:none; }
+  .rank-d { margin-top:8px; }
+  .rank { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px; }
+  .rank li { display:grid; grid-template-columns:36px 1fr auto; align-items:center; gap:8px; min-height:46px; padding:6px 12px; border-radius:12px; background:#fffaf0; border:1px solid #0001; }
+  .rank li.eu { border:2px solid var(--gold); background:#fff3d6; }
+  .rank .pos { font:700 18px 'Alegreya Sans', sans-serif; text-align:center; }
+  .rank b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:17px; text-align:left; }
+  .rank .val { font:700 16px 'Alegreya Sans', sans-serif; font-variant-numeric:tabular-nums; color:#7a4b12; }
+  .rank-off { color:#8a5a00; }
+  .link { border:0; background:none; padding:4px 2px; min-height:32px; font:inherit; font-weight:700; color:#8a3a2a; text-decoration:underline; cursor:pointer; }
+  .final-rank { margin:18px 0 4px; text-align:center; } .final-rank p { margin:0 0 10px; }
 </style>
 </head>
 <body>
@@ -1046,7 +1061,7 @@
 <div class="controles"><div class="stick" id="stick" aria-hidden="true"><i></i></div><button class="acao" id="acao" hidden></button></div>
 <p class="missao" id="missao" role="status" hidden></p>
 <div class="bussola" id="bussola" hidden aria-hidden="true"><i></i><span>!</span></div>
-<div class="lado" id="lado"><button id="bt-diario" aria-label="Diário: conquistas e canções da família">📖</button><button id="bt-canal" aria-label="Canal do reino">💬<b id="nao-lidas" hidden></b></button><button id="bt-mapa" aria-label="Mapa do reino">🗺️</button><button id="emo-bt" aria-label="Mandar um coração (tecla H)">❤️</button><div class="minimapa" id="minimapa" role="img" aria-label="Mapa da vila" hidden></div></div>
+<div class="lado" id="lado"><button id="bt-diario" aria-label="Diário: conquistas e canções da família">📖</button><button id="bt-canal" aria-label="Canal do reino">💬<b id="nao-lidas" hidden></b></button><button id="bt-mapa" aria-label="Mapa do reino">🗺️</button><button id="bt-rank" aria-label="Ranking">🏆</button><button id="emo-bt" aria-label="Mandar um coração (tecla H)">❤️</button><div class="minimapa" id="minimapa" role="img" aria-label="Mapa da vila" hidden></div></div>
 <div class="yt" id="yt" hidden></div>
 <div class="canal" id="canal" aria-live="polite" aria-label="Canal do reino"></div>
 <p class="aviso" id="aviso" role="status" hidden></p>
@@ -1796,6 +1811,7 @@ function balaoNpc(el, frase) {
 const bussolaEl = document.getElementById('bussola');
 mini.onclick = () => { mini.hidden = true; };
 document.getElementById('bt-mapa').onclick = () => { if (!pausado()) mapaJornada(); };
+document.getElementById('bt-rank').onclick = () => { if (!pausado()) ranking(); };
 document.getElementById('bt-canal').onclick = () => { const b = document.getElementById('nao-lidas'); b.hidden = true; b.textContent = ''; if (matchMedia('(hover:hover) and (pointer:fine)').matches) return; document.body.classList.toggle('canal-aberto'); };
 function bussolaEMapa() {
   const a = alvoMissao();
@@ -1949,8 +1965,9 @@ function mochila() {
 function abrirLugar(l) {
   if (pausado()) return;
   if (l.tipo) {
-    cenaAtual = l.cena;
+    cenaAtual = l.cena; const t0 = Date.now();
     return JOGOS.cantinho(l, premio => {
+      if (l.tipo !== 'trailer') { const ms = Date.now() - t0; if (recorde('lugar-' + l.id, ms)) aviso(`🏆 Recorde no ${l.nome}: ${fmtT(ms)}`); }
       if (premio) { extra.lembrancas ||= []; if (!extra.lembrancas.some(p => p[1] === premio[1])) extra.lembrancas.push(premio); guardarPremio(premio, l.nome); }
       mundoEl.querySelector(`.lugar[data-l="${LUGARES.indexOf(l)}"]`)?.classList.add('visto');
       if (!extra.cantinhos.includes(l.id)) { extra.cantinhos.push(l.id); ganharXp(15); if (LUGARES.every(x => extra.cantinhos.includes(x.id))) conquistar('curiosa'); }
@@ -2197,13 +2214,13 @@ const lerJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? 
 const gravarJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 let quem = lerJSON(QUEM, null);  // 'ela' | 'visita' | null
 const ehEla = () => quem === 'ela';
+const sha = async txt => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)))].map(b => b.toString(16).padStart(2, '0')).join('');
 async function confereResposta(txt) {
   const emos = txt.match(/\p{Extended_Pictographic}/gu) || [];
   const palavras = txt.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().match(/[a-z]+/g) || [];
   const tokens = new Set([...emos, ...palavras.flatMap(w => [w, w.replace(/s$/, ''), w.replace(/z?inh[oa]s?$/, 'a')])]);
   for (const t of tokens) {
-    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('aventura-ray:' + t)))].map(b => b.toString(16).padStart(2, '0')).join('');
-    if (SENHA.includes(h)) return true;
+    if (SENHA.includes(await sha('aventura-ray:' + t))) return t;
   }
   return false;
 }
@@ -2215,19 +2232,134 @@ function ligarLogin(raiz, ok) {
   const tentar = async () => {
     if (!inp.value.trim()) { msg.textContent = 'Escreva a resposta primeiro.'; inp.focus(); return; }
     bt.disabled = true;
-    if (await confereResposta(inp.value)) { quem = 'ela'; gravarJSON(QUEM, quem); plim(); ok(); }
+    const t = await confereResposta(inp.value);
+    if (t) { quem = 'ela'; gravarJSON(QUEM, quem); gravarJSON(COROA_K, await sha('aventura-coroa:' + t)); definirNome(ELA); plim(); ok(); }
     else { bt.disabled = false; erroSom(); msg.textContent = 'Não é esse. Confira o emoji do lado do nome dele no seu WhatsApp e tente de novo.'; inp.select(); }
   };
   bt.onclick = tentar; inp.onkeydown = e => { if (e.key === 'Enter') tentar(); };
 }
 function login(seguir) {
   cenaAtual = 'quarto';
-  view(`<p class="kicker">Antes de começar</p><h2>Quem está aí?</h2><p>Se você é a aniversariante, responda para liberar os seus presentes no final.</p>
-    ${formLogin()}<div class="actions"><button class="vale-bt" id="entrar">Entrar</button><button class="ghost" id="visita">Só quero conhecer o jogo</button></div>`,
-    `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`);
-  const visita = () => { quem = 'visita'; gravarJSON(QUEM, quem); fecharPainel(); seguir(); };
-  ligarLogin(app, () => { fecharPainel(); seguir(); });
-  app.querySelector('#visita').onclick = visita; aoFechar = visita;
+  const crest = `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`;
+  view(`<p class="kicker">Antes de começar</p><h2>Quem está jogando?</h2><p>É o nome que aparece no ranking do reino.</p>
+    <label class="login-l" for="nome">Seu nome</label>
+    <input id="nome" class="login-i" type="text" maxlength="18" autocomplete="nickname" enterkeyhint="go" placeholder="Como você quer aparecer" value="${esc(nome || '')}">
+    <p class="note nome-msg" role="alert"></p>
+    <div class="actions"><button class="primary" id="ir">Começar</button><button class="ghost" id="souela">Sou a ${ELA}, a aniversariante</button></div>`, crest);
+  const inp = app.querySelector('#nome'), msg = app.querySelector('.nome-msg');
+  const ir = () => {
+    const n = limpaNome(inp.value);
+    if (n.length < 2) { msg.textContent = 'Escreva o seu nome (pelo menos 2 letras).'; inp.focus(); return; }
+    if (ehNomeDela(n)) { msg.textContent = `Esse nome é da aniversariante. Se for você, ${ELA}, toque em “Sou a ${ELA}”.`; return; }
+    quem = 'visita'; gravarJSON(QUEM, quem); definirNome(n); fecharPainel(); seguir();
+  };
+  app.querySelector('#ir').onclick = ir; inp.onkeydown = e => { if (e.key === 'Enter') ir(); };
+  app.querySelector('#souela').onclick = () => {
+    view(`<p class="kicker">Antes de começar</p><h2>Oi, aniversariante!</h2><p>Responda para liberar os seus presentes no final.</p>
+      ${formLogin()}<div class="actions"><button class="vale-bt" id="entrar">Entrar</button><button class="ghost" id="voltar">Voltar</button></div>`, crest);
+    ligarLogin(app, () => { fecharPainel(); seguir(); });
+    app.querySelector('#voltar').onclick = () => login(seguir); aoFechar = () => login(seguir);
+    app.querySelector('#resp').focus();
+  };
+  aoFechar = () => login(seguir);
+  inp.focus({ preventScroll: true });
+}
+// ---- ranking: cada um se identifica pelo nome; os recordes ficam no aparelho e vão para o placar do servidor (/api) assim que der ----
+const NOME_K = 'aventura-nome-v5', ID_K = 'aventura-id-v5', REC_K = 'aventura-recordes-v5', COROA_K = 'aventura-coroa-v5';
+let nome = lerJSON(NOME_K, null);
+const meuId = (() => { let i = lerJSON(ID_K, null); if (!i) { i = crypto.randomUUID?.() || (Math.random().toString(36).slice(2) + Date.now().toString(36)); gravarJSON(ID_K, i); } return i; })();
+const limpaNome = t => t.replace(/[<>&"]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
+const ehNomeDela = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().startsWith('vitoria');
+function definirNome(n) {
+  nome = n; gravarJSON(NOME_K, n);
+  const r = lerJSON(REC_K, {}); Object.values(r).forEach(v => { v.env = false; }); gravarJSON(REC_K, r); enviarRecordes();
+}
+const RANK_PONTOS = new Set(['guitarra']);   // no show do Cayo vale a pontuação; nos outros, o tempo
+const jogosRank = () => [...CAPITULOS.map((c, i) => ({ id: c.jogo, nome: c.titulo, de: NPCS[i].nome })),
+  ...LUGARES.filter(l => l.tipo && l.tipo !== 'trailer').map(l => ({ id: 'lugar-' + l.id, nome: l.nome, de: 'cantinho' }))];
+const fmtT = ms => { const s = Math.round(ms / 1000); if (ms < 60000) return `${(ms / 1000).toFixed(1).replace('.', ',')}s`;
+  const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, ss = s % 60; return h ? `${h}h ${String(m).padStart(2, '0')}min` : `${m}min ${String(ss).padStart(2, '0')}s`; };
+let placarJogo = null;   // o jogo pode deixar aqui a pontuação antes de chamar fim()
+function recorde(jogo, ms, pontos) {
+  const r = lerJSON(REC_K, {}), v = r[jogo] || {}; let melhorou = false;
+  if (ms != null && (v.ms == null || ms < v.ms)) { v.ms = Math.round(ms); melhorou = true; }
+  if (pontos != null && (v.pontos == null || pontos > v.pontos)) { v.pontos = Math.round(pontos); melhorou = true; }
+  if (melhorou) { v.env = false; r[jogo] = v; gravarJSON(REC_K, r); clearTimeout(recorde.t); recorde.t = setTimeout(enviarRecordes, 2500); }
+  return melhorou;
+}
+let enviando = false;
+async function enviarRecordes() {
+  if (enviando || !nome) return;
+  const pend = Object.entries(lerJSON(REC_K, {})).filter(([, v]) => !v.env); if (!pend.length) return;
+  enviando = true;
+  try {
+    const res = await fetch('/api/placar', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id: meuId, nome, coroa: lerJSON(COROA_K, null), recordes: pend.map(([jogo, v]) => ({ jogo, ms: v.ms ?? null, pontos: v.pontos ?? null })) }) });
+    if (res.ok) { const r = lerJSON(REC_K, {}); pend.forEach(([j, v]) => { if (r[j] && r[j].ms === v.ms && r[j].pontos === v.pontos) r[j].env = true; }); gravarJSON(REC_K, r); }
+  } catch {}
+  enviando = false;
+}
+// tempo de jogo: só conta com a aventura aberta na tela (pausa se ela sai do navegador)
+setInterval(() => { if (typeof extra === 'undefined' || !extra || cap < 0 || extra.fim || document.visibilityState !== 'visible' || !nome) return;
+  extra.tempo = (extra.tempo || 0) + 1000; if (extra.tempo % 15000 === 0) salvar(); }, 1000);
+function rankLocal() {
+  const r = lerJSON(REC_K, {}), eu = (v, k) => v?.[k] != null ? [{ id: meuId, nome, coroa: ehEla(), [k]: v[k] }] : [];
+  const jogos = {}; jogosRank().forEach(j => { jogos[j.id] = eu(r[j.id], RANK_PONTOS.has(j.id) ? 'pontos' : 'ms'); });
+  return { pontos: eu(r.geral, 'pontos'), tempo: eu(r.geral, 'ms'), jogos };
+}
+let rankCache = null;
+async function buscarRanking() {
+  if (rankCache && Date.now() - rankCache.t < 15000) return rankCache.d;
+  try {
+    const c = new AbortController(), to = setTimeout(() => c.abort(), 5000);
+    const res = await fetch('/api/ranking', { signal: c.signal, cache: 'no-store' }); clearTimeout(to);
+    if (!res.ok || !(res.headers.get('content-type') || '').includes('json')) throw 0;
+    const d = await res.json(); rankCache = { t: Date.now(), d }; return d;
+  } catch { return null; }
+}
+function ranking(aba = 'pontos', jogo) {
+  cenaAtual = null; enviarRecordes();
+  const jogos = jogosRank(); jogo ||= jogos[0].id;
+  view(`<p class="kicker">Placar do reino</p><h2>Ranking</h2>
+    <div class="abas" role="tablist">${[['pontos', 'Pontos'], ['tempo', 'Aventura'], ['jogo', 'Por jogo']].map(([k, t]) => `<button role="tab" data-aba="${k}">${t}</button>`).join('')}</div>
+    <select class="rank-jogo" aria-label="Escolha o jogo">${jogos.map(j => `<option value="${j.id}">${esc(j.nome)} · ${esc(j.de)}</option>`).join('')}</select>
+    <p class="note rank-d"></p><div class="rank-lista" aria-live="polite"></div>
+    <p class="note rank-eu">Você aparece como <b>${esc(nome || '')}${ehEla() ? ' 👑' : ''}</b>. ${ehEla() ? '' : '<button class="link" id="trocar-nome">Trocar nome</button>'}</p>
+    <button class="primary" id="voltar">Voltar ao mapa</button>`, topoLivre('🏆'));
+  const sel = app.querySelector('.rank-jogo'), lista = app.querySelector('.rank-lista'), desc = app.querySelector('.rank-d');
+  sel.value = jogo;
+  const desenhar = async () => {
+    app.querySelectorAll('.abas button').forEach(b => b.setAttribute('aria-selected', b.dataset.aba === aba));
+    sel.hidden = aba !== 'jogo'; jogo = sel.value;
+    const porPontos = aba === 'pontos' || (aba === 'jogo' && RANK_PONTOS.has(jogo));
+    desc.textContent = aba === 'pontos' ? 'Quem juntou mais XP: capítulos, conquistas, missões e cantinhos.' : aba === 'tempo' ? 'Quem terminou a aventura mais rápido (conta só o tempo com o jogo aberto).' : porPontos ? 'Maior pontuação no show.' : 'Menor tempo para vencer.';
+    if (!lista.innerHTML) lista.innerHTML = '<p class="note">Carregando o placar…</p>';
+    const d = await buscarRanking(), dados = d || rankLocal();
+    if (!app.contains(lista)) return;
+    let itens = (aba === 'pontos' ? dados.pontos : aba === 'tempo' ? dados.tempo : dados.jogos?.[jogo]) || [];
+    const k = porPontos ? 'pontos' : 'ms', meu = lerJSON(REC_K, {})[aba === 'jogo' ? jogo : 'geral']?.[k];
+    const fora = meu != null && !itens.some(x => x.id === meuId);
+    lista.innerHTML = (itens.length || fora ? `<ol class="rank">${itens.map((x, i) => `<li class="${x.id === meuId ? 'eu' : ''}"><span class="pos">${['🥇', '🥈', '🥉'][i] || i + 1}</span><b>${esc(x.nome)}${x.coroa ? ' 👑' : ''}</b><span class="val">${porPontos ? `${x.pontos}${aba === 'pontos' ? ' XP' : ' pts'}` : fmtT(x.ms)}</span></li>`).join('')}
+      ${fora ? `<li class="eu"><span class="pos">…</span><b>${esc(nome)}</b><span class="val">${porPontos ? meu : fmtT(meu)}</span></li>` : ''}</ol>`
+      : `<p class="note">${aba === 'tempo' ? 'Ninguém terminou a aventura ainda.' : 'Ninguém ainda. Seja o primeiro!'}</p>`)
+      + (d ? '' : '<p class="note rank-off">O placar com todo mundo não respondeu agora: mostrando só os seus recordes.</p>');
+  };
+  app.querySelectorAll('.abas button').forEach(b => b.onclick = () => { aba = b.dataset.aba; desenhar(); });
+  sel.onchange = desenhar;
+  app.querySelector('#trocar-nome')?.addEventListener('click', () => pedirNome(() => ranking(aba, sel.value)));
+  on('#voltar', fecharPainel);
+  desenhar();
+}
+function pedirNome(seguir) {
+  view(`<p class="kicker">Ranking</p><h2>Trocar nome</h2><label class="login-l" for="nome">Seu nome</label>
+    <input id="nome" class="login-i" type="text" maxlength="18" autocomplete="nickname" enterkeyhint="go" value="${esc(nome || '')}">
+    <p class="note nome-msg" role="alert"></p><div class="actions"><button class="primary" id="ir">Salvar</button></div>`, topoLivre('🏆'));
+  const inp = app.querySelector('#nome'), msg = app.querySelector('.nome-msg');
+  const ir = () => { const n = limpaNome(inp.value);
+    if (n.length < 2) { msg.textContent = 'Escreva o seu nome (pelo menos 2 letras).'; return; }
+    if (ehNomeDela(n)) { msg.textContent = 'Esse nome é da aniversariante.'; return; }
+    definirNome(n); rankCache = null; seguir(); };
+  app.querySelector('#ir').onclick = ir; inp.onkeydown = e => { if (e.key === 'Enter') ir(); }; aoFechar = seguir; inp.select();
 }
 // vales do final: só a aniversariante resgata, uma vez cada; o resgate abre uma mensagem pronta no WhatsApp do Junior
 const agora = () => { const d = new Date(); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')} às ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
@@ -2276,6 +2408,8 @@ function linkPremios() {
 addEventListener('contextmenu', e => { if (!e.target.closest('input, textarea, a')) e.preventDefault(); });
 function start() {
   if (!quem) return login(start);
+  if (!nome) { if (ehEla()) definirNome(ELA); else return login(start); }
+  enviarRecordes();
   const s = carregar();
   extra = { ...novoExtra(), ...(s?.extra || {}) };
   hud(); desenharMundo(); desenharNotas();
@@ -2301,7 +2435,9 @@ async function falarCom(i) {
   const k = await falar(i, c.fala, [['Aceitar o desafio', 'primary'], ['Agora não', 'ghost']]);
   if (k !== 0) return;
   await faixaCapitulo(cap);
-  cenaAtual = c.cena; JOGOS[c.jogo](capituloCompleto);
+  cenaAtual = c.cena; placarJogo = null; const t0 = Date.now();
+  JOGOS[c.jogo](() => { const ms = Date.now() - t0, pts = placarJogo; placarJogo = null;
+    const novo = RANK_PONTOS.has(c.jogo) ? recorde(c.jogo, null, pts) : recorde(c.jogo, ms); capituloCompleto(RANK_PONTOS.has(c.jogo) ? null : ms, pts, novo); });
 }
 function faixaCapitulo(i) {
   return new Promise(res => {
@@ -2311,12 +2447,12 @@ function faixaCapitulo(i) {
     document.body.append(f); setTimeout(() => { f.remove(); res(); }, 1500);
   });
 }
-function capituloCompleto() {
+function capituloCompleto(ms, pts, novo) {
   const i = cap, antes = lvl();
-  cap++; xp += 100; salvar(); fanfarra(); confete();
+  cap++; xp += 100; salvar(); fanfarra(); confete(); recorde('geral', null, xp);
   const ultimo = cap >= CAPITULOS.length;
   view(`<p class="kicker">Pedaço ${i + 1} de ${CAPITULOS.length} encontrado!</p><div class="reward"><span class="reward-emo">${icoJogo(i)}</span></div>
-    <p class="pedaco">“${CARTA[i]}”</p><div><span class="xp">+100 XP</span>${lvl() > antes ? `<span class="xp">${ICO.subir} Nível ${lvl()}!</span>` : ''}</div>
+    <p class="pedaco">“${CARTA[i]}”</p><div><span class="xp">+100 XP</span>${lvl() > antes ? `<span class="xp">${ICO.subir} Nível ${lvl()}!</span>` : ''}${ms != null ? `<span class="xp">⏱ ${fmtT(ms)}${novo ? ' · recorde!' : ''}</span>` : pts != null ? `<span class="xp">🎸 ${pts} pts${novo ? ' · recorde!' : ''}</span>` : ''}</div>
     <button class="primary">${ultimo ? 'A carta está completa! Ir ao castelo' : 'Guardar na mochila'}</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`, true);
   canal(`📜 <b>${esc(NPCS[i].nome)}</b> entregou o pedaço ${i + 1} da carta para <b>${ELA}</b>!`, 'sis');
   const voltar = () => { fecharPainel(); voar(i); aviso(ultimo ? 'O caminho para o castelo se abriu! ✨' : NPCS[cap].fase === fase ? `Agora fale com ${com(NPCS[cap])}!` : `✨ O caminho para ${FASES[fase + 1].nome} se abriu!`);
@@ -2350,7 +2486,7 @@ let timers = [], quadro = null, limpar = [];
 function pararJogo() { timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = []; cancelAnimationFrame(quadro); limpar.forEach(f => f()); limpar = []; }
 const ICO_EXTRA = { '🎼': 'nota', '🏰': 'castelo', '🍰': 'bolo', '🌸': 'petalas', '💜': 'memoria', '🪜': 'escada', '🖼️': 'quadro', '💃': 'danca', '👑': 'coroa' };
 const topoLivre = ic => `<div class="crest"><span style="font-size:46px;line-height:1">${ICO_EXTRA[ic] ? `<img class="ico-img" src="img/icones/extra-${ICO_EXTRA[ic]}.webp" alt="${ic}" draggable="false">` : ic}</span></div>`;
-const ganharXp = n => { const antes = lvl(); xp += n; salvar(); hud(true); return lvl() > antes; };
+const ganharXp = n => { const antes = lvl(); xp += n; salvar(); hud(true); recorde('geral', null, xp); return lvl() > antes; };
 const depois = (ms, fn) => timers.push(setTimeout(fn, ms));
 const erroSom = () => { const a = som(); if (a) { tom(DO(-2), a.currentTime, .09, 'square', .06); tom(DO(-7), a.currentTime + .1, .2, 'square', .06); } };
 const topoJogo = () => cap < CAPITULOS.length ? iconeCap(cap) : topoLivre('🏰');
@@ -2579,7 +2715,7 @@ const JOGOS = {
     addEventListener('keydown', tecla); limpar.push(() => removeEventListener('keydown', tecla));
     const encerrar = falhou => {
       acabou = true; const pct = Math.round(acertos / notas.length * 100);
-      if (!falhou && pct >= 55) { fanfarra(); confete(); return fim(); }
+      if (!falhou && pct >= 55) { fanfarra(); confete(); placarJogo = pontos; return fim(); }
       view(`<p class="kicker">Fim do show</p><h2>${falhou ? 'O público pediu bis! 🎸' : `Quase! ${pct}% 🎸`}</h2><p>Pontos: <b>${pontos}</b> · maior combo: <b>${maior}</b>. ${falhou ? 'A animação do público acabou antes da música.' : 'Precisa acertar 55% das notas.'} O Cayo pediu mais uma!</p>
         <button class="primary" id="denovo">${ICO.play} Tocar de novo</button>`, topoJogo());
       app.querySelector('#denovo').onclick = () => JOGOS.guitarra(fim);
@@ -3256,6 +3392,7 @@ function final() {
         <p class="despedida">${FINAL.despedida}</p>
         <div class="epilogo"><h3>Epílogo</h3><p>${FINAL.epilogo}</p></div>
         <div class="creditos"><h3>Os moradores desta aventura</h3><ul class="elenco">${CREDITOS.map(([a, b, im], k) => `<li style="animation-delay:${k * .12}s"><span class="fotos">${im.split(',').map(x => `<img src="img/${x}.webp" alt="">`).join('')}</span><b>${esc(b)}</b><small>${esc(a)}</small></li>`).join('')}</ul><p class="creditos-fim">nada acontece por acaso</p></div>
+        <div class="final-rank"><p>${extra.fim ? '' : `Você terminou em <b>${fmtT(extra.tempo || 0)}</b> com <b>${xp} XP</b>.`}</p><button class="vale-bt" id="ver-rank">🏆 Ver o ranking</button></div>
         <div class="actions"><button class="primary" id="vila-de-novo">Passear pelo reino</button><button class="ghost" id="recomecar">Jogar a aventura de novo</button></div>
       </div>
       ${reduz ? '' : Array.from({ length: 16 }, () => `<i class="coracao" style="left:${Math.random() * 100}%;animation-delay:${Math.random() * 6}s;animation-duration:${5 + Math.random() * 4}s">${Math.random() < .5 ? '❤️' : '💛'}</i>`).join('')}`;
@@ -3263,7 +3400,9 @@ function final() {
     fanfarra(); confete(); setTimeout(confete, 2200); pararMusica();
     const ouvir = f.querySelector('#ouvir'); ouvir.onclick = () => { pararMusica(); tocarMusica('final', true); ouvir.textContent = '🎵 Tocando “A Bênção”'; };
     setTimeout(() => { if (!mudo) ouvir.click(); }, 1800);  // ainda dentro do toque que abriu o final, para o celular deixar tocar
+    if (!extra.fim) recorde('geral', extra.tempo || null, xp);
     extra.fim = true; salvar(); ligarVales(f.querySelector('.vales-box'));
+    f.querySelector('#ver-rank').onclick = () => { f.hidden = true; chamarEscudeiro(); ranking('tempo'); };
     f.querySelector('#vila-de-novo').onclick = () => { f.hidden = true; chamarEscudeiro(); canal(`💞 <b>${ELE}</b> agora passeia pelo reino com <b>${ELA}</b>!`, 'conq'); };
     f.querySelector('#recomecar').onclick = () => { try { localStorage.removeItem(CHAVE); } catch {} for (let k = BICHOS.length - 1; k >= 0; k--) if (BICHOS[k].segue) BICHOS.splice(k, 1); f.hidden = true; cap = -1; xp = 0; extra = novoExtra(); fase = 0; Object.assign(heroi, FASES[0].inicio); desenharFase(); start(); };
     f.querySelector('#vila-de-novo').focus({ preventScroll: true });

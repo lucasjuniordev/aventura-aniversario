@@ -34,6 +34,14 @@ O que ela ganha nos cantinhos (raspadinha, barraca, barco, etc.) fica guardado e
 
 Tocar em qualquer coisa do mapa (morador, cantinho, bicho ou nota) faz ela andar até lá e interagir.
 
+## Ranking
+
+No começo cada pessoa diz o nome (a aniversariante entra pela pergunta secreta e aparece como Vitória 👑; ninguém mais pode usar o nome dela). O jogo marca o tempo de cada minijogo e cantinho (no show do Cayo vale a pontuação), o XP total e o tempo da aventura inteira (só com o jogo aberto na tela). O botão 🏆 abre o ranking: Pontos, Aventura (tempo) e Por jogo.
+
+Os recordes ficam no aparelho (`aventura-recordes-v5`) e vão para `POST /api/placar`; o placar vem de `GET /api/ranking`. O servidor está em `src/worker.js` com um banco D1 (`schema.sql`). Enquanto o banco não estiver ligado no `wrangler.jsonc`, o ranking mostra só os recordes do próprio aparelho, e tudo o que ficou guardado sobe sozinho quando o placar começar a responder.
+
+Para ligar: criar o D1 `aventura-ranking`, rodar `schema.sql` nele e acrescentar ao `wrangler.jsonc`: `"main": "src/worker.js"`, `"binding": "ASSETS"` dentro de `assets` e `"d1_databases": [{ "binding": "DB", "database_name": "aventura-ranking", "database_id": "<id>" }]`.
+
 ## Rodar e publicar
 
 Abrir `public/index.html` no navegador, ou `npx wrangler dev`. Cloudflare Workers só com assets estáticos; o Workers Builds publica cada push na `main`. O site fica fora das buscas (`noindex` e `X-Robots-Tag`).

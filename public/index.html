@@ -1141,7 +1141,7 @@ const CAPITULOS = [
   { emo: '🌷', cena: 'jardim', jogo: 'forca', titulo: 'As Palavras do Jardim',
     fala: `Oi, ${ELA}! 🌷 Ciane: o Rangel plantou umas palavras escondidas no jardim. Rangel: e a Ciane escondeu o regador de novo 😅. Descubra as letras antes que as flores murchem, e o pedaço da carta é seu!` },
   { emo: '⚽', cena: 'futebol', jogo: 'penaltis', titulo: 'Os Pênaltis do Henrique',
-    fala: `Tia! Aqui é o Henrique, camisa 10 do Palmeiras 💚. Eu sei, eu sei: a senhora e a minha mãe são Flamengo... mas hoje é seu dia, então eu deixo 😅. Faz 3 gols em 5 chutes que o pedaço da carta é seu! ⚽` },
+    fala: `Tia! Aqui é o Henrique, camisa 10 do Palmeiras 💚. Eu sei, eu sei: a senhora e a minha mãe são Flamengo... mas hoje é seu dia, então eu deixo 😅. Faz 3 gols em 7 chutes que o pedaço da carta é seu! ⚽` },
   { emo: '⏳', cena: 'torre', jogo: 'quebracabeca', titulo: 'O Quadro do Vale do Tempo',
     fala: `Tia! Aqui no Vale do Tempo eu achei um quadro seu com o tio. Só que o tempo passou por ele e embaralhou tudo! ⏳ Monta de novo pra mim? 🖼️` },
   { emo: '😂', cena: 'portao', jogo: 'piadas', titulo: 'A Dupla da Risada',
@@ -2812,12 +2812,12 @@ const JOGOS = {
       if (tempo <= 0) { acabou = true; pararJogo(); msg.innerHTML = 'O Theo fugiu com os pincéis! 😂<br><button class="primary" id="denovo">Tentar de novo</button>'; app.querySelector('#denovo').onclick = () => JOGOS.theo(fim); }
     }, 1000));
   },
-  // Henrique: 5 pênaltis, precisa de 3 gols. Toque 1 trava a mira (que passeia pelo gol), toque 2 trava a força
+  // Henrique: 7 pênaltis, precisa de 3 gols. Toque 1 trava a mira (que passeia pelo gol), toque 2 trava a força
   penaltis(fim) {
     let gols = 0, chutes = 0, etapa = 0, mx = 50, pw = 0, t0 = performance.now(), vel = 2.4, fi = 0, vento = 0;
     const sortear = () => { vel = 1.9 + Math.random() * 1.6; fi = Math.random() * 6; vento = [-2, -1, 0, 0, 1, 2][Math.random() * 6 | 0];
       const v = app.querySelector('#vento'); if (v) v.innerHTML = vento ? `Vento ${vento < 0 ? ICO.esq.repeat(-vento) : ICO.dir.repeat(vento)}` : 'Sem vento'; };
-    view(`<p class="kicker">Gols: <span id="gols">0</span>/3 · Chutes: <span id="chutes">0</span>/5</p><h2>Bate o pênalti!</h2>
+    view(`<p class="kicker">Gols: <span id="gols">0</span>/3 · Chutes: <span id="chutes">0</span>/7</p><h2>Bate o pênalti!</h2>
       <div class="campo"><span class="vento" id="vento"></span><div class="gol"></div><img class="goleiro" src="img/goleiro-henrique.webp" alt="Henrique no gol"><i class="mira" aria-hidden="true"></i><i class="bola">⚽</i>
         <div class="forca-bar" aria-hidden="true"><i></i></div><div class="juizo" id="juizo" aria-live="polite"></div></div>
       <button class="primary" id="chutar">🎯 Travar a mira</button>
@@ -2849,7 +2849,7 @@ const JOGOS = {
       depois(1700, () => {
         juizo.textContent = ''; gol.style.left = '50%'; gol.classList.remove('pulou-e', 'pulou-d'); bola.style.left = '50%'; bola.style.bottom = '8%'; bola.style.scale = '1';
         if (gols >= 3) { msg.textContent = 'Craque! O Henrique aprovou. 💚'; return depois(500, fim); }
-        if (chutes >= 5 || gols + 5 - chutes < 3) { msg.textContent = 'Faltou pouco! Bora de novo?'; return depois(1200, () => JOGOS.penaltis(fim)); }
+        if (chutes >= 7 || gols + 7 - chutes < 3) { msg.textContent = 'Faltou pouco! Bora de novo?'; return depois(1200, () => JOGOS.penaltis(fim)); }
         etapa = 0; t0 = performance.now(); sortear(); barra.classList.remove('ativa'); bt.disabled = false; bt.textContent = '🎯 Travar a mira';
       });
     };

@@ -1,12 +1,17 @@
 {
   "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
   "name": "aventura-aniversario",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-26",
   "workers_dev": false,
   "preview_urls": true,
   "routes": [
     { "pattern": "aniversario.lucasjrdev.com", "custom_domain": true }
   ],
-  "assets": { "directory": "./public" },
+  // os arquivos de public/ são servidos direto; só /api/* (placar) passa pelo worker
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "aventura-ranking", "database_id": "0be41373-b862-4bc2-8552-05cad184497a" }
+  ],
   "previews": {}
 }

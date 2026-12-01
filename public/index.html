@@ -1071,6 +1071,8 @@
   .rank .val { font:700 16px 'Alegreya Sans', sans-serif; font-variant-numeric:tabular-nums; color:#7a4b12; }
   .rank-off { color:#8a5a00; }
   .link { border:0; background:none; padding:4px 2px; min-height:32px; font:inherit; font-weight:700; color:#8a3a2a; text-decoration:underline; cursor:pointer; }
+  .answers.musicas { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .answers.musicas button { min-height:64px; padding:8px 10px; font-size:15px; line-height:1.15; text-align:center; justify-content:center; }
+  .answers.musicas button::before { display:none; }
   .rank-jogar { margin-top:12px; text-align:center; }
   .pedaco.lacrado { font-style:normal; opacity:.85; }
   .carta .assinatura { text-align:right; font-style:italic; }
@@ -1153,8 +1155,9 @@ const QUEM_DISSE = [
 // Cayo: músicas do show (estilo Guitar Hero); a batida é aproximada pelo bpm de cada música
 const SHOW = [
   { m: "I'm a Believer", v: 'xCP7bCJxxm8', bpm: 80, ini: 32, dur: 170 },   // dur: duração do vídeo em segundos (reserva; o jogo pergunta ao YouTube)
-  { m: 'Adventure Of A Lifetime', v: '-5IXuIvDWu0', bpm: 112, ini: 20, dur: 264 },
+  { m: 'Adventure Of A Lifetime', v: 'QtXby3twMmI', bpm: 112, ini: 20, dur: 316 },
   { m: "Don't Stop Believin'", v: 'VcjzHMhBtf0', bpm: 119, ini: 60, dur: 251 },
+  { m: 'Summer Of 69', v: '9f06QZCVUHg', bpm: 139, ini: 0, dur: 216 },
 ];
 // Rangel e Ciane: forca das flores (cada erro murcha uma flor)
 const FORCA = [
@@ -1276,7 +1279,7 @@ const FINAL = {
 const TRILHA = [  // mensagem de cada música copiada do "Roteiro Explicado" do casamento que o Junior passou (sem os trechos das letras)
   { m: 'Eu Te Vejo Em Tudo', momento: 'Entradas · a Bíblia', trecho: '', s: 'A entrada da Bíblia representa Jesus como o convidado de honra e a Palavra que conduz essa celebração. O trecho relembra que a voz de Deus traz direção e vida, sendo o fundamento desta nova história.' },
   { m: 'Move Your Heart', momento: 'Entradas · o noivo', trecho: '', s: 'A entrada do noivo representa uma vida rendida a Deus. Antes da aliança com a noiva, existe uma entrega ao Senhor, colocando sonhos, planos e futuro diante d\'Ele.' },
-  { m: "You'll Be In My Heart", momento: 'Entradas · a florista', trecho: '', s: 'A entrada da florista representa a pureza, a alegria e a beleza do amor. A música transmite a ideia de cuidado e amor que permanece, trazendo um momento de ternura antes da aliança ser celebrada.' },
+  { m: 'No Meu Coração Você Vai Sempre Estar', momento: 'Entradas · a florista', trecho: '', s: 'A entrada da florista representa a pureza, a alegria e a beleza do amor. A música transmite a ideia de cuidado e amor que permanece, trazendo um momento de ternura antes da aliança ser celebrada.' },
   { m: 'Amigo, Estou Aqui', momento: 'Entradas · os padrinhos', trecho: '', s: 'A música celebra a cumplicidade, a lealdade e as amizades verdadeiras que acompanham a jornada do casal, mostrando que o amor também é feito de parceria para todos os momentos.' },
   { m: 'Nesta Noite o Amor Chegou', momento: 'Entradas · as demoiselles', trecho: '', s: 'A entrada das demoiselles anuncia um momento de celebração do amor. A música transmite a alegria, a harmonia e a beleza de uma história que está prestes a começar.' },
   { m: 'From This Moment On', momento: 'Entradas · a placa', trecho: '', s: 'A entrada da placa anuncia o momento em que uma nova história está prestes a começar. A música representa o amor, a escolha e a promessa de caminhar lado a lado a partir daquele dia.' },
@@ -1368,14 +1371,14 @@ const MUSICAS = {
   'Diego e Fran': ['A Thousand Years', 'rtOvBOTyX00'],
   'Luzia': ['Bondade de Deus', 'coKTcmR0hgQ'],
   'Lucas': ['Jesus Meu Primeiro Amor', 'SRYvje6Dv_I'],
-  'Cayo': ["I'm a Believer", 'xCP7bCJxxm8'],
+  'Cayo': ['Amigo, Estou Aqui', 'oat0l_Dau2Y'],
   final: ['A Bênção', 'v8gaG2ed01I'],
 };
 // as canções do casamento (as notas musicais): o vídeo de cada uma, para tocar quando ela acha a nota
 const YT_TRILHA = {
-  'Eu Te Vejo Em Tudo': 'SFiu3KLNd34', 'Move Your Heart': 'nb0-2txcXRg', "You'll Be In My Heart": 'w0ZHlp6atUQ', 'Amigo, Estou Aqui': 'oat0l_Dau2Y',
+  'Eu Te Vejo Em Tudo': 'SFiu3KLNd34', 'Move Your Heart': 'eBR3Lmgcu6Y', 'No Meu Coração Você Vai Sempre Estar': 'AiO8jikNfG4', 'Amigo, Estou Aqui': 'oat0l_Dau2Y',
   'Nesta Noite o Amor Chegou': 'CHIVt2YD9aM', 'From This Moment On': 'a-Lp2uC_1lg', 'A Thousand Years': 'rtOvBOTyX00', 'Bondade de Deus': 'coKTcmR0hgQ',
-  'Touch Of Heaven': '60r9HxPgivg', 'Take All of Me': 'W-wOiO7UEO8', 'Jesus Meu Primeiro Amor': 'SRYvje6Dv_I', 'Grace to Grace': 'NS3OgXaHoyc',
+  'Touch Of Heaven': 'nxxr47zEUxE', 'Take All of Me': 'W-wOiO7UEO8', 'Jesus Meu Primeiro Amor': 'SRYvje6Dv_I', 'Grace to Grace': 'NS3OgXaHoyc',
   'Touch The Sky': 'y1RQciil7B0', 'Relentless': '4N9mCUsTapY', 'Only Wanna Sing': 'fz1vGNMvQOU', 'A Bênção': 'v8gaG2ed01I',
 };
 // ===============================================================================================
@@ -2801,7 +2804,7 @@ const JOGOS = {
   guitarra(fim) {
     pararMusica();
     view(`<p class="kicker">O Show do Cayo</p><h2>Escolhe a música do show! 🎸</h2>
-      <div class="answers">${SHOW.map((m, i) => `<button data-v="${i}">🎵 ${esc(m.m)}</button>`).join('')}</div>
+      <div class="answers musicas">${SHOW.map((m, i) => `<button data-v="${i}">🎸 ${esc(m.m)}</button>`).join('')}</div>
       <p class="note">As notas descem pela estrada no ritmo da música, e o show vai até pelo menos a metade dela. Toque na faixa quando a nota chegar no círculo. Acertou 16 seguidas? Modo estrela!</p>`, topoJogo());
     on('.answers button', v => JOGOS.palco(fim, SHOW[+v]));
   },

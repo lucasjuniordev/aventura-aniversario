@@ -822,6 +822,7 @@
   .mira-barra .zona { position:absolute; top:3px; bottom:3px; border-radius:999px; background:linear-gradient(#fff2bf, #f0c45c); box-shadow:0 0 12px #ffd36e; }
   .mira-barra .seta { position:absolute; top:-10px; bottom:-10px; width:6px; translate:-50% 0; border-radius:3px; background:#fff; box-shadow:0 0 0 2px #a8323f, 0 0 10px #fff; }
   .roleta-caixa { position:relative; width:240px; height:240px; margin:10px auto 14px; }
+  @media (max-height:700px) { .roleta-caixa { width:160px; height:160px; margin:4px auto 8px; } .roleta span b { font-size:20px; left:-14px; width:28px; } }
   .roleta { width:100%; height:100%; border-radius:50%; border:6px solid var(--gold); box-shadow:0 0 0 4px var(--wood), 0 10px 20px #0007; transition:transform 4s cubic-bezier(.15,.85,.2,1); position:relative; }
   .roleta span { position:absolute; left:50%; top:50%; width:0; height:50%; transform-origin:0 0; }
   .roleta span b { position:absolute; left:-18px; top:62%; width:36px; text-align:center; font-size:26px; rotate:180deg; }
@@ -837,7 +838,7 @@
   .lata-balanca { font-size:64px; line-height:1; animation:balanca .35s ease-in-out infinite alternate; transform-origin:50% 90%; }
   @keyframes balanca { from { rotate:-22deg; translate:-6px 0; } to { rotate:22deg; translate:6px 0; } }
   @media (prefers-reduced-motion:reduce) { .lata-balanca { animation:none; } }
-  .lago-c { display:block; height:min(34vh, 330px); width:auto; max-width:100%; aspect-ratio:300 / 380; margin:8px auto; border-radius:14px; border:3px solid var(--gold3); }
+  .lago-c { display:block; height:clamp(140px, calc(100dvh - 520px), 330px); width:auto; max-width:100%; aspect-ratio:300 / 380; margin:8px auto; border-radius:14px; border:3px solid var(--gold3); }
   .cavalete img.primo { filter:hue-rotate(150deg) saturate(1.7) brightness(1.05); }
   .lago { position:relative; height:120px; margin:12px 0; border-radius:14px; overflow:hidden; background:repeating-linear-gradient(170deg, #7cc6e8 0 10px, #6bb6dc 10px 20px); border:3px solid var(--gold3); }
   .lago .barco { position:absolute; left:6%; top:50%; translate:-50% -50%; font-size:44px; transition:left .25s ease, rotate .2s; }
@@ -1198,7 +1199,7 @@ const VERSOS = [
 const INTRUSAS = ['orgulho', 'pressa', 'sempre', 'inveja', 'esquece', 'reclama', 'cansa', 'talvez', 'dinheiro'];
 // Diego e Fran: piadinhas (8 sorteadas a cada jogo, com 3 vidas)
 const PIADAS = [
-  { p: 'Qual é o contrário de volátil?', o: ['Vem cá, sobrinho!', 'Fica, titia!', 'Sei lá, primo!'], c: 0 },
+  { p: 'Qual é o contrário de volátil?', o: ['Vem cá, sobrinho!', 'Sólido, primo!', 'Sei lá, vovó!'], c: 0 },
   { p: 'O que o pato disse para a pata?', o: ['Vem quá!', 'Bom dia!', 'Cadê o pão?'], c: 0 },
   { p: 'Por que o jacaré tirou o filho da escola?', o: ['Porque ele réptil de ano!', 'Porque mordeu a professora', 'Porque era muito verde'], c: 0 },
   { p: 'Qual é o peixe que caiu do décimo andar?', o: ['Aaaaatum!', 'Tubarão', 'Peixe-boi'], c: 0 },
@@ -1217,7 +1218,7 @@ const PIADAS = [
   { p: 'O que acontece quando chove na Inglaterra?', o: ['Vira Inglalama!', 'Fica tudo cinza', 'Ninguém sai de casa'], c: 0 },
   { p: 'Qual é o animal que anda com as patas?', o: ['O pato!', 'O cachorro', 'A galinha'], c: 0 },
   { p: 'Qual é a comida que liga e desliga?', o: ['O strogonOFF!', 'A pipoca', 'O pão de micro-ondas'], c: 0 },
-  { p: 'Qual é o contrário de papelada?', o: ['Pá vestida!', 'Papel novo', 'Caneta'], c: 0 },
+  { p: 'Qual é a fruta que anda de trem?', o: ['O kiwiiii! 🚂', 'A maçã', 'O mamão'], c: 0 },
   { p: 'O que o martelo foi fazer na igreja?', o: ['Pregar!', 'Consertar o banco', 'Bater o sino'], c: 0 },
   { p: 'Qual é a parte do carro que veio do Egito?', o: ['O faraol!', 'O pneu de areia', 'O estepe da múmia'], c: 0 },
   { p: 'Como se chama um bumerangue que não volta?', o: ['Graveto!', 'Frisbee', 'Avião de madeira'], c: 0 },
@@ -3649,7 +3650,7 @@ function final() {
         <div class="actions"><button class="primary" id="vila-de-novo">Passear pelo reino</button></div>
         <h3 class="jogar-novo-t">Jogar de novo</h3><div class="jogar-novo"></div>
       </div>
-      ${reduz ? '' : Array.from({ length: 16 }, () => `<i class="coracao" style="left:${Math.random() * 100}%;animation-delay:${Math.random() * 6}s;animation-duration:${5 + Math.random() * 4}s">${Math.random() < .5 ? '❤️' : '💛'}</i>`).join('')}`;
+      ${reduz ? '' : Array.from({ length: 16 }, () => `<i class="coracao" style="left:${Math.random() * 90}%;animation-delay:${Math.random() * 6}s;animation-duration:${5 + Math.random() * 4}s">${Math.random() < .5 ? '❤️' : '💛'}</i>`).join('')}`;
     f.hidden = false; f.scrollTop = 0;
     fanfarra(); confete(); setTimeout(confete, 2200); pararMusica();
     const ouvir = f.querySelector('#ouvir'); ouvir.onclick = () => { pararMusica(); tocarMusica('final', true); ouvir.textContent = '🎵 Tocando “A Bênção”'; };

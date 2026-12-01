@@ -395,6 +395,8 @@
   /* menino, cachorro e gato passeando; borboletas no jardim */
   .bicho { position:absolute; translate:-50% -100%; background:none; border:0; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .bicho img { display:block; width:auto; transform-origin:50% 100%; filter:drop-shadow(0 2px 2px #0006); }
+  .bicho .na-boca { position:absolute; left:58%; bottom:38%; font-size:max(14px, 2cqh); line-height:1; rotate:-25deg; pointer-events:none; }
+  .bicho.esquerda .na-boca { left:auto; right:58%; rotate:25deg; scale:-1 1; }
   .bicho .sombra { position:absolute; left:50%; bottom:0; width:80%; height:1.2cqh; translate:-50% 35%; border-radius:50%; background:radial-gradient(#0009, transparent 70%); }
   .bicho.esquerda img { scale:-1 1; }
   .bicho.andando img { animation:andar .32s ease-in-out infinite; }
@@ -877,6 +879,7 @@
   .estrada.tocando { background-image:linear-gradient(90deg, #8a6b3f 0 4px, transparent 4px calc(100% - 4px), #8a6b3f calc(100% - 4px)), repeating-linear-gradient(180deg, transparent 0 46px, #ffffff1a 46px 49px), linear-gradient(#1d1530, #2a1d45); animation:trastes var(--bat, .5s) linear infinite; }
   @keyframes trastes { to { background-position:0 0, 0 49px, 0 0; } }
   .estrada.estrela { box-shadow:0 0 40px #ffd23f; } .estrada.estrela .pista-f { background:linear-gradient(transparent, #ffd23f22); }
+  .pista-f { clip-path:inset(0 -30px -60px -30px); }   /* a nota entra pelo alto da estrada, sem aparecer em cima do placar */
   .pista-f { position:relative; height:100%; border-left:1px solid #ffffff14; border-right:1px solid #ffffff14; touch-action:none; cursor:pointer; }
   .pista-f .alvo { position:absolute; left:50%; bottom:18px; width:min(46px, 82%); aspect-ratio:1; translate:-50% 50%; border-radius:50%; border:4px solid var(--c); background:radial-gradient(#fff3 0 30%, transparent 32%), #0006; box-shadow:0 0 10px var(--c); }
   .pista-f.toque .alvo { animation:bate .18s ease; } @keyframes bate { 50% { background:var(--c); scale:1.12; } }
@@ -1297,7 +1300,7 @@ const FRASES = {
   'Cayo': ['Arauto oficial do castelo, às ordens! 😎', 'Bora fazer um show? ✌️', 'Que show, hein? 🎸', 'Atenção, reino: hoje é dia de festa!'],
   'Isabela': ['Eu e a Manu amamos flores! 🌷', 'Joga memória comigo, tia?', 'Feliz aniversário! 💐'],
   'Theo': ['Títia! 🥰', 'Amo também! ❤️', 'Títia!', 'Hihihi! 😄'],
-  'Snow': ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*traz a sandália na boca* 🩴'],
+  'Snow': ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*traz a sandália na boca* 🩴', '*escondeu a sandália de novo* 🩴😂', '*cadê a sandália?* 🐾', '*passou correndo* 🩴💨'],
   'Manu': ['Oi, tia! 👋', 'Feliz aniversário! 🎈', 'Eu e a Isabela somos as floristas! 🌼'],
   'Rebeca': ['Olha as minhas flores! 🌸', 'Tia, você é uma princesa!', 'Lalalá! 🎶'],
   'Anna Isabel': ['Guardei as lembranças do casamento! 💜', 'Feliz aniversário, tia!', 'Joga memória comigo?'],
@@ -1916,8 +1919,10 @@ async function brincarBicho(b, texto, opcoes, item, frases) {
   balaozinho(b, frases[k - 1]); plim();
   if (k === 1 && ++extra.carinhos >= 5) conquistar('abracos'); salvar();
 }
+const depois2 = (ms, f) => setTimeout(f, ms);   // timer do mapa (não é limpo quando um jogo abre)
 function jogarBolinha(b, item = '🩴') {
-  if (b.buscando) return balaozinho(b, '*já tá correndo* 🐾');
+  if (b.buscando) return balaozinho(b, b.fugindo ? '*não vai devolver* 🩴😂' : '*já tá correndo* 🐾');
+  b.el.querySelector('.na-boca')?.remove();
   let p;
   for (let k = 0; k < 20 && !p; k++) { const a = Math.random() * Math.PI * 2, r = 8 + Math.random() * 8, q = { x: heroi.x + Math.cos(a) * r, y: heroi.y + Math.sin(a) * r * .6 }; if (livre(q.x, q.y)) p = q; }
   if (!p) return balaozinho(b, 'Au? 🐾');
@@ -1928,8 +1933,19 @@ function jogarBolinha(b, item = '🩴') {
   const busca = setInterval(() => {
     if (b.alvo) return;
     clearInterval(busca); bola.remove();
-    b.alvo = { x: heroi.x + (heroi.x > 50 ? -4 : 4), y: heroi.y }; b.espera = 0;
-    const volta = setInterval(() => { if (b.alvo) return; clearInterval(volta); b.vel = b.velAntes; b.buscando = false; balaozinho(b, ['*trouxe a sandália de volta* 🩴❤️', '*não quer devolver a sandália* 🩴😂', '*sai correndo com a sandália* 🩴🐾'][Math.random() * 3 | 0]);
+    b.el.insertAdjacentHTML('beforeend', `<i class="na-boca" aria-hidden="true">${item}</i>`);   // sandália na boca
+    const foge = Math.random() < .8;   // o clássico: pega a sandália e não devolve
+    if (foge) {
+      let longe = null, melhor = 0;
+      for (let k = 0; k < 30; k++) { const a = Math.random() * Math.PI * 2, r = 14 + Math.random() * 16, q = { x: b.x + Math.cos(a) * r, y: b.y + Math.sin(a) * r * .6 };
+        const d = Math.hypot(q.x - heroi.x, q.y - heroi.y); if (livre(q.x, q.y) && d > melhor) { melhor = d; longe = q; } }
+      b.alvo = longe || { x: b.x + (b.x > heroi.x ? 10 : -10), y: b.y }; b.vel = .36; b.fugindo = true;
+      balaozinho(b, ['*fugiu com a sandália* 🩴🐾', '*foi embora com ela* 🩴💨', '*finge que não ouviu* 🩴🙈'][Math.random() * 3 | 0]);
+    } else { b.alvo = { x: heroi.x + (heroi.x > 50 ? -4 : 4), y: heroi.y }; }
+    b.espera = 0;
+    const volta = setInterval(() => { if (b.alvo) return; clearInterval(volta); b.vel = b.velAntes; b.buscando = false; b.fugindo = false;
+      if (foge) { balaozinho(b, ['*não vai devolver* 🩴😂', '*deitou em cima dela* 🩴😴', '*agora a sandália é dele* 🩴👑'][Math.random() * 3 | 0]); depois2(6000, () => b.el?.querySelector('.na-boca')?.remove()); }
+      else { b.el.querySelector('.na-boca')?.remove(); balaozinho(b, '*devolveu (milagre!)* 🩴❤️'); }
       if (++extra.bolas >= 3) conquistar('snow'); salvar(); }, 200);
   }, 200);
 }
@@ -2757,10 +2773,13 @@ const JOGOS = {
     const gerar = dur => {
       const nb = Math.max(16, Math.floor((dur - LEAD) / BATIDA)); let ultF = Math.random() * NF | 0;
       const prox = () => (ultF = Math.random() < .25 ? ultF : (ultF + (Math.random() < .5 ? 1 : NF - 1)) % NF);
-      for (let b = 0; b < nb; b += 2) {   // uma nota a cada 2 batidas, com respiros
-        if (b > 4 && b % 16 === 14 && Math.random() < .6) continue;
-        notas.push({ f: prox(), t: LEAD + b * BATIDA });
-        if (b / nb > .4 && Math.random() < (o.bpm < 95 ? .45 : .25)) notas.push({ f: prox(), t: LEAD + (b + 1) * BATIDA });   // a partir do meio, às vezes uma no contratempo
+      for (let b = 0; b < nb; b++) {   // uma nota por batida, com respiros; fica mais cheio com o tempo
+        const fase = b / nb;
+        if (b > 4 && b % 8 === 7 && Math.random() < .5) continue;
+        if (fase < .15 && b % 2) continue;   // começo mais calmo
+        const f = prox(); notas.push({ f, t: LEAD + b * BATIDA });
+        if (fase > .35 && Math.random() < (o.bpm < 95 ? .28 : .16)) notas.push({ f: prox(), t: LEAD + (b + .5) * BATIDA });   // colcheias
+        if (fase > .6 && Math.random() < .08) notas.push({ f: (f + 2) % NF, t: LEAD + b * BATIDA });   // acordes no fim
       }
       notas.sort((a, b) => a.t - b.t); FIM_T = notas[notas.length - 1].t + 1.2;
     };
@@ -2805,24 +2824,27 @@ const JOGOS = {
       app.querySelector('#denovo').onclick = () => JOGOS.guitarra(fim);
     };
     const progEl = app.querySelector('#prog'); progEl.style.width = '100%'; progEl.style.transformOrigin = '0 50%'; progEl.style.transform = 'scaleX(0)';
-    let L = 0;
+    let L = 0; const caindo = [];
+    const medirL = () => { L = LINHA(); }; const ro = new ResizeObserver(medirL); ro.observe(faixas[0]); limpar.push(() => ro.disconnect());   // a linha dos círculos acompanha qualquer mudança de tamanho
     const quadroD = () => {
       const t = performance.now() / 1000 - inicio;
       progEl.style.transform = `scaleX(${Math.min(1, t / FIM_T).toFixed(3)})`;
       for (const n of notas) {   // só mexe nas notas que estão na tela: cria quando entram e anda com transform (sem recalcular a página)
         if (n.feito) continue;
-        if (n.t - t > QUEDA * 1.15) break;
+        if (n.t - t > QUEDA * 1.25) break;
         if (!n.el) { n.el = document.createElement('i'); n.el.className = 'nota-g'; n.el.style.setProperty('--c', CORES[n.f]); faixas[n.f].append(n.el); }
         n.el.style.setProperty('--y', `${(L - (n.t - t) / QUEDA * L).toFixed(1)}px`);
-        if (t - n.t > .15) { n.feito = true; n.el.classList.add('erro'); depois(600, () => n.el.remove()); combo = 0; estrela = false; vida = Math.max(0, vida - 6); hud(); julgar('Ops!', '#ff9aa2'); }
+        if (t - n.t > .15) { n.feito = true; n.el.classList.add('erro'); caindo.push(n); combo = 0; estrela = false; vida = Math.max(0, vida - 6); hud(); julgar('Ops!', '#ff9aa2'); }
       }
+      for (let k = caindo.length - 1; k >= 0; k--) { const n = caindo[k], y = L - (n.t - t) / QUEDA * L;   // a nota perdida continua descendo e some depois do círculo
+        if (y > L + 70) { n.el.remove(); caindo.splice(k, 1); } else n.el.style.setProperty('--y', `${y.toFixed(1)}px`); }
       if (vida <= 0) return encerrar(true);
       if (t < FIM_T) { quadro = requestAnimationFrame(quadroD); return; }
       encerrar(false);
     };
     const comecar = () => { if (inicio !== Infinity) return;
       const total = player?.getDuration?.() || o.dur, resto = total - (o.ini || 0) - 2;
-      gerar(Math.max(40, Math.min(resto, Math.max(total / 2, 60)))); L = LINHA();
+      gerar(Math.max(40, Math.min(resto, Math.max(total / 2, 60)))); medirL();
       inicio = performance.now() / 1000; estrada.classList.add('tocando'); estrada.style.setProperty('--bat', `${BATIDA}s`); quadro = requestAnimationFrame(quadroD); };
     const bt = app.querySelector('#tocar'); let player = null;
     bt.onclick = () => { if (player?.playVideo) player.playVideo(); depois(2000, () => { if (inicio === Infinity) { bt.hidden = true; comecar(); } }); };

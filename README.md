@@ -34,6 +34,18 @@ O que ela ganha nos cantinhos (raspadinha, barraca, barco, etc.) fica guardado e
 
 Tocar em qualquer coisa do mapa (morador, cantinho, bicho ou nota) faz ela andar até lá e interagir.
 
+## Jogos mais difíceis (30/11 à noite)
+
+- Grafite (Randerson): 3 muros por jogo (o primeiro é sempre o ROS), a lata acaba mais rápido e, no celular, enche sacudindo o aparelho (acelerômetro; no iPhone pede permissão no primeiro toque; sem sensor aparece o botão).
+- Piadas (Diego e Fran): 8 piadas por jogo, 3 vidas; errar o balão ou deixar a resposta certa fugir custa uma vida, e cada piada sobe mais rápido. Banco com 46 piadas.
+- Forca (Rangel e Ciane): só palavras de 7 letras ou mais, 4 flores e 45 segundos por palavra.
+- Theo (Rad): mais rápido, até 3 ao mesmo tempo, e a Bel e o "primo" (Theo de roupa colorida) tiram ponto.
+- Quebra-cabeça (Isabella): 4x4 com peças giradas (dois toques na mesma peça gira), 3 minutos, 10 quadros do Flow em `img/quebra/` (biblioteca, Snow na feira, casal no estádio, reino em festa e casamento).
+- Roleta: para no tempo certo com a ⭐ na seta, 3 chances, cada uma mais rápida.
+- Raspadinha: prêmios engraçados (vão para a lista do Junior).
+- Barquinho: 3 raias, desviar das pedras até a ilha (3 batidas e volta).
+- Revanche: na aba Por jogo do ranking, "Jogar de novo" para qualquer jogo já vencido; conta recorde e não mexe na história nem nos prêmios.
+
 ## Ranking
 
 No começo cada pessoa diz o nome (a aniversariante entra pela pergunta secreta e aparece como Vitória 👑; ninguém mais pode usar o nome dela). O jogo marca o tempo de cada minijogo e cantinho (no show do Cayo vale a pontuação), o XP total e o tempo da aventura inteira (só com o jogo aberto na tela). O botão 🏆 abre o ranking: Pontos, Aventura (tempo) e Por jogo.

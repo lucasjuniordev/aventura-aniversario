@@ -416,6 +416,10 @@
   .peca { aspect-ratio:1; padding:0; border:0; border-radius:4px; background:url(img/jardim.webp) 0 0 / 300% 300% no-repeat; transition:background-position .25s, transform .15s, box-shadow .15s; }
   .peca.sel { transform:scale(.9); box-shadow:0 0 0 3px var(--gold), 0 0 16px #ffd36e; position:relative; z-index:1; }
   .peca.certa { box-shadow:inset 0 0 0 2px #2f8f5b99; }
+  .quebra.q4 { grid-template-columns:repeat(4, 1fr); gap:2px; padding:2px; }
+  .quebra.q4 .peca { background-image:var(--img); background-size:400% 400%; rotate:var(--r, 0deg); transition:background-position .25s, transform .15s, rotate .2s, box-shadow .15s; }
+  .quebra.q4 .espia { background-image:var(--img); }
+  .quebra.q4 .peca.certa::after { width:14px; height:14px; font-size:9px; right:2px; bottom:2px; }
   .quebra.pronto { gap:0; padding:0; box-shadow:0 0 0 4px var(--gold), 0 0 30px #ffd36e; }
   .quebra.pronto .peca { border-radius:0; box-shadow:none; }
 
@@ -821,6 +825,8 @@
   .raspa canvas { position:absolute; inset:0; width:100%; height:100%; cursor:pointer; }
   .raspa-premio { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:8px; text-align:center; }
   .raspa-premio span { font-size:46px; line-height:1; } .raspa-premio b { font:800 16px 'Alegreya Sans', sans-serif; color:var(--ink); }
+  .lago-c { display:block; height:min(34vh, 330px); width:auto; max-width:100%; aspect-ratio:300 / 380; margin:8px auto; border-radius:14px; border:3px solid var(--gold3); }
+  .cavalete img.primo { filter:hue-rotate(150deg) saturate(1.7) brightness(1.05); }
   .lago { position:relative; height:120px; margin:12px 0; border-radius:14px; overflow:hidden; background:repeating-linear-gradient(170deg, #7cc6e8 0 10px, #6bb6dc 10px 20px); border:3px solid var(--gold3); }
   .lago .barco { position:absolute; left:6%; top:50%; translate:-50% -50%; font-size:44px; transition:left .25s ease, rotate .2s; }
   .lago .boia { position:absolute; right:10%; top:50%; translate:50% -50%; font-size:28px; font-style:normal; }
@@ -1051,6 +1057,7 @@
   .rank .val { font:700 16px 'Alegreya Sans', sans-serif; font-variant-numeric:tabular-nums; color:#7a4b12; }
   .rank-off { color:#8a5a00; }
   .link { border:0; background:none; padding:4px 2px; min-height:32px; font:inherit; font-weight:700; color:#8a3a2a; text-decoration:underline; cursor:pointer; }
+  .rank-jogar { margin-top:12px; text-align:center; }
   .final-rank { margin:18px 0 4px; text-align:center; } .final-rank p { margin:0 0 10px; }
 </style>
 </head>
@@ -1136,19 +1143,23 @@ const SHOW = [
 // Rangel e Ciane: forca das flores (cada erro murcha uma flor)
 const FORCA = [
   { dica: 'O que todo mundo te diz hoje', p: 'PARABÉNS' },
-  { dica: 'Onde a gente está agora', p: 'JARDIM' },
+  { dica: 'O dia de hoje é o seu...', p: 'ANIVERSÁRIO' },
   { dica: 'O melhor presente que Deus deu', p: 'FAMÍLIA' },
   { dica: 'Flor que vira o rosto para o sol', p: 'GIRASSOL' },
-  { dica: 'O que a Ciane escondeu de novo', p: 'REGADOR' },
-  { dica: 'Ela visita todas as flores e faz mel', p: 'ABELHA' },
-  { dica: 'Pequenininha, vira uma planta inteira', p: 'SEMENTE' },
-  { dica: 'Vem embrulhado e com laço', p: 'PRESENTE' },
-  { dica: 'Anel de quem casou', p: 'ALIANÇA' },
-  { dica: 'Não pode faltar na festa de hoje', p: 'BOLO' },
   { dica: 'O que eu te desejo neste ano novo de vida', p: 'FELICIDADE' },
   { dica: 'Colorida, aparece no céu depois da chuva', p: 'ARCOÍRIS' },
   { dica: 'Flor de pétalas brancas e miolo amarelo', p: 'MARGARIDA' },
   { dica: 'Ela pousa nas flores e tem asas coloridas', p: 'BORBOLETA' },
+  { dica: 'A estação das flores', p: 'PRIMAVERA' },
+  { dica: 'Quem cuida do jardim', p: 'JARDINEIRA' },
+  { dica: 'Flor elegante que vive em vaso e é difícil de cuidar', p: 'ORQUÍDEA' },
+  { dica: 'Flor azul que muda de cor conforme a terra', p: 'HORTÊNSIA' },
+  { dica: 'Quem sumiu e deixou o bilhete', p: 'ESCUDEIRO' },
+  { dica: 'A festa em que vocês disseram sim', p: 'CASAMENTO' },
+  { dica: 'Anel de quem casou', p: 'ALIANÇA' },
+  { dica: 'Planta roxinha e cheirosa', p: 'LAVANDA' },
+  { dica: 'Árvore de flores rosadas que vem do Japão', p: 'CEREJEIRA' },
+  { dica: 'Enfeite de flores que a noiva joga', p: 'BUQUÊ' },
 ];
 // Lucas: versículos de 1 Coríntios 13 (NVI) para montar palavra por palavra (ini = começo já escrito; fim = as palavras que ela monta)
 const VERSOS = [
@@ -1160,7 +1171,7 @@ const VERSOS = [
   { ref: '1 Coríntios 13:13', ini: 'Assim, permanecem agora estes três: a fé, a esperança e o amor.', fim: 'O maior deles, porém, é o amor.' },
 ];
 const INTRUSAS = ['orgulho', 'pressa', 'sempre', 'inveja', 'esquece', 'reclama', 'cansa', 'talvez', 'dinheiro'];
-// Diego e Fran: piadinhas (4 sorteadas a cada jogo)
+// Diego e Fran: piadinhas (8 sorteadas a cada jogo, com 3 vidas)
 const PIADAS = [
   { p: 'Qual é o contrário de volátil?', o: ['Vem cá, sobrinho!', 'Fica, titia!', 'Sei lá, primo!'], c: 0 },
   { p: 'O que o pato disse para a pata?', o: ['Vem quá!', 'Bom dia!', 'Cadê o pão?'], c: 0 },
@@ -1173,6 +1184,21 @@ const PIADAS = [
   { p: 'Por que a vaca foi para o espaço?', o: ['Para visitar a Via Láctea!', 'Porque pulou alto', 'Para comer estrelas'], c: 0 },
   { p: 'Por que a plantinha não foi atendida no hospital?', o: ['Porque só tinha médico de plantão!', 'Porque estava murcha', 'Porque esqueceu a carteirinha'], c: 0 },
   { p: 'O que o zero disse para o oito?', o: ['Que cinto bonito!', 'Você é demais!', 'Vamos somar?'], c: 0 },
+  { p: 'O que o pagodeiro foi fazer na igreja?', o: ['Cantar pá God!', 'Tocar cavaquinho', 'Pedir silêncio'], c: 0 },
+  { p: 'Qual é a fórmula da água benta?', o: ['H Deus O!', 'H2O com fé', 'Água com sal'], c: 0 },
+  { p: 'O que é um pontinho amarelo no céu?', o: ['Um yellowcóptero!', 'O sol', 'Uma estrela cadente'], c: 0 },
+  { p: 'Por que o Batman pôs o carro no seguro?', o: ['Porque tem medo que Robin!', 'Porque bateu na Gotham', 'Porque é morcego'], c: 0 },
+  { p: 'Como o elétron atende o telefone?', o: ['Próton!', 'Alô, nêutron', 'Fala, átomo'], c: 0 },
+  { p: 'O que acontece quando chove na Inglaterra?', o: ['Vira Inglalama!', 'Fica tudo cinza', 'Ninguém sai de casa'], c: 0 },
+  { p: 'Qual é o animal que anda com as patas?', o: ['O pato!', 'O cachorro', 'A galinha'], c: 0 },
+  { p: 'Qual é a comida que liga e desliga?', o: ['O strogonOFF!', 'A pipoca', 'O pão de micro-ondas'], c: 0 },
+  { p: 'Qual é o contrário de papelada?', o: ['Pá vestida!', 'Papel novo', 'Caneta'], c: 0 },
+  { p: 'O que o martelo foi fazer na igreja?', o: ['Pregar!', 'Consertar o banco', 'Bater o sino'], c: 0 },
+  { p: 'Qual é a parte do carro que veio do Egito?', o: ['O faraol!', 'O pneu de areia', 'O estepe da múmia'], c: 0 },
+  { p: 'Como se chama um bumerangue que não volta?', o: ['Graveto!', 'Frisbee', 'Avião de madeira'], c: 0 },
+  { p: 'Por que o esqueleto não briga com ninguém?', o: ['Porque não tem estômago pra isso!', 'Porque é muito magro', 'Porque tem medo do escuro'], c: 0 },
+  { p: 'O que a galinha foi fazer na igreja?', o: ['Assistir à missa do galo!', 'Botar ovo bento', 'Cantar no coral'], c: 0 },
+  { p: 'O que tem dentes mas não morde?', o: ['O pente!', 'O jacaré de pelúcia', 'A vovó sem dentadura'], c: 0 },
   { p: 'Qual é a cidade brasileira que não tem táxi?', o: ['Uberlândia!', 'Taxilândia', 'Pé-de-Ônibus'], c: 0 },
   { p: 'Por que o elefante não pega fogo?', o: ['Porque ele já é cinza!', 'Porque é muito grande', 'Porque fica na sombra'], c: 0 },
   { p: 'Qual é o animal que não vale mais nada?', o: ['O javali!', 'O gato pingado', 'A vaca magra'], c: 0 },
@@ -1582,12 +1608,12 @@ const LUGARES = [
   { id: 'rancho', nome: 'Estrebaria', ic: '🤠', x: 64, y: 45, fase: 0, cena: 'muralha', tipo: 'mira', t: 'Laçar o chapéu!', d: 'O chapéu do cavalariço ficou pendurado na cerca da estrebaria. Jogue o laço quando a corda passar na faixa dourada!', bt: '🪢 Jogar o laço', premio: ['🤠', 'Chapéu da estrebaria'], txt: 'Laçou! O Randerson jura que o chapéu ficou melhor em você. 🤠' },
   { id: 'cavalete', nome: 'Potes de tinta', ic: '🎨', x: 62, y: 72, fase: 1, cena: 'atelie', tipo: 'potes', t: 'As tintas da Rad', d: 'O Theo misturou as tintas da Rad! Leve cada pote ao cavalete da mesma cor.', premio: ['🖌️', 'Pincel da Rad'], txt: 'Tudo no lugar! A Rad te deu um pincel de lembrança. 🎨' },
   { id: 'fonte', nome: 'Fonte dos desejos', ic: '⛲', x: 34, y: 76, fase: 2, cena: 'jardim', tipo: 'peixes', t: 'Os peixinhos dos desejos', d: 'Cada 🐠 amarelinho guarda um desejo. Conte quantos passam (os 🐟 azuis não contam). Acerte 2 rodadas!', premio: ['🪙', 'Moedinha da fonte'], txt: 'Plim! Você jogou a moedinha. Mais do que um desejo, fica um agradecimento: obrigada, Deus, por mais um ano. 🙏' },
-  { id: 'barraca', nome: 'Barraca da feira', ic: '🛍️', x: 64, y: 82, fase: 3, cena: 'futebol', tipo: 'roleta', t: 'A roleta da barraquinha', d: 'Gire a roleta e veja o que você ganha!', premios: [['❤️', 'Chaveiro do Mengão'], ['💚', 'Chaveiro do Palmeiras (o Henrique que deu 😂)'], ['⚽', 'Bola autografada pelo Henrique'], ['🧣', 'Cachecol rubro-negro'], ['🎟️', 'Ingresso pro próximo jogo'], ['🍫', 'Barra de chocolate']] },
+  { id: 'barraca', nome: 'Barraca da feira', ic: '🛍️', x: 64, y: 82, fase: 3, cena: 'futebol', tipo: 'roleta', t: 'A roleta da barraquinha', d: 'Pare a roleta com a ⭐ embaixo da setinha. São 3 chances, e cada uma gira mais rápido!', premios: [['❤️', 'Chaveiro do Mengão'], ['💚', 'Chaveiro do Palmeiras (o Henrique que deu 😂)'], ['⚽', 'Bola autografada pelo Henrique'], ['🧣', 'Cachecol rubro-negro'], ['🎟️', 'Ingresso pro próximo jogo'], ['🍫', 'Barra de chocolate']] },
   { id: 'relogio', nome: 'Relógio de sol', ic: '🕰️', x: 50, y: 41, fase: 4, cena: 'torre', tipo: 'estrelas', t: 'As estrelas do relógio', d: 'Ligue as estrelas de 1 a 10, arrastando ou tocando, antes que o sol se ponha.', premio: ['⏳', 'Ampulheta do Vale'], txt: 'Um coração no céu do Vale: a hora certa de ser feliz é hoje, e dura o dia inteiro. ⏳' },
   { id: 'pipoca', nome: 'Pipoqueira', ic: '🍿', x: 19, y: 74, fase: 5, cena: 'festa', tipo: 'ponto', t: 'O ponto da pipoca', d: 'Segure para esquentar e solte para esfriar. Deixe o fogo na faixa verde (ela anda!) até encher.', premio: ['🍿', 'Saquinho de pipoca'], txt: 'Saquinho cheio! A Fran grita lá de longe: “Pega mais, filha, hoje pode!” 🍿' },
   { id: 'cinema', nome: 'Teatrinho da praça', ic: '🎭', x: 52, y: 80, fase: 5, cena: 'festa', tipo: 'trailer', t: 'A peça de hoje: a sua aventura', d: 'Os fantoches da praça ensaiaram a história do seu dia, do bilhete até aqui. Sente no banquinho e aplauda cada ato!', premio: ['🎬', 'Ingresso da sessão especial'] },
-  { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 78, y: 41, fase: 5, cena: 'portao', tipo: 'raspa', t: 'Raspadinha da lojinha', d: 'Hoje é aniversário, então a raspadinha é por conta da casa! Raspe com o dedo.', premios: [['💐', 'Buquê de flores'], ['🧁', 'Cupcake de aniversário'], ['💍', 'Anel de brilhante (de mentirinha 😂)'], ['🎀', 'Laço de cabelo'], ['🕯️', 'Vela perfumada'], ['📔', 'Caderninho de anotações']] },
-  { id: 'barco', nome: 'Barquinho', ic: '🛶', x: 66, y: 47, fase: 7, cena: 'palco', tipo: 'remar', t: 'O barquinho “Vitória”', d: 'Um barquinho com o seu nome pintado à mão! Reme até o meio do lago: toque nos remos, um de cada vez.', premio: ['🛶', 'Remo do barquinho'], txt: 'No meio do lago, tudo fica em silêncio... e dá pra ouvir a Luzia cantando lá da margem. 🎶' },
+  { id: 'loja', nome: 'Lojinha', ic: '🏪', x: 78, y: 41, fase: 5, cena: 'portao', tipo: 'raspa', t: 'Raspadinha da lojinha', d: 'Hoje é aniversário, então a raspadinha é por conta da casa! Raspe com o dedo.', premios: [['🦶', 'Massagem no pé (pode reclamar do chulé)'], ['🍕', 'Pizza inteira só sua (o Junior fica com as bordas)'], ['📺', 'Controle da TV por uma semana, sem reclamação'], ['🍽️', 'O Junior lava a louça 3 dias seguidos'], ['💤', 'Cochilo de domingo sem ninguém te acordar'], ['🎤', 'Show particular do Junior cantando (desafinado) a sua música'], ['🛁', 'Banho no Snow por conta do Junior'], ['🛍️', 'Um “só vou dar uma olhadinha” no shopping, sem pressa'], ['🫶', 'Vale um “você tem razão” pra usar numa discussão'], ['🍫', 'Chocolate escondido que o Junior promete não roubar'], ['🌙', 'Vale acordar o Junior às 2 da manhã pra conversar'], ['🧦', 'Par de meias do Junior, limpinhas (juramos)']] },
+  { id: 'barco', nome: 'Barquinho', ic: '🛶', x: 66, y: 47, fase: 7, cena: 'palco', tipo: 'remar', t: 'O barquinho “Vitória”', d: 'Reme até a ilha desviando das pedras. Cada remada leva o barco para aquele lado.', premio: ['🛶', 'Remo do barquinho'], txt: 'No meio do lago, tudo fica em silêncio... e dá pra ouvir a Luzia cantando lá da margem. 🎶' },
 ];
 let fase = 0, BLOQUEIOS = BLOQUEIOS_VILA, PORTAO = FASES[0].saida;
 const U = () => Math.min(W, H);  // medida base: a mesma em mapa em pé ou deitado
@@ -2323,7 +2349,7 @@ function ranking(aba = 'pontos', jogo) {
   view(`<p class="kicker">Placar do reino</p><h2>Ranking</h2>
     <div class="abas" role="tablist">${[['pontos', 'Pontos'], ['tempo', 'Aventura'], ['jogo', 'Por jogo']].map(([k, t]) => `<button role="tab" data-aba="${k}">${t}</button>`).join('')}</div>
     <select class="rank-jogo" aria-label="Escolha o jogo">${jogos.map(j => `<option value="${j.id}">${esc(j.nome)} · ${esc(j.de)}</option>`).join('')}</select>
-    <p class="note rank-d"></p><div class="rank-lista" aria-live="polite"></div>
+    <p class="note rank-d"></p><div class="rank-lista" aria-live="polite"></div><div class="rank-jogar"></div>
     <p class="note rank-eu">Você aparece como <b>${esc(nome || '')}${ehEla() ? ' 👑' : ''}</b>. ${ehEla() ? '' : '<button class="link" id="trocar-nome">Trocar nome</button>'}</p>
     <button class="primary" id="voltar">Voltar ao mapa</button>`, topoLivre('🏆'));
   const sel = app.querySelector('.rank-jogo'), lista = app.querySelector('.rank-lista'), desc = app.querySelector('.rank-d');
@@ -2343,12 +2369,33 @@ function ranking(aba = 'pontos', jogo) {
       ${fora ? `<li class="eu"><span class="pos">…</span><b>${esc(nome)}</b><span class="val">${porPontos ? meu : fmtT(meu)}</span></li>` : ''}</ol>`
       : `<p class="note">${aba === 'tempo' ? 'Ninguém terminou a aventura ainda.' : 'Ninguém ainda. Seja o primeiro!'}</p>`)
       + (d ? '' : '<p class="note rank-off">O placar com todo mundo não respondeu agora: mostrando só os seus recordes.</p>');
+    const jg = app.querySelector('.rank-jogar');
+    jg.innerHTML = aba !== 'jogo' ? '' : podeRevanche(jogo) ? '<button class="vale-bt" id="revanche">🎮 Jogar de novo</button>' : '<p class="note">Vença este jogo na aventura para liberar a revanche.</p>';
+    jg.querySelector('#revanche')?.addEventListener('click', () => revanche(jogo));
   };
   app.querySelectorAll('.abas button').forEach(b => b.onclick = () => { aba = b.dataset.aba; desenhar(); });
   sel.onchange = desenhar;
   app.querySelector('#trocar-nome')?.addEventListener('click', () => pedirNome(() => ranking(aba, sel.value)));
   on('#voltar', fecharPainel);
   desenhar();
+}
+// revanche: jogar de novo um jogo já vencido, só pelo recorde (não mexe na história nem nos prêmios)
+const podeRevanche = jogo => { if (typeof extra === 'undefined' || !extra) return false;
+  if (jogo.startsWith('lugar-')) return extra.cantinhos.includes(jogo.slice(6));
+  const i = CAPITULOS.findIndex(c => c.jogo === jogo); return i >= 0 && (i < cap || !!extra.fim); };
+function revanche(jogo) {
+  const l = jogo.startsWith('lugar-') && LUGARES.find(x => 'lugar-' + x.id === jogo), i = CAPITULOS.findIndex(c => c.jogo === jogo), t0 = Date.now(), porPts = RANK_PONTOS.has(jogo);
+  placarJogo = null;
+  if (l) { cenaAtual = l.cena; return JOGOS.cantinho(l, () => { const ms = Date.now() - t0; rankCache = null; if (recorde(jogo, ms)) aviso(`🏆 Novo recorde no ${l.nome}: ${fmtT(ms)}`); else aviso(`⏱ ${fmtT(ms)}`); }); }
+  cenaAtual = CAPITULOS[i].cena;
+  JOGOS[jogo](() => {
+    const ms = Date.now() - t0, pts = placarJogo; placarJogo = null; rankCache = null;
+    const novo = porPts ? recorde(jogo, null, pts) : recorde(jogo, ms); cenaAtual = null;
+    view(`<p class="kicker">Revanche · ${esc(CAPITULOS[i].titulo)}</p><h2>${novo ? '🏆 Novo recorde!' : 'Fim de jogo!'}</h2><p class="pedaco">${porPts ? `🎸 ${pts ?? 0} pts` : `⏱ ${fmtT(ms)}`}</p>
+      <div class="actions"><button class="primary" id="denovo">Jogar de novo</button><button class="ghost" id="ver">Ver o ranking</button></div>`, topoLivre('🏆'), novo);
+    if (novo) confete();
+    on('#denovo', () => revanche(jogo)); on('#ver', () => ranking('jogo', jogo));
+  });
 }
 function pedirNome(seguir) {
   view(`<p class="kicker">Ranking</p><h2>Trocar nome</h2><label class="login-l" for="nome">Seu nome</label>
@@ -2505,19 +2552,21 @@ const JOGOS = {
     });
   },
   // Randerson: grafite contra o relógio. O molde e o muro são sorteados; a lata esvazia e precisa ser sacudida
-  grafite(fim) {
-    const MOLDES = [{ t: 'ROS', f: 118 }, { t: 'ROS', f: 118 }, { t: 'RANDIM', f: 84 }, { t: 'RANDIM', f: 84 }, { t: 'E.T.', f: 130 }, { t: 'E.T.', f: 130 }, { t: 'V♥L', f: 96 }, { t: '30', f: 160 }, { forma: 'coracao' }, { forma: 'estrela' }];
+  grafite(fim, rodada = 0, lista = null, tintaIni = 100) {
+    const MOLDES = [{ t: 'ROS', f: 118 }, { t: 'RANDIM', f: 84 }, { t: 'E.T.', f: 130 }, { t: 'V♥L', f: 96 }, { t: '30', f: 160 }, { forma: 'coracao' }, { forma: 'estrela' }, { forma: 'coroa' }, { forma: 'nota' }];
+    lista ||= [MOLDES[0], ...embaralhar(MOLDES.slice(1)).slice(0, 2)];
     const MUROS = [['#9c4a33', '#7a3624'], ['#6d6a75', '#55525c'], ['#a8794a', '#835a33'], ['#3f5c7a', '#2f465e'], ['#5b7a4a', '#465f39']];
-    const molde = MOLDES[Math.random() * MOLDES.length | 0], [muro, junta] = MUROS[Math.random() * MUROS.length | 0];
+    const molde = lista[rodada], ultima = rodada === lista.length - 1, [muro, junta] = MUROS[Math.random() * MUROS.length | 0];
+    const toque = matchMedia('(pointer: coarse)').matches && 'DeviceMotionEvent' in window;
     const CORES = embaralhar(['#ff5fa2', '#5fd3ff', '#ffe08a', '#8ff0b4', '#c77dff', '#ff9f43']).slice(0, 5);
-    const META = 80, TEMPO = 40;
-    let cor = 0, pintando = false, feito = false, tempo = TEMPO, tinta = 100, sacudidas = 0, metaOk = false;
-    view(`<p class="kicker">⏱ <span id="tmp">${tempo}</span>s · <span id="pct">0</span>% de ${META}%</p><h2>Grafite o muro!</h2>
+    const META = 80, TEMPO = 30;
+    let cor = 0, pintando = false, feito = false, tempo = TEMPO, tinta = tintaIni, sacudidas = 0, metaOk = false;
+    view(`<p class="kicker">Muro ${rodada + 1} de ${lista.length} · ⏱ <span id="tmp">${tempo}</span>s · <span id="pct">0</span>% de ${META}%</p><h2>Grafite o muro!</h2>
       <canvas class="petalas" width="320" height="240" style="aspect-ratio:4/3;touch-action:none" aria-label="Passe o dedo por cima do molde para pintar"></canvas>
       <button class="primary" id="assinar" hidden>${ICO.pincel} Assinar a obra <b>★☆☆</b></button>
-      <div class="lata"><span aria-hidden="true">🥫</span><div class="bar"><i id="tinta" style="width:100%"></i></div><button class="ghost" id="sacudir">Sacudir a lata</button></div>
+      <div class="lata"><span aria-hidden="true">🥫</span><div class="bar"><i id="tinta" style="width:${tinta}%"></i></div><button class="ghost" id="sacudir" ${toque ? 'hidden' : ''}>Sacudir a lata</button></div>
       <div class="cores" role="group" aria-label="Cor da lata">${CORES.map((c, i) => `<button data-v="${i}" class="${i ? '' : 'on'}" style="--c:${c}" aria-label="Cor ${i + 1}" aria-pressed="${!i}"></button>`).join('')}</div>
-      <p class="note" id="msg" role="status">Pinte por cima do molde antes do tempo acabar. A tinta acabou? Sacuda a lata!</p>`, topoJogo());
+      <p class="note" id="msg" role="status">${toque ? 'Pinte por cima do molde. A tinta acabou? <b>Sacuda o celular</b> pra encher a lata! 📳' : 'Pinte por cima do molde antes do tempo acabar. A tinta acabou? Sacuda a lata!'}</p>`, topoJogo());
     const btAss = app.querySelector('#assinar');
     const cv = app.querySelector('canvas'), g = cv.getContext('2d'), msg = app.querySelector('#msg'), barra = app.querySelector('#tinta'), btS = app.querySelector('#sacudir');
     if (MURO.complete && MURO.naturalWidth) { const vira = Math.random() < .5; g.save(); if (vira) { g.translate(320, 0); g.scale(-1, 1); } g.drawImage(MURO, 0, 0, 320, 240); g.restore(); }  // muro pintado (Flow)
@@ -2526,6 +2575,8 @@ const JOGOS = {
     const forma = c => {
       c.beginPath();
       if (molde.forma === 'coracao') { c.moveTo(160, 212); c.bezierCurveTo(20, 130, 50, 18, 160, 78); c.bezierCurveTo(270, 18, 300, 130, 160, 212); }
+      else if (molde.forma === 'coroa') { c.moveTo(62, 196); c.lineTo(52, 74); c.lineTo(108, 132); c.lineTo(160, 46); c.lineTo(212, 132); c.lineTo(268, 74); c.lineTo(258, 196); }
+      else if (molde.forma === 'nota') { c.ellipse(118, 178, 44, 32, -.4, 0, 7); c.moveTo(150, 176); c.rect(146, 44, 22, 136); c.moveTo(168, 44); c.bezierCurveTo(220, 60, 236, 96, 222, 132); c.bezierCurveTo(214, 104, 196, 92, 168, 92); }
       else { for (let i = 0; i < 10; i++) { const r = i % 2 ? 46 : 108, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(160 + r * Math.cos(a), 128 + r * Math.sin(a)); } }
       c.closePath();
     };
@@ -2541,27 +2592,38 @@ const JOGOS = {
     g.setLineDash([]); g.fillStyle = '#fff6'; alvos.forEach(a => { g.beginPath(); g.arc(a.x, a.y, 1.4, 0, 7); g.fill(); });
     on('.cores button', (v, b) => { cor = +v; app.querySelectorAll('.cores button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); });
     const mostrarTinta = () => { barra.style.width = `${tinta}%`; btS.classList.toggle('pulsa', tinta < 15); };
-    btS.onclick = () => { if (feito) return; tinta = Math.min(100, tinta + 34); sacudidas++; mostrarTinta(); btS.classList.remove('chacoalha'); void btS.offsetWidth; btS.classList.add('chacoalha');
+    const encher = n => { if (feito) return; tinta = Math.min(100, tinta + n); sacudidas++; mostrarTinta(); btS.classList.remove('chacoalha'); void btS.offsetWidth; btS.classList.add('chacoalha');
       const a = som(); if (a) [0, .05, .1].forEach(d => tom(1800 + Math.random() * 600, a.currentTime + d, .04, 'square', .02)); };
+    btS.onclick = () => encher(toque ? 12 : 25);
+    // sacudir de verdade: o acelerômetro (no iPhone pede permissão no primeiro toque)
+    let antes = null, ultS = 0, sentiu = false;
+    const mexeu = e => { const a = e.accelerationIncludingGravity || e.acceleration; if (!a || a.x == null) return; sentiu = true;
+      const m = Math.hypot(a.x, a.y, a.z); if (antes != null && Math.abs(m - antes) > 14 && performance.now() - ultS > 110) { ultS = performance.now(); encher(7); if (tinta >= 100) msg.textContent = 'Lata cheia! Bora pintar 🎨'; } antes = m; };
+    if (toque) { addEventListener('devicemotion', mexeu); limpar.push(() => removeEventListener('devicemotion', mexeu)); }
+    let pediu = false;
+    const pedirSensor = () => { if (pediu || !toque) return; pediu = true;
+      const DM = window.DeviceMotionEvent; if (typeof DM?.requestPermission === 'function') DM.requestPermission().then(r => { if (r !== 'granted') btS.hidden = false; }).catch(() => { btS.hidden = false; });
+      depois(2500, () => { if (!sentiu) btS.hidden = false; }); };  // sem sensor: aparece o botão
     const pintar = e => {
       if (feito) return;
-      if (tinta <= 0) { msg.textContent = 'A lata secou! Sacuda a lata 🥫'; return; }
+      if (tinta <= 0) { msg.textContent = toque && btS.hidden ? 'A lata secou! Sacuda o celular 📳' : 'A lata secou! Sacuda a lata 🥫'; return; }
       const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 320, y = (e.clientY - r.top) / r.height * 240;
       g.fillStyle = CORES[cor];
       for (let k = 0; k < 16; k++) { const a = Math.random() * 7, d = Math.random() * 13; g.globalAlpha = .7; g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, 2.4, 0, 7); g.fill(); }
       if (Math.random() < .04) { g.globalAlpha = .6; g.fillRect(x - 1.5, y, 3, 10 + Math.random() * 22); }  // escorrido de spray
       g.globalAlpha = 1;
       const dentro = px[(Math.round(Math.min(239, Math.max(0, y))) * 320 + Math.round(Math.min(319, Math.max(0, x)))) * 4 + 3] > 128 || alvos.some(a => Math.hypot(a.x - x, a.y - y) < 9);
-      tinta = Math.max(0, tinta - (dentro ? .7 : 2.2)); mostrarTinta();  // fora do molde gasta tinta à toa
+      tinta = Math.max(0, tinta - (dentro ? 1 : 2.6)); mostrarTinta();  // fora do molde gasta tinta à toa
       if (!dentro && tinta > 0) msg.textContent = 'Fora do molde gasta tinta! Capricha no traço 🎯';
       alvos.forEach(a => { if (!a.ok && Math.hypot(a.x - x, a.y - y) < 15) a.ok = true; });
       const pct = Math.round(alvos.filter(a => a.ok).length / alvos.length * 100); app.querySelector('#pct').textContent = pct;
       if (pct >= META && !metaOk) { metaOk = true; plim();
+        if (!ultima) { feito = true; pintando = false; msg.textContent = `Muro ${rodada + 1} pronto! Próximo muro...`; confete(); return depois(1100, () => JOGOS.grafite(fim, rodada + 1, lista, tinta)); }
         msg.textContent = 'Meta batida! O relógio parou: continua caprichando e assina quando quiser.';
         btAss.hidden = false; app.querySelector('#tmp').parentElement.classList.add('ok'); }
       if (metaOk) btAss.querySelector('b').textContent = pct >= 95 ? '★★★' : pct >= 88 ? '★★☆' : '★☆☆';
     };
-    cv.addEventListener('pointerdown', e => { pintando = true; cv.setPointerCapture(e.pointerId); pintar(e); });
+    cv.addEventListener('pointerdown', e => { pedirSensor(); pintando = true; cv.setPointerCapture(e.pointerId); pintar(e); });
     cv.addEventListener('pointermove', e => { if (pintando) pintar(e); });
     cv.addEventListener('pointerup', () => { pintando = false; });
     btAss.onclick = () => {
@@ -2573,41 +2635,42 @@ const JOGOS = {
     timers.push(setInterval(() => {
       if (feito || metaOk) return;
       tempo--; app.querySelector('#tmp').textContent = tempo;
-      if (tempo <= 0) { feito = true; pararJogo(); msg.innerHTML = 'O tempo acabou! O Randerson tem outro muro pra você.<br><button class="primary" id="denovo">Pintar outro muro</button>'; app.querySelector('#denovo').onclick = () => JOGOS.grafite(fim); }
+      if (tempo <= 0) { feito = true; pararJogo(); msg.innerHTML = 'O tempo acabou! O Randerson tem outro muro pra você.<br><button class="primary" id="denovo">Pintar de novo</button>'; app.querySelector('#denovo').onclick = () => JOGOS.grafite(fim, rodada, lista, 100); }
     }, 1000));
   },
   // Rad: o Theo pegou os pincéis e se esconde atrás dos cavaletes. Theo vale 1, Snow vale 2, lata de tinta tira 1
   theo(fim) {
-    const META = 10, N = 6; let pegou = 0, tempo = 35, acabou = false, vivos = 0;
+    const META = 12, N = 6; let pegou = 0, tempo = 35, acabou = false, vivos = 0;
     view(`<p class="kicker">Pegou: <span id="pts">0</span>/${META} · ⏱ <span id="tmp">${tempo}</span>s</p><h2>Pega o Theo!</h2>
       <div class="cavaletes">${Array.from({ length: N }, (_, i) => `<button class="cavalete" data-v="${i}" aria-label="Cavalete ${i + 1}" style="--tinta:${['#ff6b8b', '#6bc5ff', '#ffd36b', '#8ff0b4', '#c77dff', '#ff9f43'][Math.random() * 6 | 0]}"><span class="quem"></span></button>`).join('')}<div class="respingo" hidden></div></div>
-      <p class="note" id="msg" role="status">Toque no Theo quando ele aparecer! 🐶 O Snow vale 2. 🪣 Lata de tinta faz sujeira.</p>`, topoJogo());
+      <p class="note" id="msg" role="status">Toque no Theo! 🐶 O Snow vale 2. Cuidado: a Bel e o primo de roupa colorida tiram 1, e a 🪣 faz sujeira.</p>`, topoJogo());
     const cav = [...app.querySelectorAll('.cavalete')], msg = app.querySelector('#msg'), resp = app.querySelector('.respingo');
     const placar = () => { app.querySelector('#pts').textContent = pegou; };
     const esconder = b => { b.classList.remove('sobe'); delete b.dataset.q; vivos = Math.max(0, vivos - 1); };
     const surgir = () => {
       if (acabou) return;
-      const livres = cav.filter(b => !b.dataset.q); if (!livres.length || vivos >= 2) return;
+      const livres = cav.filter(b => !b.dataset.q); if (!livres.length || vivos >= 3) return;
       const b = livres[Math.random() * livres.length | 0], r = Math.random();
-      const q = r < .68 ? 'theo' : r < .82 ? 'snow' : 'tinta';
+      const q = r < .5 ? 'theo' : r < .6 ? 'snow' : r < .72 ? 'tinta' : r < .86 ? 'bel' : 'primo';
       b.dataset.q = q; vivos++;
-      b.querySelector('.quem').innerHTML = q === 'tinta' ? '<span class="lata-t">🪣</span>' : `<img src="img/amb-${q}.webp" alt="">`;
-      b.setAttribute('aria-label', q === 'theo' ? 'Theo!' : q === 'snow' ? 'Snow!' : 'Lata de tinta');
+      b.querySelector('.quem').innerHTML = q === 'tinta' ? '<span class="lata-t">🪣</span>' : q === 'primo' ? '<img class="primo" src="img/amb-theo.webp" alt="">' : `<img src="img/amb-${q}.webp" alt="">`;
+      b.setAttribute('aria-label', { theo: 'Theo!', snow: 'Snow!', tinta: 'Lata de tinta', bel: 'Bel', primo: 'Primo do Theo' }[q]);
       void b.offsetWidth; b.classList.add('sobe');
-      const fica = Math.max(650, 1350 - pegou * 55) * (.85 + Math.random() * .3);
+      const fica = Math.max(520, 1150 - pegou * 50) * (.85 + Math.random() * .3);
       depois(fica, () => { if (b.dataset.q === q) { esconder(b); b.setAttribute('aria-label', 'Cavalete'); } });
     };
     cav.forEach(b => b.addEventListener('pointerdown', e => {
       e.preventDefault(); const q = b.dataset.q; if (acabou || !q) return;
       esconder(b); b.classList.remove('pego'); void b.offsetWidth; b.classList.add('pego');
       const a = som();
-      if (q === 'tinta') { pegou = Math.max(0, pegou - 1); erroSom(); msg.textContent = 'Splash! Sujou tudo 😂'; resp.hidden = false; resp.style.setProperty('--x', `${20 + Math.random() * 60}%`); depois(700, () => { resp.hidden = true; }); }
+      if (q === 'bel' || q === 'primo') { pegou = Math.max(0, pegou - 1); erroSom(); msg.textContent = q === 'bel' ? 'Essa é a Bel! 😅 -1' : 'Esse é o primo do Theo! 😂 -1'; }
+      else if (q === 'tinta') { pegou = Math.max(0, pegou - 1); erroSom(); msg.textContent = 'Splash! Sujou tudo 😂'; resp.hidden = false; resp.style.setProperty('--x', `${20 + Math.random() * 60}%`); depois(700, () => { resp.hidden = true; }); }
       else { pegou += q === 'snow' ? 2 : 1; msg.textContent = q === 'snow' ? 'Au au! O Snow vale 2! 🐶' : ['Peguei! 😄', 'Achou! 🥰', 'Títia! 😂', 'Pego no flagra! 🎨'][Math.random() * 4 | 0];
         if (a) [523, 659, 784].forEach((f, k) => tom(f + (q === 'snow' ? 200 : 0), a.currentTime + k * .05, .12, 'triangle', .07)); }
       placar();
       if (pegou >= META) { acabou = true; pararJogo(); msg.textContent = 'Peguei o pintor! A Rad agradece 🖌️'; plim(); confete(); depois(1200, fim); }
     }));
-    const ritmo = () => { surgir(); if (!acabou) depois(Math.max(420, 820 - pegou * 35) * (.7 + Math.random() * .6), ritmo); };
+    const ritmo = () => { surgir(); if (!acabou) depois(Math.max(340, 700 - pegou * 30) * (.7 + Math.random() * .6), ritmo); };
     depois(600, ritmo);
     timers.push(setInterval(() => {
       if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
@@ -2744,32 +2807,35 @@ const JOGOS = {
     }).catch(() => {});
   },
   // Rangel e Ciane: forca das flores (3 palavras sorteadas; a dica revela uma letra e custa uma flor)
-  forca(fim, k = 0, lista = embaralhar(FORCA).slice(0, 3)) {
-    const { dica, p } = lista[k], norm = c => c.normalize('NFD').replace(/[̀-ͯ]/g, '');
-    let erros = 0; const chutes = new Set();
-    view(`<p class="kicker" style="white-space:nowrap">Palavra ${k + 1} de ${lista.length} · <span id="flores" class="flores-forca"></span></p><h2>${dica}</h2>
+  forca(fim, k = 0, lista = embaralhar(FORCA.filter(f => f.p.length >= 7)).slice(0, 3)) {
+    const { dica, p } = lista[k], norm = c => c.normalize('NFD').replace(/[̀-ͯ]/g, ''), MAXE = 4;
+    let erros = 0, tempo = 45, parou = false; const chutes = new Set();
+    view(`<p class="kicker" style="white-space:nowrap">Palavra ${k + 1} de ${lista.length} · ⏱ <span id="tmp">${tempo}</span>s · <span id="flores" class="flores-forca"></span></p><h2>${dica}</h2>
       <div class="slots" aria-live="polite">${[...p].map(() => '<span></span>').join('')}</div>
       <div class="letras">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l => `<button data-v="${l}">${l}</button>`).join('')}</div>
       <button class="ghost" id="dica-l">💡 Revelar uma letra (custa uma flor)</button>
-      <p class="note" id="msg" role="status">Cada letra errada faz uma flor murchar.</p>`, topoJogo());
+      <p class="note" id="msg" role="status">Só 4 flores e 45 segundos por palavra. Cada letra errada murcha uma.</p>`, topoJogo());
     const slots = [...app.querySelectorAll('.slots span')], msg = app.querySelector('#msg');
+    const perdeu = motivo => { parou = true; msg.textContent = `${motivo} Era ${p}. Vem outra palavra!`; app.querySelectorAll('.letras button, #dica-l').forEach(x => { x.disabled = true; });
+      const outra = embaralhar(FORCA.filter(f => f.p.length >= 7 && !lista.includes(f)))[0]; if (outra) lista = lista.map((f, i) => i === k ? outra : f); depois(1800, () => JOGOS.forca(fim, k, lista)); };
+    timers.push(setInterval(() => { if (parou) return; tempo--; app.querySelector('#tmp').textContent = tempo; if (tempo <= 0) { erroSom(); perdeu('O tempo acabou!'); } }, 1000));
     const tk = e => { const l = e.key.toUpperCase(); if (/^[A-Z]$/.test(l)) app.querySelector(`.letras button[data-v="${l}"]`)?.click(); };
     addEventListener('keydown', tk); limpar.push(() => removeEventListener('keydown', tk));
     const pintar = () => { [...p].forEach((c, i) => { const v = chutes.has(norm(c)); slots[i].textContent = v ? c : ''; slots[i].classList.toggle('cheio', v); });
-      app.querySelector('#flores').textContent = '🌸'.repeat(Math.max(0, 6 - erros)) + '🥀'.repeat(Math.min(6, erros)); };
+      app.querySelector('#flores').textContent = '🌸'.repeat(Math.max(0, MAXE - erros)) + '🥀'.repeat(Math.min(MAXE, erros)); };
     const checar = () => {
-      if ([...p].every(c => chutes.has(norm(c)))) { app.querySelector('.slots').classList.add('certo'); msg.textContent = 'Isso! 🌷'; app.querySelectorAll('.letras button, #dica-l').forEach(x => { x.disabled = true; }); depois(900, () => k + 1 < lista.length ? JOGOS.forca(fim, k + 1, lista) : fim()); return true; }
-      if (erros >= 6) { msg.textContent = `As flores murcharam! Era ${p}. Vem outra palavra!`; app.querySelectorAll('.letras button, #dica-l').forEach(x => { x.disabled = true; });
-        const outra = embaralhar(FORCA.filter(f => !lista.includes(f)))[0]; if (outra) lista = lista.map((f, i) => i === k ? outra : f); depois(1800, () => JOGOS.forca(fim, k, lista)); return true; }
+      if (parou) return true;
+      if ([...p].every(c => chutes.has(norm(c)))) { parou = true; app.querySelector('.slots').classList.add('certo'); msg.textContent = 'Isso! 🌷'; app.querySelectorAll('.letras button, #dica-l').forEach(x => { x.disabled = true; }); depois(900, () => k + 1 < lista.length ? JOGOS.forca(fim, k + 1, lista) : fim()); return true; }
+      if (erros >= MAXE) { perdeu('As flores murcharam!'); return true; }
     };
     on('.letras button', (l, b) => {
-      if (b.disabled) return; b.disabled = true; chutes.add(l);
+      if (b.disabled || parou) return; b.disabled = true; chutes.add(l);
       const tem = [...p].some(c => norm(c) === l); b.classList.add(tem ? 'acertou' : 'errou');
       if (!tem) { erros++; erroSom(); } else { const a = som(); if (a) tom(660, a.currentTime, .12, 'sine', .06); }
       pintar(); checar();
     });
     app.querySelector('#dica-l').onclick = () => {
-      const faltam = [...new Set([...p].map(norm).filter(c => /[A-Z]/.test(c) && !chutes.has(c)))]; if (!faltam.length || erros >= 5) return;
+      const faltam = [...new Set([...p].map(norm).filter(c => /[A-Z]/.test(c) && !chutes.has(c)))]; if (!faltam.length || erros >= MAXE - 1 || parou) return;
       const l = faltam[Math.random() * faltam.length | 0]; chutes.add(l); erros++;
       const b = app.querySelector(`.letras button[data-v="${l}"]`); if (b) { b.disabled = true; b.classList.add('acertou'); }
       pintar(); checar();
@@ -2780,27 +2846,31 @@ const JOGOS = {
   piadas(fim) {
     // não repete as piadas da última jogada: guarda as já vistas neste navegador
     let vistas = []; try { vistas = JSON.parse(localStorage.getItem('aventura-piadas')) || []; } catch {}
-    let pool = PIADAS.filter(q => !vistas.includes(q.p)); if (pool.length < 4) { pool = PIADAS; vistas = []; }
-    const escolha = embaralhar(pool).slice(0, 4);
+    let pool = PIADAS.filter(q => !vistas.includes(q.p)); if (pool.length < 8) { pool = PIADAS; vistas = []; }
+    const escolha = embaralhar(pool).slice(0, 8);
     try { localStorage.setItem('aventura-piadas', JSON.stringify([...vistas, ...escolha.map(q => q.p)])); } catch {}
     JOGOS.baloes(fim, 0, escolha);
   },
-  baloes(fim, k, lista, risadas = 0) {
+  baloes(fim, k, lista, risadas = 0, vidas = 3) {
     const q = lista[k]; let acabou = false, ult = 0;
-    view(`<p class="kicker">Piada ${k + 1} de ${lista.length} · 😂 ${'●'.repeat(risadas)}${'○'.repeat(lista.length - risadas)}</p><h2>${esc(q.p)}</h2>
+    const vel = 1 + k * .14;   // cada piada sobe mais rápido
+    const vidasTxt = () => '❤️'.repeat(vidas) + '🤍'.repeat(3 - vidas);
+    const perderVida = txt => { vidas--; app.querySelector('#vidas').textContent = vidasTxt(); erroSom(); msg.textContent = txt;
+      if (vidas <= 0) { acabou = true; pararJogo(); msg.innerHTML = 'Acabaram as vidas! O Diego quer contar tudo de novo 😂<br><button class="primary" id="denovo">Ouvir de novo</button>'; app.querySelector('#denovo').onclick = () => JOGOS.piadas(fim); } };
+    view(`<p class="kicker">Piada ${k + 1} de ${lista.length} · <span id="vidas">${vidasTxt()}</span></p><h2>${esc(q.p)}</h2>
       <div class="ceu-baloes" aria-label="Balões com as respostas"></div>
-      <p class="note" id="msg" role="status">Estoure o balão com a resposta certa antes que ele voe!</p>`, topoJogo());
+      <p class="note" id="msg" role="status">Estoure o balão certo antes que ele voe! Errar ou deixar fugir custa uma vida.</p>`, topoJogo());
     const ceu = app.querySelector('.ceu-baloes'), msg = app.querySelector('#msg'), H = ceu.clientHeight || 280;
     const CORES = embaralhar(['#ff6b8b', '#6bc5ff', '#ffd36b', '#8ff0b4', '#c77dff']);
     const faixas = embaralhar([18, 50, 82]);
-    const bs = embaralhar(q.o.map((t, j) => ({ t, j }))).map((o, i) => ({ ...o, x: faixas[i] + (Math.random() * 6 - 3), y: H * .35 + i * 75 + Math.random() * 40, v: 30 + Math.random() * 22, fs: Math.random() * 6 }));
+    const bs = embaralhar(q.o.map((t, j) => ({ t, j }))).map((o, i) => ({ ...o, x: faixas[i] + (Math.random() * 6 - 3), y: H * .55 + i * 60 + Math.random() * 40, v: (38 + Math.random() * 22) * vel, fs: Math.random() * 6 }));
     bs.forEach((b, i) => {
       b.el = document.createElement('button'); b.el.className = 'balao-r'; b.el.style.setProperty('--c', CORES[i]); b.el.style.left = `${b.x}%`;
       b.el.innerHTML = `<span>${esc(b.t)}</span>`; ceu.append(b.el);
       b.el.onclick = () => {
         if (acabou || b.fora) return;
-        if (b.j === q.c) { acabou = true; b.el.classList.add('estourou', 'certo'); plim(); depois(800, () => k + 1 < lista.length ? JOGOS.baloes(fim, k + 1, lista, risadas + 1) : fim()); msg.textContent = ['Kkkkk! 😂', 'O Diego riu sozinho! 🤣', 'A Fran revirou os olhos 🙄😂', 'Essa foi boa! 😆'][Math.random() * 4 | 0]; }
-        else { b.fora = true; b.el.classList.add('estourou'); erroSom(); msg.textContent = 'Essa não! Tenta outro balão.'; }
+        if (b.j === q.c) { acabou = true; b.el.classList.add('estourou', 'certo'); plim(); depois(800, () => k + 1 < lista.length ? JOGOS.baloes(fim, k + 1, lista, risadas + 1, vidas) : fim()); msg.textContent = ['Kkkkk! 😂', 'O Diego riu sozinho! 🤣', 'A Fran revirou os olhos 🙄😂', 'Essa foi boa! 😆'][Math.random() * 4 | 0]; }
+        else { b.fora = true; b.el.classList.add('estourou'); perderVida('Essa não! -1 vida. Tenta outro balão.'); }
       };
     });
     const loop = t => {
@@ -2808,7 +2878,7 @@ const JOGOS = {
       bs.forEach(b => {
         if (b.fora || (acabou && b.j === q.c)) return;
         b.y -= b.v * dt;
-        if (b.y < -110) { b.y = H + 10 + Math.random() * 40; b.v = Math.min(75, b.v + 6); b.x = Math.min(84, Math.max(16, b.x + (Math.random() * 16 - 8))); b.el.style.left = `${b.x}%`; }
+        if (b.y < -110) { if (b.j === q.c && !acabou) perderVida('A resposta certa fugiu! -1 vida'); if (acabou) return; b.y = H + 10 + Math.random() * 40; b.v = Math.min(110, b.v + 8); b.x = Math.min(84, Math.max(16, b.x + (Math.random() * 16 - 8))); b.el.style.left = `${b.x}%`; }
         b.el.style.transform = `translate(calc(-50% + ${Math.sin(t / 650 + b.fs) * 8}px), ${b.y}px)`;
       });
       quadro = requestAnimationFrame(loop);
@@ -2816,29 +2886,36 @@ const JOGOS = {
     quadro = requestAnimationFrame(loop);
   },
   // Jardineira: quebra-cabeça 3x3 com o quadro do casal; toque em duas peças para trocar
-  quebracabeca(fim) {
-    const N = 9, ok = o => o.every((v, i) => v === i);
-    let ordem; do ordem = embaralhar([...Array(N).keys()]); while (ok(ordem));
-    let sel = null, jogadas = 0;
-    view(`<p class="kicker">Jogadas: <span id="jog">0</span></p><h2>Monte o quadro!</h2>
-      <div class="quebra" role="group" aria-label="Quebra-cabeça de 9 peças">${ordem.map((_, i) => `<button class="peca" data-v="${i}"></button>`).join('')}<div class="espia" hidden></div></div>
+  quebracabeca(fim, img = null) {
+    const QUADROS = [['quebra-1', 'A biblioteca do castelo'], ['quebra-2', 'A biblioteca do castelo'], ['quebra-3', 'O Snow na feira das flores'], ['quebra-4', 'O Snow na feira das flores'],
+      ['quebra-5', 'Vocês dois no Maracanã'], ['quebra-6', 'Vocês dois no Maracanã'], ['quebra-7', 'O reino em festa'], ['quebra-8', 'O reino em festa'], ['quebra-9', 'O casamento no jardim'], ['quebra-10', 'O casamento no jardim']];
+    const [arq, nomeQ] = img || QUADROS[Math.random() * QUADROS.length | 0], url = `img/quebra/${arq}.webp`;
+    const L = 4, N = L * L, ok = (o, r) => o.every((v, i) => v === i) && r.every(x => x % 4 === 0);
+    let ordem, rot; do { ordem = embaralhar([...Array(N).keys()]); rot = ordem.map(() => Math.random() * 4 | 0); } while (ok(ordem, rot));
+    let sel = null, jogadas = 0, tempo = 180, acabou = false;
+    view(`<p class="kicker">Jogadas: <span id="jog">0</span> · ⏱ <span id="tmp">${tempo}</span>s</p><h2>Monte o quadro!</h2>
+      <div class="quebra q4" role="group" aria-label="Quebra-cabeça de 16 peças" style="--img:url(${url})">${ordem.map((_, i) => `<button class="peca" data-v="${i}"></button>`).join('')}<div class="espia" hidden></div></div>
       <button class="ghost" id="espiar">👀 Espiar o quadro (2)</button>
-      <p class="note" id="msg" role="status">Toque em uma peça e depois em outra para trocar as duas de lugar.</p>`, topoJogo());
-    let espiadas = 2; const btE = app.querySelector('#espiar'), espia = app.querySelector('.espia');
-    btE.onclick = () => { if (!espiadas || !espia.hidden) return; espiadas--; espia.hidden = false; btE.textContent = `👀 Espiar o quadro (${espiadas})`; btE.disabled = !espiadas; depois(1300, () => { espia.hidden = true; }); };
+      <p class="note" id="msg" role="status">Toque em duas peças para trocar. Toque duas vezes na mesma peça para girar.</p>`, topoJogo());
+    let espiadas = 2; const btE = app.querySelector('#espiar'), espia = app.querySelector('.espia'), msg = app.querySelector('#msg');
+    btE.onclick = () => { if (!espiadas || !espia.hidden) return; espiadas--; espia.hidden = false; btE.textContent = `👀 Espiar o quadro (${espiadas})`; btE.disabled = !espiadas; depois(1500, () => { espia.hidden = true; }); };
     const pecas = [...app.querySelectorAll('.peca')], tela = app.querySelector('.quebra');
-    const pintar = () => pecas.forEach((b, pos) => { const v = ordem[pos];
-      b.style.backgroundPosition = `${v % 3 * 50}% ${(v / 3 | 0) * 50}%`; b.classList.toggle('certa', v === pos);
-      b.setAttribute('aria-label', `Posição ${pos + 1}: peça ${v + 1}${v === pos ? ', no lugar' : ''}`); });
+    const pintar = () => pecas.forEach((b, pos) => { const v = ordem[pos], certa = v === pos && rot[pos] % 4 === 0;
+      b.style.backgroundPosition = `${v % L * 100 / (L - 1)}% ${(v / L | 0) * 100 / (L - 1)}%`; b.style.setProperty('--r', `${rot[pos] * 90}deg`); b.classList.toggle('certa', certa);
+      b.setAttribute('aria-label', `Posição ${pos + 1}: peça ${v + 1}${rot[pos] % 4 ? ', girada' : ''}${certa ? ', no lugar' : ''}`); });
     pintar();
     pecas.forEach((b, pos) => b.onclick = () => {
-      if (tela.classList.contains('pronto')) return;
+      if (acabou) return;
       if (sel === null) { sel = pos; b.classList.add('sel'); return; }
       pecas[sel].classList.remove('sel');
-      if (sel !== pos) { [ordem[sel], ordem[pos]] = [ordem[pos], ordem[sel]]; app.querySelector('#jog').textContent = ++jogadas; pintar(); }
-      sel = null;
-      if (ok(ordem)) { tela.classList.add('pronto'); app.querySelector('#msg').textContent = 'Que quadro lindo! Vocês dois no jardim.'; depois(1600, fim); }
+      if (sel === pos) rot[pos] = (rot[pos] + 1) % 4;
+      else { [ordem[sel], ordem[pos]] = [ordem[pos], ordem[sel]]; [rot[sel], rot[pos]] = [rot[pos], rot[sel]]; }
+      app.querySelector('#jog').textContent = ++jogadas; pintar(); sel = null;
+      const a = som(); if (a) tom(sel === pos ? 520 : 440, a.currentTime, .06, 'triangle', .05);
+      if (ok(ordem, rot)) { acabou = true; tela.classList.add('pronto'); msg.textContent = `Que quadro lindo! ${nomeQ} 🖼️`; plim(); depois(1700, fim); }
     });
+    timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
+      if (tempo <= 0) { acabou = true; msg.innerHTML = 'O tempo acabou! A Isabella tem outro quadro pra você.<br><button class="primary" id="denovo">Montar outro</button>'; app.querySelector('#denovo').onclick = () => JOGOS.quebracabeca(fim); } }, 1000));
   },
 
   // cantinhos: abre a brincadeira do lugar e, no fim, mostra a lembrança ganha
@@ -2870,17 +2947,28 @@ const JOGOS = {
       };
       return;
     }
-    if (l.tipo === 'roleta') {  // a roleta gira e para num prêmio sorteado
-      const P = l.premios, n = P.length, cores = ['#ff6b8b', '#ffd36b', '#6bc5ff', '#8ff0b4', '#c77dff', '#ff9f43'];
-      view(`<p class="kicker">${esc(l.nome)}</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
-        <div class="roleta-caixa"><i class="roleta-seta"></i><div class="roleta" id="roda" style="background:conic-gradient(${P.map((_, k) => `${cores[k % cores.length]} ${k * 360 / n}deg ${(k + 1) * 360 / n}deg`).join(',')})">${P.map((p, k) => `<span style="rotate:${(k + .5) * 360 / n}deg"><b>${p[0]}</b></span>`).join('')}</div></div>
-        <button class="primary" id="girar">🎡 Girar a roleta</button>`, topo);
-      app.querySelector('#girar').onclick = e => {
-        e.target.disabled = true; const k = Math.random() * n | 0, roda = app.querySelector('#roda');
-        roda.style.transform = `rotate(${360 * (5 + Math.random() * 2 | 0) - (k + .5) * 360 / n}deg)`;
-        const a = som(); if (a) for (let q = 0; q < 24; q++) tom(900 + (q % 2) * 200, a.currentTime + q * q * .006, .03, 'square', .03);
-        depois(4200, () => fecho(P[k]));
+    if (l.tipo === 'roleta') {  // a roleta gira sem parar; toque em Parar quando a ⭐ chegar na seta (3 chances, cada uma mais rápida)
+      const P = l.premios, n = P.length, alvo = Math.random() * n | 0, cores = ['#f6b0c0', '#fde3a0', '#b7d8f5', '#bdeccd', '#dcc3f2', '#ffc999'];
+      let chances = 3, ang = Math.random() * 360, vel = 300, parando = 0, parado = false, ult = 0;
+      view(`<p class="kicker">${esc(l.nome)} · chances: <span id="tent">${chances}</span></p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <div class="roleta-caixa"><i class="roleta-seta"></i><div class="roleta" id="roda" style="transition:none;background:conic-gradient(${P.map((_, k) => `${k === alvo ? '#e3ae4a' : cores[k % cores.length]} ${k * 360 / n}deg ${(k + 1) * 360 / n}deg`).join(',')})">${P.map((p, k) => `<span style="rotate:${(k + .5) * 360 / n}deg"><b>${k === alvo ? '⭐' : p[0]}</b></span>`).join('')}</div></div>
+        <button class="primary" id="girar">✋ Parar!</button><p class="note" id="msg" role="status">A ⭐ é o prêmio: ${P[alvo][0]} ${esc(P[alvo][1])}</p>`, topo);
+      const roda = app.querySelector('#roda'), bt = app.querySelector('#girar'), msg = app.querySelector('#msg');
+      const setor = () => Math.floor(((360 - ang % 360) % 360) / (360 / n));
+      const loop = t => {
+        const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t;
+        if (parando) { const v = vel * Math.max(0, parando / .45); ang += v * dt; parando = Math.max(0, parando - dt);
+          if (!parando) { parado = true; const k = setor();
+            if (k === alvo) { plim(); msg.textContent = 'Na mosca! ⭐'; return depois(700, () => fecho(P[alvo])); }
+            chances--; app.querySelector('#tent').textContent = chances; erroSom();
+            if (!chances) { msg.innerHTML = `Parou no ${P[k][0]}... não foi dessa vez!<br><button class="primary" id="de-novo">Tentar de novo</button>`; bt.hidden = true; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); return; }
+            msg.textContent = `Quase! Parou no ${P[k][0]}. Agora vai mais rápido...`; vel *= 1.35; depois(900, () => { parado = false; bt.disabled = false; }); } }
+        else if (!parado) ang += vel * dt;
+        roda.style.transform = `rotate(${ang}deg)`;
+        quadro = requestAnimationFrame(loop);
       };
+      quadro = requestAnimationFrame(loop);
+      bt.onclick = () => { if (parando || parado) return; bt.disabled = true; parando = .45; const a = som(); if (a) tom(700, a.currentTime, .08, 'square', .05); };
       return;
     }
     if (l.tipo === 'raspa') {  // raspadinha: raspe a camada dourada para ver o prêmio sorteado
@@ -2900,21 +2988,38 @@ const JOGOS = {
       cv.addEventListener('pointerup', () => { raspando = false; });
       return;
     }
-    if (l.tipo === 'remar') {  // toque nos remos alternando esquerda e direita; o barco vai até o meio do lago
-      let prog = 0, lado = null, tempo = 15, acabou = false;
-      view(`<p class="kicker">⏱ <span id="tmp">${tempo}</span>s</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
-        <div class="lago"><span class="barco" id="barco">🛶</span><i class="boia">🌸</i></div>
-        <div class="actions remos"><button class="ghost" data-v="e">${ICO.esq} Remo</button><button class="ghost" data-v="d">Remo ${ICO.dir}</button></div><p class="note" id="msg" role="status"></p>`, topo);
-      const barco = app.querySelector('#barco'), msg = app.querySelector('#msg');
-      on('.remos button', v => {
-        if (acabou) return;
-        if (v === lado) { msg.textContent = 'Alterna os remos! Um de cada vez.'; return; }
-        lado = v; prog = Math.min(100, prog + 6.5); barco.style.left = `${6 + prog * .78}%`; barco.style.rotate = v === 'e' ? '-6deg' : '6deg'; msg.textContent = '';
-        const a = som(); if (a) tom(v === 'e' ? 330 : 392, a.currentTime, .12, 'sine', .06);
-        if (prog >= 100) { acabou = true; pararJogo(); depois(600, () => fecho(l.premio)); }
-      });
+    if (l.tipo === 'remar') {  // 3 raias: cada remada joga o barco para um lado e dá impulso; desvie das pedras até a ilha
+      const W = 300, H = 380, META = 1600; let raia = 1, xb = 1, vel = 60, dist = 0, batidas = 0, acabou = false, ult = 0, pedras = [], prox = 0, tempo = 30, piscar = 0;
+      view(`<p class="kicker">⏱ <span id="tmp">${tempo}</span>s · 🪨 <span id="bat">0</span>/3</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
+        <canvas class="lago-c" width="${W}" height="${H}" aria-label="O lago com o barquinho e as pedras"></canvas>
+        <div class="actions remos"><button class="ghost" data-v="e">${ICO.esq} Remo</button><button class="ghost" data-v="d">Remo ${ICO.dir}</button></div><p class="note" id="msg" role="status">Três batidas e o barco volta pra margem.</p>`, topo);
+      const cv = app.querySelector('canvas'), g = cv.getContext('2d'), msg = app.querySelector('#msg'), RX = r => 50 + r * 100;
+      const remar = v => { if (acabou) return; raia = Math.max(0, Math.min(2, raia + (v === 'e' ? -1 : 1))); vel = Math.min(260, vel + 34);
+        const a = som(); if (a) tom(v === 'e' ? 330 : 392, a.currentTime, .1, 'sine', .06); };
+      on('.remos button', remar);
+      const tk = e => { if (e.key === 'ArrowLeft') remar('e'); if (e.key === 'ArrowRight') remar('d'); }; addEventListener('keydown', tk); limpar.push(() => removeEventListener('keydown', tk));
+      const loop = t => {
+        const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t;
+        if (!acabou) {
+          vel = Math.max(55, vel - 70 * dt); dist += vel * dt; xb += (raia - xb) * Math.min(1, dt * 10);
+          prox -= vel * dt; if (prox <= 0 && dist < META - 200) { const livre = Math.random() * 3 | 0; [0, 1, 2].filter(r => r !== livre && Math.random() < .75).forEach(r => pedras.push({ r, y: -30 })); prox = Math.max(120, 220 - dist / 14); }
+          pedras.forEach(pd => { pd.y += vel * dt; if (!pd.bateu && pd.y > H - 92 && pd.y < H - 40 && Math.abs(RX(pd.r) - RX(xb)) < 46) { pd.bateu = true; batidas++; vel = 40; piscar = .6; app.querySelector('#bat').textContent = batidas; erroSom();
+            if (batidas >= 3) { acabou = true; msg.innerHTML = 'Bateu demais! O barco voltou pra margem.<br><button class="primary" id="de-novo">Remar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } else msg.textContent = 'Pedra! Cuidado 🪨'; } });
+          pedras = pedras.filter(pd => pd.y < H + 40);
+          if (dist >= META) { acabou = true; pararJogo(); msg.textContent = 'Chegou na ilha das flores! 🌸'; depois(700, () => fecho(l.premio)); }
+        }
+        piscar = Math.max(0, piscar - dt);
+        g.fillStyle = '#3f8fb5'; g.fillRect(0, 0, W, H);
+        g.strokeStyle = '#ffffff33'; g.lineWidth = 2; for (let k = 0; k < 9; k++) { const y = ((k * 50 + dist * .9) % (H + 50)) - 25; g.beginPath(); g.moveTo(20 + (k * 37) % 240, y); g.quadraticCurveTo(40 + (k * 37) % 240, y - 6, 60 + (k * 37) % 240, y); g.stroke(); }
+        const ilhaY = H - 60 - (META - dist) * 1.1; if (ilhaY > -80) { g.fillStyle = '#7cc46b'; g.beginPath(); g.ellipse(W / 2, ilhaY, 120, 34, 0, 0, 7); g.fill(); g.font = '26px serif'; g.textAlign = 'center'; g.fillText('🌸🌷🌼🌸', W / 2, ilhaY + 8); }
+        g.font = '38px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; pedras.forEach(pd => g.fillText('🪨', RX(pd.r), pd.y));
+        if (!(piscar && (t / 80 | 0) % 2)) { g.save(); g.translate(RX(xb), H - 66); g.rotate((raia - xb) * .5); g.font = '48px serif'; g.fillText('🛶', 0, 0); g.restore(); }
+        g.fillStyle = '#ffffffcc'; g.fillRect(10, 10, (W - 20) * Math.min(1, dist / META), 6);
+        quadro = requestAnimationFrame(loop);
+      };
+      quadro = requestAnimationFrame(loop);
       timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
-        if (tempo <= 0) { acabou = true; msg.innerHTML = 'O barco voltou pra margem!<br><button class="primary" id="de-novo">Remar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
+        if (tempo <= 0) { acabou = true; msg.innerHTML = 'Escureceu antes de chegar na ilha!<br><button class="primary" id="de-novo">Remar de novo</button>'; app.querySelector('#de-novo').onclick = () => JOGOS.cantinho(l, ganhou); } }, 1000));
       return;
     }
     if (l.tipo === 'estrelas') {  // ligue as estrelas na ordem (arrastando ou tocando) e descubra o desenho escondido

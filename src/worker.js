@@ -9,7 +9,6 @@ const COROAS = ['193985f8a3c0a8dbc5a2367bb1358d6bb7cd6bd5356abad431f79a1ca1117c8
 const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
 const limpaNome = t => String(t || '').replace(/[<>&"]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
-const ehNomeDela = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().startsWith('vitoria');
 const inteiro = (v, min, max) => Number.isInteger(v) && v >= min && v <= max ? v : null;
 
 async function placar(req, env) {
@@ -17,8 +16,7 @@ async function placar(req, env) {
   let b; try { b = await req.json(); } catch { return json({ erro: 'json inválido' }, 400); }
   const id = String(b.id || ''); if (!/^[\w-]{8,64}$/.test(id)) return json({ erro: 'id inválido' }, 400);
   const coroa = typeof b.coroa === 'string' && COROAS.includes(await sha(b.coroa)) ? 1 : 0;
-  let nome = limpaNome(b.nome); if (nome.length < 2) return json({ erro: 'nome inválido' }, 400);
-  if (ehNomeDela(nome) && !coroa) nome = 'Fã da ' + nome;   // só a aniversariante usa o nome dela
+  const nome = limpaNome(b.nome); if (nome.length < 2) return json({ erro: 'nome inválido' }, 400);
   const lista = Array.isArray(b.recordes) ? b.recordes.slice(0, 40) : [], agora = Date.now(), ops = [];
   for (const r of lista) {
     const jogo = String(r.jogo || ''); if (!JOGOS.has(jogo)) continue;

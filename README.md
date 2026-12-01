@@ -48,7 +48,7 @@ Tocar em qualquer coisa do mapa (morador, cantinho, bicho ou nota) faz ela andar
 
 ## Ranking
 
-No começo cada pessoa diz o nome (a aniversariante entra pela pergunta secreta e aparece como Vitória 👑; ninguém mais pode usar o nome dela). O jogo marca o tempo de cada minijogo e cantinho (no show do Cayo vale a pontuação), o XP total e o tempo da aventura inteira (só com o jogo aberto na tela). O botão 🏆 abre o ranking: Pontos, Aventura (tempo) e Por jogo.
+No começo cada pessoa diz o nome. Quem digita Vitória recebe a pergunta secreta; acertando, entra como Vitória 👑 (carta, vales e prêmios); se tocar em "Não sou a aniversariante", entra como Vitória comum, sem coroa. Para quem não é ela, os pedaços da carta vêm lacrados e o final troca a carta, os vales, os prêmios, a despedida e o epílogo por uma cartinha do Junior que começa com o nome da pessoa (5 modelos, escolhido pelo id do aparelho) e a cena do reino em festa. O jogo marca o tempo de cada minijogo e cantinho (no show do Cayo vale a pontuação), o XP total e o tempo da aventura inteira (só com o jogo aberto na tela). O botão 🏆 abre o ranking: Pontos, Aventura (tempo) e Por jogo.
 
 Os recordes ficam no aparelho (`aventura-recordes-v5`) e vão para `POST /api/placar`; o placar vem de `GET /api/ranking`. O servidor está em `src/worker.js` com um banco D1 (`schema.sql`). Banco D1 `aventura-ranking` (id `0be41373-b862-4bc2-8552-05cad184497a`), ligado desde 30/11. Se o placar não responder, o ranking mostra só os recordes do próprio aparelho, e tudo o que ficou guardado sobe sozinho quando ele voltar.
 

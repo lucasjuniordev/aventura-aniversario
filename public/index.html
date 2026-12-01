@@ -1058,6 +1058,8 @@
   .rank-off { color:#8a5a00; }
   .link { border:0; background:none; padding:4px 2px; min-height:32px; font:inherit; font-weight:700; color:#8a3a2a; text-decoration:underline; cursor:pointer; }
   .rank-jogar { margin-top:12px; text-align:center; }
+  .pedaco.lacrado { font-style:normal; opacity:.85; }
+  .carta .assinatura { text-align:right; font-style:italic; }
   .final-rank { margin:18px 0 4px; text-align:center; } .final-rank p { margin:0 0 10px; }
 </style>
 </head>
@@ -2022,7 +2024,7 @@ function diario() {
     <p class="lembrancas">${(extra.lembrancas || []).map(p => `<span title="${esc(p[1])}">${p[0]} ${esc(p[1])}</span>`).join('') || '<i class="vazio">Ainda nenhuma. Toque nos cantinhos ilustrados espalhados pelos mapas.</i>'}</p>
     <h3>Missões extras (${MISSOES.filter(m => estado(m) === 'feita').length}/${MISSOES.length})</h3>
     <ol class="trilha">${MISSOES.map(m => `<li class="${estado(m) === 'feita' ? '' : 'nao'}">${estado(m) === 'feita' ? '✅' : estado(m) ? '⏳' : '❔'} <b>${m.quem}</b>${estado(m) ? `<small>${esc(m.pedido)}</small>` : '<small>Fale com ela no mapa dela</small>'}</li>`).join('')}</ol>
-    ${extra.fim ? '<h3>Seus vales</h3><div class="vales-box"></div>' : ''}
+    ${extra.fim && ehEla() ? '<h3>Seus vales</h3><div class="vales-box"></div>' : ''}
     <h3>Prêmios dos cantinhos</h3>${premiosHTML()}
     <h3>Conquistas (${extra.conq.length}/${CONQUISTAS.length})</h3>
     <div class="conqs">${CONQUISTAS.map(q => `<div class="${extra.conq.includes(q.id) ? '' : 'nao'}"><span>${q.ic}</span><div><b>${q.t}</b><br>${q.d}</div></div>`).join('')}</div>
@@ -2271,22 +2273,20 @@ function login(seguir) {
     <label class="login-l" for="nome">Seu nome</label>
     <input id="nome" class="login-i" type="text" maxlength="18" autocomplete="nickname" enterkeyhint="go" placeholder="Como você quer aparecer" value="${esc(nome || '')}">
     <p class="note nome-msg" role="alert"></p>
-    <div class="actions"><button class="primary" id="ir">Começar</button><button class="ghost" id="souela">Sou a ${ELA}, a aniversariante</button></div>`, crest);
+    <div class="actions"><button class="primary" id="ir">Começar</button></div>`, crest);
   const inp = app.querySelector('#nome'), msg = app.querySelector('.nome-msg');
   const ir = () => {
     const n = limpaNome(inp.value);
     if (n.length < 2) { msg.textContent = 'Escreva o seu nome (pelo menos 2 letras).'; inp.focus(); return; }
-    if (ehNomeDela(n)) { msg.textContent = `Esse nome é da aniversariante. Se for você, ${ELA}, toque em “Sou a ${ELA}”.`; return; }
-    quem = 'visita'; gravarJSON(QUEM, quem); definirNome(n); fecharPainel(); seguir();
-  };
-  app.querySelector('#ir').onclick = ir; inp.onkeydown = e => { if (e.key === 'Enter') ir(); };
-  app.querySelector('#souela').onclick = () => {
-    view(`<p class="kicker">Antes de começar</p><h2>Oi, aniversariante!</h2><p>Responda para liberar os seus presentes no final.</p>
-      ${formLogin()}<div class="actions"><button class="vale-bt" id="entrar">Entrar</button><button class="ghost" id="voltar">Voltar</button></div>`, crest);
+    const visita = () => { quem = 'visita'; gravarJSON(QUEM, quem); gravarJSON(COROA_K, null); definirNome(n); fecharPainel(); seguir(); };
+    if (!ehNomeDela(n)) return visita();
+    view(`<p class="kicker">Antes de começar</p><h2>É você, aniversariante?</h2><p>Se for, responda para liberar a carta e os presentes do final.</p>
+      ${formLogin()}<div class="actions"><button class="vale-bt" id="entrar">Entrar</button><button class="ghost" id="nao-sou">Não sou a aniversariante</button></div>`, crest);
     ligarLogin(app, () => { fecharPainel(); seguir(); });
-    app.querySelector('#voltar').onclick = () => login(seguir); aoFechar = () => login(seguir);
+    app.querySelector('#nao-sou').onclick = visita; aoFechar = () => login(seguir);
     app.querySelector('#resp').focus();
   };
+  app.querySelector('#ir').onclick = ir; inp.onkeydown = e => { if (e.key === 'Enter') ir(); };
   aoFechar = () => login(seguir);
   inp.focus({ preventScroll: true });
 }
@@ -2404,7 +2404,6 @@ function pedirNome(seguir) {
   const inp = app.querySelector('#nome'), msg = app.querySelector('.nome-msg');
   const ir = () => { const n = limpaNome(inp.value);
     if (n.length < 2) { msg.textContent = 'Escreva o seu nome (pelo menos 2 letras).'; return; }
-    if (ehNomeDela(n)) { msg.textContent = 'Esse nome é da aniversariante.'; return; }
     definirNome(n); rankCache = null; seguir(); };
   app.querySelector('#ir').onclick = ir; inp.onkeydown = e => { if (e.key === 'Enter') ir(); }; aoFechar = seguir; inp.select();
 }
@@ -2417,7 +2416,7 @@ function valesHTML() {
       ? `<span class="vale-ok">Resgatado em ${r[k].quando}</span><a class="vale-link" href="${linkVale(k, r[k])}" target="_blank" rel="noopener">Abrir a mensagem de novo</a>`
       : `<button class="vale-bt" data-a="resgatar">💌 Resgatar</button>`}</li>`).join('')}</ul>
     ${ehEla() ? '<p class="note">Cada vale pode ser resgatado uma vez. O resgate abre uma mensagem pronta no WhatsApp do ' + ELE + '.</p>'
-      : `<div class="vale-login"><p class="note">Os vales são só da aniversariante.</p><button class="ghost" data-a="souela">Sou a ${ELA}</button></div>`}`;
+      : ''}`;
 }
 function ligarVales(box) {
   box.innerHTML = valesHTML();
@@ -2433,8 +2432,7 @@ function ligarVales(box) {
       ligarVales(box);
     };
   });
-  const sou = box.querySelector('[data-a="souela"]');
-  if (sou) sou.onclick = () => { box.querySelector('.vale-login').innerHTML = `${formLogin()}<button class="vale-bt" id="entrar">Entrar</button>`; ligarLogin(box, () => ligarVales(box)); box.querySelector('#resp').focus(); };
+
 }
 // lista dos prêmios que ela ganhou nos cantinhos (roleta, raspadinha...), para o Junior dar de verdade depois
 function guardarPremio(premio, onde) { const r = lerJSON(PREMIOS_K, []); r.push({ ic: premio[0], nome: premio[1], onde, quando: agora() }); gravarJSON(PREMIOS_K, r); }
@@ -2499,7 +2497,7 @@ function capituloCompleto(ms, pts, novo) {
   cap++; xp += 100; salvar(); fanfarra(); confete(); recorde('geral', null, xp);
   const ultimo = cap >= CAPITULOS.length;
   view(`<p class="kicker">Pedaço ${i + 1} de ${CAPITULOS.length} encontrado!</p><div class="reward"><span class="reward-emo">${icoJogo(i)}</span></div>
-    <p class="pedaco">“${CARTA[i]}”</p><div><span class="xp">+100 XP</span>${lvl() > antes ? `<span class="xp">${ICO.subir} Nível ${lvl()}!</span>` : ''}${ms != null ? `<span class="xp">⏱ ${fmtT(ms)}${novo ? ' · recorde!' : ''}</span>` : pts != null ? `<span class="xp">🎸 ${pts} pts${novo ? ' · recorde!' : ''}</span>` : ''}</div>
+    ${ehEla() ? `<p class="pedaco">“${CARTA[i]}”</p>` : '<p class="pedaco lacrado">💌 Pedaço lacrado: só a aniversariante pode ler.</p>'}<div><span class="xp">+100 XP</span>${lvl() > antes ? `<span class="xp">${ICO.subir} Nível ${lvl()}!</span>` : ''}${ms != null ? `<span class="xp">⏱ ${fmtT(ms)}${novo ? ' · recorde!' : ''}</span>` : pts != null ? `<span class="xp">🎸 ${pts} pts${novo ? ' · recorde!' : ''}</span>` : ''}</div>
     <button class="primary">${ultimo ? 'A carta está completa! Ir ao castelo' : 'Guardar na mochila'}</button>`, `<div class="crest"><img class="face" src="img/aventureira.webp" alt=""></div>`, true);
   canal(`📜 <b>${esc(NPCS[i].nome)}</b> entregou o pedaço ${i + 1} da carta para <b>${ELA}</b>!`, 'sis');
   const voltar = () => { fecharPainel(); voar(i); aviso(ultimo ? 'O caminho para o castelo se abriu! ✨' : NPCS[cap].fase === fase ? `Agora fale com ${com(NPCS[cap])}!` : `✨ O caminho para ${FASES[fase + 1].nome} se abriu!`);
@@ -3481,21 +3479,32 @@ const JOGOS = {
 
 
 // ================= FINAL: o castelo e o prêmio =================
+// cartinha do final para quem não é a aniversariante: começa com o nome da pessoa; o modelo sai do id do aparelho (fica o mesmo se ela voltar)
+const CARTINHAS = [
+  n => [`Oi, ${n}!`, 'Que honra ter você atravessando o reino! Esse jogo eu fiz com muito carinho para o aniversário da minha esposa, a Vitória, e cada morador que você conheceu é alguém da nossa família de verdade.', 'A carta espalhada pelo caminho é só dela (por isso os pedaços vieram lacrados 😉), mas esta aqui é sua: obrigado por jogar, por aguentar as piadas do Diego e por não desistir dos pênaltis do Henrique.', 'Agora volta pro ranking e tenta bater o tempo de todo mundo!'],
+  n => [`Oi, ${n}!`, 'Você chegou ao castelo! 🏰 Se em algum momento você riu, se irritou com o Theo fujão ou cantou junto com a Luzia, missão cumprida.', 'Esse reino nasceu como presente de aniversário pra Vitória, e ver mais gente passeando por ele deixa tudo ainda mais especial.', 'Obrigado por fazer parte dessa festa. Volta sempre que quiser: o Snow vai estar esperando com a sandália na boca. 🩴'],
+  n => [`${n}, parabéns!`, 'Por decreto do escudeiro, você agora tem cidadania honorária do reino. 👑 Pode passear à vontade, fazer carinho no Snow e roubar pipoca da praça.', 'Esse jogo eu fiz pra minha esposa, a Vitória, contando a nossa história com a família inteira. Os pedaços da carta ficaram lacrados porque são só dela, mas o resto do reino é de quem quiser jogar.', 'Obrigado de coração por ter vindo até aqui!'],
+  n => [`Oi, ${n}!`, 'Confesso: quando comecei esse jogo, achei que só a Vitória ia jogar. Aí todo mundo quis jogar também, e olha você aqui, no fim da aventura. 😄', 'Cada mapa, cada morador e cada música tem um pedacinho da nossa história, e eu fico muito feliz de dividir isso com você.', 'Obrigado por jogar! Se quiser um desafio, entra no ranking e tenta a revanche nos jogos.'],
+  n => [`Oi, ${n}!`, 'Se você está lendo isso, sobreviveu à forca de palavras gigantes, aos balões do Diego e da Fran e ao grafite do Randerson. Respeito! 🫡', 'Essa aventura é um presente de aniversário pra minha esposa, a Vitória, e você acabou de atravessar o reino inteiro que eu fiz pra ela.', 'Obrigado por jogar e por deixar essa festa ainda maior. Até a próxima!'],
+];
+const cartinha = () => { let h = 0; for (const c of meuId) h = (h * 31 + c.charCodeAt(0)) >>> 0; return CARTINHAS[h % CARTINHAS.length](esc(nome || 'aventureiro')); };
 function final() {
   pararJogo(); fecharFala(); painel.hidden = true; document.body.classList.add('no-final');
   const f = document.getElementById('final');
   const clarao = document.createElement('div'); clarao.className = 'clarao'; document.body.append(clarao);
   setTimeout(() => {
-    f.innerHTML = `<div class="final-cena"><img src="img/final.webp" alt="${ELE}, o escudeiro, esperando no salão do castelo com flores e um bolo de aniversário">
-        <div class="final-titulo"><p class="kicker">${FINAL.kicker}</p><h1>${FINAL.titulo}</h1></div></div>
+    const dela = ehEla();
+    f.innerHTML = `<div class="final-cena">${dela ? `<img src="img/final.webp" alt="${ELE}, o escudeiro, esperando no salão do castelo com flores e um bolo de aniversário">` : '<img src="img/quebra/quebra-7.webp" alt="O reino em festa à noite, com fogos sobre o castelo">'}
+        <div class="final-titulo">${dela ? `<p class="kicker">${FINAL.kicker}</p><h1>${FINAL.titulo}</h1>` : '<p class="kicker">Fim da aventura</p><h1>Você chegou ao castelo!</h1>'}</div></div>
       <button class="ouvir" id="ouvir">🎵 Tocar “A Bênção”</button>
       <div class="card final-carta">
-        <div class="carta"><h2 class="title">A carta do escudeiro</h2>${CARTA.map(t => `<p class="abre">${t}</p>`).join('')}<div class="selo" aria-hidden="true">♥</div></div>
+        ${dela ? `<div class="carta"><h2 class="title">A carta do escudeiro</h2>${CARTA.map(t => `<p class="abre">${t}</p>`).join('')}<div class="selo" aria-hidden="true">♥</div></div>
         <p class="premio">${FINAL.premio}</p>
         <div class="vales-box"></div>
         <h3 class="premios-t">E os prêmios que você ganhou pelo caminho</h3>${premiosHTML()}
         <p class="despedida">${FINAL.despedida}</p>
-        <div class="epilogo"><h3>Epílogo</h3><p>${FINAL.epilogo}</p></div>
+        <div class="epilogo"><h3>Epílogo</h3><p>${FINAL.epilogo}</p></div>`
+        : `<div class="carta"><h2 class="title">Uma cartinha pra você</h2>${cartinha().map(t => `<p class="abre">${t}</p>`).join('')}<p class="abre assinatura">Um abraço,<br>${ELE}, o escudeiro</p><div class="selo" aria-hidden="true">♥</div></div>`}
         <div class="creditos"><h3>Os moradores desta aventura</h3><ul class="elenco">${CREDITOS.map(([a, b, im], k) => `<li style="animation-delay:${k * .12}s"><span class="fotos">${im.split(',').map(x => `<img src="img/${x}.webp" alt="">`).join('')}</span><b>${esc(b)}</b><small>${esc(a)}</small></li>`).join('')}</ul><p class="creditos-fim">nada acontece por acaso</p></div>
         <div class="final-rank"><p>${extra.fim ? '' : `Você terminou em <b>${fmtT(extra.tempo || 0)}</b> com <b>${xp} XP</b>.`}</p><button class="vale-bt" id="ver-rank">🏆 Ver o ranking</button></div>
         <div class="actions"><button class="primary" id="vila-de-novo">Passear pelo reino</button><button class="ghost" id="recomecar">Jogar a aventura de novo</button></div>
@@ -3506,7 +3515,7 @@ function final() {
     const ouvir = f.querySelector('#ouvir'); ouvir.onclick = () => { pararMusica(); tocarMusica('final', true); ouvir.textContent = '🎵 Tocando “A Bênção”'; };
     setTimeout(() => { if (!mudo) ouvir.click(); }, 1800);  // ainda dentro do toque que abriu o final, para o celular deixar tocar
     if (!extra.fim) recorde('geral', extra.tempo || null, xp);
-    extra.fim = true; salvar(); ligarVales(f.querySelector('.vales-box'));
+    extra.fim = true; salvar(); if (dela) ligarVales(f.querySelector('.vales-box'));
     f.querySelector('#ver-rank').onclick = () => { f.hidden = true; chamarEscudeiro(); ranking('tempo'); };
     f.querySelector('#vila-de-novo').onclick = () => { f.hidden = true; chamarEscudeiro(); canal(`💞 <b>${ELE}</b> agora passeia pelo reino com <b>${ELA}</b>!`, 'conq'); };
     f.querySelector('#recomecar').onclick = () => { try { localStorage.removeItem(CHAVE); } catch {} for (let k = BICHOS.length - 1; k >= 0; k--) if (BICHOS[k].segue) BICHOS.splice(k, 1); f.hidden = true; cap = -1; xp = 0; extra = novoExtra(); fase = 0; Object.assign(heroi, FASES[0].inicio); desenharFase(); start(); };

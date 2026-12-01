@@ -301,9 +301,13 @@
   .brilho { position:absolute; width:.7cqh; height:.7cqh; border-radius:50%; background:#fff3b0; box-shadow:0 0 1.2cqh .4cqh #ffe08a; pointer-events:none; z-index:1500;
     animation:vagalume 8s ease-in-out infinite; }
   @keyframes vagalume { 0%, 100% { opacity:0; transform:translate(0, 0); } 20% { opacity:.9; } 50% { opacity:.4; transform:translate(3cqh, -4cqh); } 80% { opacity:.9; transform:translate(-2cqh, -1cqh); } }
-  .nuvem { position:absolute; width:70%; height:22%; border-radius:50%; background:radial-gradient(#0b0f2438, transparent 70%); pointer-events:none; z-index:1400; animation:nuvem 46s linear infinite; }
+  body.mapa-pausado .mundo *, body.mapa-pausado .mundo *::before, body.mapa-pausado .mundo *::after { animation-play-state:paused !important; }
+  .heroi, .bicho { will-change:transform; }
+  /* decorações animadas em camada própria: o brilho/sombra é desenhado uma vez e só a camada se mexe */
+  .nota, .lugar span, .brilho, .borboleta, .nota::before, .lugar::before { will-change:transform, opacity; }
+  .nuvem { position:absolute; width:70%; height:22%; border-radius:50%; background:radial-gradient(#0b0f2438, transparent 70%); pointer-events:none; z-index:1400; animation:nuvem 46s linear infinite; left:0; will-change:transform; }
   .nuvem.n1 { top:18%; } .nuvem.n2 { top:58%; animation-delay:-23s; animation-duration:58s; }
-  @keyframes nuvem { from { left:-75%; } to { left:105%; } }
+  @keyframes nuvem { from { transform:translateX(-107%); } to { transform:translateX(150%); } }
   .portao.aberto::before { content:''; position:absolute; inset:-40% -60%; border-radius:50%; background:radial-gradient(#ffe7a0cc, transparent 65%); animation:portal 1.6s ease-in-out infinite alternate; z-index:-1; }
 
   /* topo: perfil, pedaços da carta e som */
@@ -426,14 +430,13 @@
   @media (prefers-reduced-motion:reduce) { .mundo .npc img, .brilho, .nuvem, .borboleta, .bicho img, .peca { animation:none !important; transition:none !important; } }
 
   /* ===== mundo vivo: entardecer, moradores olhando, notas, lugares ===== */
-  .mundo::after { content:''; position:absolute; inset:0; z-index:1700; pointer-events:none; background:linear-gradient(180deg, #ff9a4a, #ffcf7a 45%, #7a4bd0); mix-blend-mode:soft-light; opacity:0; animation:entardecer 180s ease-in-out infinite alternate; }
-  @keyframes entardecer { 0%, 30% { opacity:0; } 100% { opacity:.6; } }
+
   .mundo .npc.olha img { scale:-1 1; }
   .nota { position:absolute; translate:-50% -100%; width:max(22px, 2.8cqh); height:max(22px, 2.8cqh); border:0; padding:0; border-radius:50%; display:grid; place-items:center; cursor:pointer;
     font-size:max(13px, 1.8cqh); color:#fff; background:radial-gradient(circle at 40% 35%, #fff6c8, #e3ae4a 55%, #9a6a1f); box-shadow:0 0 8px #ffe08acc, 0 2px 3px #0006; animation:flutuar 2.2s ease-in-out infinite; }
   .nota.pegou { animation:pegar .6s ease forwards; pointer-events:none; }
   @keyframes flutuar { 50% { transform:translateY(-6px); } }
-  @keyframes pegar { to { transform:translateY(-40px) scale(1.6); opacity:0; } }
+  @keyframes pegar { to { transform:translateY(calc(var(--y, 0px) - 40px)) scale(1.6); opacity:0; } }
   .lugar { position:absolute; translate:-50% -100%; border:0; background:none; padding:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; -webkit-tap-highlight-color:transparent; }
   .lugar span { font-size:max(26px, 4cqh); filter:drop-shadow(0 0 8px #ffe08a); animation:flutuar 1.8s ease-in-out infinite; }
   .lugar small { font:800 max(11px, 1.35cqh)/1.1 'Alegreya Sans', sans-serif; color:#2a1a06; background:linear-gradient(#ffe79a, var(--gold)); border:2px solid #fff4da; border-radius:9px; padding:2px 8px; white-space:nowrap; }
@@ -877,7 +880,7 @@
   .pista-f { position:relative; height:100%; border-left:1px solid #ffffff14; border-right:1px solid #ffffff14; touch-action:none; cursor:pointer; }
   .pista-f .alvo { position:absolute; left:50%; bottom:18px; width:min(46px, 82%); aspect-ratio:1; translate:-50% 50%; border-radius:50%; border:4px solid var(--c); background:radial-gradient(#fff3 0 30%, transparent 32%), #0006; box-shadow:0 0 10px var(--c); }
   .pista-f.toque .alvo { animation:bate .18s ease; } @keyframes bate { 50% { background:var(--c); scale:1.12; } }
-  .nota-g { position:absolute; left:50%; width:min(40px, 74%); aspect-ratio:1; translate:-50% -50%; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff 0 12%, var(--c) 40%, color-mix(in srgb, var(--c), #000 35%) 75%); border:3px solid #fff; box-shadow:0 0 10px var(--c), 0 3px 0 #0006; }
+  .nota-g { position:absolute; top:0; transform:translateY(var(--y, -40px)); will-change:transform; left:50%; width:min(40px, 74%); aspect-ratio:1; translate:-50% -50%; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff 0 12%, var(--c) 40%, color-mix(in srgb, var(--c), #000 35%) 75%); border:3px solid #fff; box-shadow:0 0 10px var(--c), 0 3px 0 #0006; }
   .nota-g.ok { animation:pegar .25s ease forwards; } .nota-g.erro { opacity:.2; filter:grayscale(1); }
   .estrada .juizo { position:absolute; left:0; right:0; top:30%; text-align:center; font:900 24px 'Alegreya Sans', sans-serif; text-shadow:0 0 12px #000; z-index:3; pointer-events:none; }
   .faisca { position:absolute; left:50%; bottom:18px; width:6px; height:6px; border-radius:50%; background:#fff; box-shadow:0 0 8px #ffe08a; animation:faisca .45s ease-out forwards; pointer-events:none; }
@@ -907,8 +910,9 @@
   .lugar span::after { bottom:-5px; width:62%; height:9px; border:0; border-radius:50%; background:#0006; z-index:-1; }
   .lugar::before { top:max(29px, 3.8cqh); width:max(58px, 7.6cqh); height:max(58px, 7.6cqh); }
   .lugar.visto span { background:none !important; } .lugar.visto span .ico-img { filter:saturate(.45) brightness(.95); }
-  .nota:not(.flor-m) { background:none !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; width:max(44px, 5.6cqh) !important; height:max(44px, 5.6cqh) !important;
-    filter:drop-shadow(0 0 6px #fff3b0) drop-shadow(0 4px 4px #0008); }
+  .nota:not(.flor-m) { background:none !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; width:max(44px, 5.6cqh) !important; height:max(44px, 5.6cqh) !important; }
+  /* o brilho fica só no desenho da nota (parado); o anel que pulsa fica fora do filtro, senão o brilho é refeito a cada quadro */
+  .nota:not(.flor-m) .ico-img { filter:drop-shadow(0 0 6px #fff3b0) drop-shadow(0 4px 4px #0008); }
   .nota:not(.flor-m) span, .nota .ico-img { width:100%; height:100%; }
   .nota:not(.flor-m)::before { inset:6%; border-radius:50%; }
   /* cantinhos novos */
@@ -1064,7 +1068,7 @@
 </style>
 </head>
 <body>
-<video class="bg" id="bg" src="img/cenario.mp4" poster="img/cenario.webp" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+<video class="bg" id="bg" data-src="img/cenario.mp4" poster="img/cenario.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
 <div class="jogo" id="jogo" aria-label="Vila: use o controle, as setas ou toque no mapa para andar"><div class="mundo" id="mundo"></div></div>
 <header class="topo" id="topo" aria-label="Progresso"></header>
 <div class="controles"><div class="stick" id="stick" aria-hidden="true"><i></i></div><button class="acao" id="acao" hidden></button></div>
@@ -1138,9 +1142,9 @@ const QUEM_DISSE = [
 ];
 // Cayo: músicas do show (estilo Guitar Hero); a batida é aproximada pelo bpm de cada música
 const SHOW = [
-  { m: "I'm a Believer", v: 'xCP7bCJxxm8', bpm: 80, ini: 32 },
-  { m: 'Adventure Of A Lifetime', v: '-5IXuIvDWu0', bpm: 112, ini: 20 },
-  { m: "Don't Stop Believin'", v: 'VcjzHMhBtf0', bpm: 119, ini: 60 },
+  { m: "I'm a Believer", v: 'xCP7bCJxxm8', bpm: 80, ini: 32, dur: 170 },   // dur: duração do vídeo em segundos (reserva; o jogo pergunta ao YouTube)
+  { m: 'Adventure Of A Lifetime', v: '-5IXuIvDWu0', bpm: 112, ini: 20, dur: 264 },
+  { m: "Don't Stop Believin'", v: 'VcjzHMhBtf0', bpm: 119, ini: 60, dur: 251 },
 ];
 // Rangel e Ciane: forca das flores (cada erro murcha uma flor)
 const FORCA = [
@@ -1632,7 +1636,7 @@ function medir() {
   if (f.h > f.w) { W = Math.round(Math.min(vw * 1.55, vh * 1.02)); H = Math.round(W * f.h / f.w); }
   else { H = Math.round(vh); W = Math.round(H * f.w / f.h); }  // deitado: ocupa a altura e anda para os lados
   mundoEl.style.width = `${W}px`; mundoEl.style.height = `${H}px`;
-  camera(true);
+  telaW = 0; camera(true); reposicionar();
 }
 function desenharFase() {
   const f = FASES[fase];
@@ -1647,7 +1651,7 @@ function desenharFase() {
       <span class="balao" aria-hidden="true"></span><img src="img/${n.img}.webp" alt=""><small><b>${n.nome}</b></small></button>`).join('')
     + `<button class="portao${fase < FASES.length - 1 ? ' saida' : ''}" style="left:${PORTAO.x}%;top:${PORTAO.y}%"><span class="balao" aria-hidden="true"></span></button>`
     + `<div class="heroi" id="heroi"><span class="sombra"></span><img src="img/heroi-vitoria.webp" alt="${ELA}, a aventureira"></div>`
-    + Array.from({ length: reduz ? 0 : 14 }, () => `<i class="brilho" style="left:${10 + Math.random() * 80}%;top:${10 + Math.random() * 80}%;animation-delay:${-Math.random() * 8}s;animation-duration:${6 + Math.random() * 6}s"></i>`).join('')
+    + Array.from({ length: reduz ? 0 : 8 }, () => `<i class="brilho" style="left:${10 + Math.random() * 80}%;top:${10 + Math.random() * 80}%;animation-delay:${-Math.random() * 8}s;animation-duration:${6 + Math.random() * 6}s"></i>`).join('')
     + aqui.map(b => { const m = b.missao && MISSOES.find(x => x.quem === b.nome), pend = m && estado(m) !== 'feita';
       return `<button class="bicho${m ? ' destaque' : ''}${pend ? ' agora' : ''}" data-b="${BICHOS.indexOf(b)}" aria-label="${b.nome}${pend ? ': tem um desafio' : ''}"><span class="sombra"></span>${m ? '<span class="balao" aria-hidden="true"></span>' : ''}<img src="img/${b.img}.webp" alt="" style="height:${b.h}cqh">${m ? `<small>${b.nome === 'Gabriela' ? 'Gabi' : b.nome}</small>` : ''}</button>`; }).join('')
     + (reduz ? '' : '<i class="nuvem n1"></i><i class="nuvem n2"></i>' + [[27, 55], [63, 30], [72, 80]].map(([x, y], i) => `<i class="borboleta" style="left:${x}%;top:${y}%;animation-delay:${-i * 2.3}s">🦋</i>`).join(''))
@@ -1655,7 +1659,7 @@ function desenharFase() {
   BICHOS.forEach(b => { b.el = null; });
   aqui.forEach(b => { const casa = b.segue ? heroi : b.casa;
     Object.assign(b, { x: casa.x, y: casa.y, alvo: null, espera: Math.random() * 2, esq: false, el: mundoEl.querySelector(`.bicho[data-b="${BICHOS.indexOf(b)}"]`) });
-    Object.assign(b.el.style, { left: `${b.x}%`, top: `${b.y}%`, zIndex: Math.round(b.y * 10) });
+
     b.el.onclick = e => { e.stopPropagation(); if (!pausado()) b.segue ? balaozinho(b) : tocarBicho(b); }; });
   mundoEl.querySelectorAll('.lugar').forEach(b => b.onclick = e => { e.stopPropagation(); const l = LUGARES[+b.dataset.l]; irAte(l, () => abrirLugar(l)); });
   mundoEl.querySelectorAll('.npc').forEach(b => b.onclick = e => { e.stopPropagation(); irAte(NPCS[+b.dataset.i], () => falarCom(+b.dataset.i)); });
@@ -1744,8 +1748,20 @@ function marcarAlvo(p) {
   mundoEl.append(m); setTimeout(() => m.remove(), 700);
 }
 let ultimo = 0, ultimaPoeira = 0, travado = 0;
+const escrito = new WeakMap();   // só escreve estilo quando o valor muda
+function posicionar(el, x, y, z) {
+  if (!el) return; const px = (x * W / 100).toFixed(1), py = (y * H / 100).toFixed(1), v = `${px}|${py}|${z}`, ant = escrito.get(el); if (ant === v) return;
+  if (ant === undefined) { el.style.left = '0'; el.style.top = '0'; }
+  escrito.set(el, v); el.style.transform = `translate3d(${px}px, ${py}px, 0)`; if (!ant || ant.split('|')[2] !== String(z)) el.style.zIndex = z;
+}
+function reposicionar() { const h = document.getElementById('heroi'); if (h) { escrito.delete(h); posicionar(h, heroi.x, heroi.y, Math.round(heroi.y * 10) + 1); }
+  BICHOS.forEach(b => { if (b.el) { escrito.delete(b.el); posicionar(b.el, b.x, b.y, b.falando ? 1600 : Math.round(b.y * 10)); } }); }
+let mapaPausado = false;
 function passo(t) {
   const dt = Math.min(.05, (t - (ultimo || t)) / 1000); ultimo = t;
+  const pausa = pausado();
+  if (pausa !== mapaPausado) { mapaPausado = pausa; document.body.classList.toggle('mapa-pausado', pausa); if (pausa) acaoEl.hidden = true; }
+  if (pausa && !painel.hidden) { ultimoT = t; requestAnimationFrame(passo); return; }   // um jogo ou cartão cobre o mapa: não gasta nada com ele
   let vx = joy.x + (teclas.has('d') - teclas.has('a')), vy = joy.y + (teclas.has('s') - teclas.has('w'));
   const manual = Math.hypot(vx, vy) > .15;
   if (manual) { alvo = null; aoChegar = null; }
@@ -1770,7 +1786,7 @@ function passo(t) {
     if (andou) { travado = 0; if (t - ultimaPoeira > 170 && !reduz) { ultimaPoeira = t; poeira(); } }
   } else el.classList.remove('andando');
   el.classList.toggle('esquerda', heroi.esq);
-  el.style.left = `${heroi.x}%`; el.style.top = `${heroi.y}%`; el.style.zIndex = Math.round(heroi.y * 10) + 1;
+  posicionar(el, heroi.x, heroi.y, Math.round(heroi.y * 10) + 1);
   passear(dt);
   camera(false);
   vizinho();
@@ -1853,11 +1869,11 @@ function bussolaEMapa() {
       // fica dentro da área livre: depois da coluna dos pedaços (esq.), antes dos botões (dir.), abaixo do topo e acima do botão de ação
       const x0 = 96, x1 = vw - 84, y0 = 150, y1 = vh - 130, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, ang = Math.atan2(sy - cy, sx - cx);
       const k = Math.min((x1 - cx) / Math.abs(Math.cos(ang) || 1e-6), (y1 - cy) / Math.abs(Math.sin(ang) || 1e-6));
-      bussolaEl.style.left = `${cx + Math.cos(ang) * k}px`; bussolaEl.style.top = `${cy + Math.sin(ang) * k}px`;
-      bussolaEl.querySelector('i').style.transform = `rotate(${ang * 180 / Math.PI + 90}deg)`;
+      const bx = Math.round(cx + Math.cos(ang) * k), by = Math.round(cy + Math.sin(ang) * k), br = Math.round(ang * 180 / Math.PI + 90), chave = `${bx}|${by}|${br}`;
+      if (bussolaEl.dataset.p !== chave) { bussolaEl.dataset.p = chave; bussolaEl.style.left = `${bx}px`; bussolaEl.style.top = `${by}px`; bussolaEl.querySelector('i').style.transform = `rotate(${br}deg)`; }
     }
   } else bussolaEl.hidden = true;
-  if (mini.hidden) return;
+  if (mini.hidden || performance.now() - (bussolaEMapa.t || 0) < 250) return; bussolaEMapa.t = performance.now();
   mini.innerHTML = NPCS.filter(n => n.aqui).map(n => `<i class="npcp" style="left:${n.x}%;top:${n.y}%"></i>`).join('')
     + LUGARES.filter(l => l.fase === fase).map(l => `<i class="lug" style="left:${l.x}%;top:${l.y}%"></i>`).join('')
     + (a ? `<i class="alvo" style="left:${a.x}%;top:${a.y}%"></i>` : '') + `<i class="eu" style="left:${heroi.x}%;top:${heroi.y}%"></i>`;
@@ -1938,7 +1954,7 @@ const esconde = {
   fim(achou) {
     const b = this.b; this.ativo = false; this.tick = null;
     Object.assign(b, { x: this.x, y: this.y, sumiu: false, alvo: null, espera: 2 }); b.el.classList.remove('sumiu');
-    b.el.style.left = `${b.x}%`; b.el.style.top = `${b.y}%`;
+    posicionar(b.el, b.x, b.y, Math.round(b.y * 10));
     balaozinho(b, achou ? 'Títia! 🥰' : 'Títia! 😄');
     if (achou) { conquistar('theo'); confete(); } else aviso('O tempo acabou! Toque no Theo para brincar de novo.');
   },
@@ -2062,7 +2078,7 @@ function passear(dt) {
     if (d <= v) { b.x = b.alvo.x; b.y = b.alvo.y; b.alvo = null; b.espera = 1.5 + Math.random() * 3.5; }
     else { b.x += dx / d * v / W * 100; b.y += dy / d * v / H * 100; if (Math.abs(dx) > 2) b.esq = dx < 0; }
     b.el.classList.toggle('andando', !!b.alvo); b.el.classList.toggle('esquerda', b.esq);
-    b.el.style.left = `${b.x}%`; b.el.style.top = `${b.y}%`; b.el.style.zIndex = b.falando ? 1600 : Math.round(b.y * 10);
+    posicionar(b.el, b.x, b.y, b.falando ? 1600 : Math.round(b.y * 10));
   });
 }
 function balaozinho(b, frase) {
@@ -2077,14 +2093,17 @@ function poeira() {
   const p = document.createElement('i'); p.className = 'poeira'; p.style.left = `${heroi.x}%`; p.style.top = `${heroi.y}%`;
   mundoEl.append(p); setTimeout(() => p.remove(), 600);
 }
+let telaW = 0, telaH = 0, camTxt = '';
+addEventListener('resize', () => { telaW = 0; });
 function camera(direto) {
-  const vw = jogoEl.clientWidth, vh = jogoEl.clientHeight;
+  if (!telaW) { telaW = jogoEl.clientWidth; telaH = jogoEl.clientHeight; }
+  const vw = telaW, vh = telaH;
   const hx = heroi.x * W / 100, hy = heroi.y * H / 100 - vh * .06;
   const tx = W <= vw ? (vw - W) / 2 : -Math.min(W - vw, Math.max(0, hx - vw / 2));
   const ty = H <= vh ? (vh - H) / 2 : -Math.min(H - vh, Math.max(0, hy - vh / 2));
   const k = direto || reduz ? 1 : .14;
   camX += (tx - camX) * k; camY += (ty - camY) * k;
-  mundoEl.style.transform = `translate3d(${camX.toFixed(1)}px, ${camY.toFixed(1)}px, 0)`;
+  const txt = `translate3d(${camX.toFixed(1)}px, ${camY.toFixed(1)}px, 0)`; if (txt !== camTxt) { camTxt = txt; mundoEl.style.transform = txt; }
 }
 // quem está perto? mostra o botão de ação
 function vizinho() {
@@ -2477,6 +2496,7 @@ async function falarCom(i) {
   if (i < cap) return falar(i, `Esse pedaço já é seu, ${ELA}! Corre, que o seu escudeiro está te esperando! 🏰`, [['Até mais!', 'primary']]);
   if (i > cap) return falar(i, `Ainda não é a minha vez! Primeiro fale com ${com(NPCS[cap])}.`, [['Entendi', 'primary']]);
   const c = CAPITULOS[cap];
+  if (c.jogo === 'grafite' && !MURO.src) MURO.src = 'img/muro.webp';   // começa a baixar o muro enquanto ela lê a fala
   const k = await falar(i, c.fala, [['Aceitar o desafio', 'primary'], ['Agora não', 'ghost']]);
   if (k !== 0) return;
   await faixaCapitulo(cap);
@@ -2536,7 +2556,7 @@ const depois = (ms, fn) => timers.push(setTimeout(fn, ms));
 const erroSom = () => { const a = som(); if (a) { tom(DO(-2), a.currentTime, .09, 'square', .06); tom(DO(-7), a.currentTime + .1, .2, 'square', .06); } };
 const topoJogo = () => cap < CAPITULOS.length ? iconeCap(cap) : topoLivre('🏰');
 
-const MURO = Object.assign(new Image(), { src: 'img/muro.webp' });  // carrega antes do grafite
+const MURO = new Image();  // o muro pintado só carrega quando o Randerson aparece (ver desenharFase)
 const JOGOS = {
   // 1. Charadas: três perguntas de múltipla escolha; errar não tem castigo
   charadas(fim, k = 0, lista = CHARADAS, nome = 'Pergunta') {
@@ -2553,6 +2573,7 @@ const JOGOS = {
   grafite(fim, rodada = 0, lista = null, tintaIni = 100) {
     const MOLDES = [{ t: 'ROS', f: 118 }, { t: 'RANDIM', f: 84 }, { t: 'E.T.', f: 130 }, { t: 'V♥L', f: 96 }, { t: '30', f: 160 }, { forma: 'coracao' }, { forma: 'estrela' }, { forma: 'coroa' }, { forma: 'nota' }];
     lista ||= [MOLDES[0], ...embaralhar(MOLDES.slice(1)).slice(0, 2)];
+    if (!MURO.src) MURO.src = 'img/muro.webp';
     const MUROS = [['#9c4a33', '#7a3624'], ['#6d6a75', '#55525c'], ['#a8794a', '#835a33'], ['#3f5c7a', '#2f465e'], ['#5b7a4a', '#465f39']];
     const molde = lista[rodada], ultima = rodada === lista.length - 1, [muro, junta] = MUROS[Math.random() * MUROS.length | 0];
     const toque = matchMedia('(pointer: coarse)').matches && 'DeviceMotionEvent' in window;
@@ -2725,21 +2746,24 @@ const JOGOS = {
     pararMusica();
     view(`<p class="kicker">O Show do Cayo</p><h2>Escolhe a música do show! 🎸</h2>
       <div class="answers">${SHOW.map((m, i) => `<button data-v="${i}">🎵 ${esc(m.m)}</button>`).join('')}</div>
-      <p class="note">As notas descem pela estrada no ritmo da música. Toque na faixa quando a nota chegar no círculo. Acertou 16 seguidas? Modo estrela!</p>`, topoJogo());
+      <p class="note">As notas descem pela estrada no ritmo da música, e o show vai até pelo menos a metade dela. Toque na faixa quando a nota chegar no círculo. Acertou 16 seguidas? Modo estrela!</p>`, topoJogo());
     on('.answers button', v => JOGOS.palco(fim, SHOW[+v]));
   },
   // Cayo: show estilo Guitar Hero numa estrada em perspectiva; a música toca no YouTube e as notas descem no ritmo dela
   palco(fim, o) {
     const NF = 4, BATIDA = 60 / o.bpm, QUEDA = 1.7, LEAD = 3, CORES = ['#3fd16a', '#ff4d5e', '#ffd23f', '#3d8bff'];
-    const PADRAO = []; let ultF = Math.random() * NF | 0;
-    for (let b = 0; b < 60; b++) {
-      if (b > 3 && b % 8 === 7 && Math.random() < .55) { PADRAO.push(null); continue; }
-      const f = Math.random() < .22 ? ultF : (ultF + (Math.random() < .5 ? 1 : NF - 1) * (1 + (Math.random() * 2 | 0))) % NF; PADRAO.push(ultF = f);
-    }
-    const notas = PADRAO.map((f, b) => f === null ? null : { f, t: LEAD + b * BATIDA }).filter(Boolean);
-    PADRAO.forEach((f, b) => { if (f !== null && b > 12 && Math.random() < .22) notas.push({ f: (f + 2) % NF, t: LEAD + (b + .5) * BATIDA }); });   // colcheias no meio
-    PADRAO.forEach((f, b) => { if (f !== null && b > 36 && Math.random() < .14) notas.push({ f: (f + 1) % NF, t: LEAD + b * BATIDA }); });         // acordes no fim
-    notas.sort((a, b) => a.t - b.t);
+    // as notas são geradas quando a música começa: o show dura pelo menos metade da música (ou o que sobra do vídeo depois do ponto de início)
+    const notas = []; let FIM_T = 60;
+    const gerar = dur => {
+      const nb = Math.max(16, Math.floor((dur - LEAD) / BATIDA)); let ultF = Math.random() * NF | 0;
+      const prox = () => (ultF = Math.random() < .25 ? ultF : (ultF + (Math.random() < .5 ? 1 : NF - 1)) % NF);
+      for (let b = 0; b < nb; b += 2) {   // uma nota a cada 2 batidas, com respiros
+        if (b > 4 && b % 16 === 14 && Math.random() < .6) continue;
+        notas.push({ f: prox(), t: LEAD + b * BATIDA });
+        if (b / nb > .4 && Math.random() < (o.bpm < 95 ? .45 : .25)) notas.push({ f: prox(), t: LEAD + (b + 1) * BATIDA });   // a partir do meio, às vezes uma no contratempo
+      }
+      notas.sort((a, b) => a.t - b.t); FIM_T = notas[notas.length - 1].t + 1.2;
+    };
     pararMusica();
     view(`<p class="kicker">🎸 No palco: ${esc(o.m)}</p><h2>O Show do Cayo!</h2>
       <div class="show-topo"><div class="show-yt" style="background-image:url(https://i.ytimg.com/vi/${o.v}/hqdefault.jpg)"><div id="ytshow"></div></div>
@@ -2751,9 +2775,8 @@ const JOGOS = {
     app.querySelector('.card').classList.add('ritmo', 'show');
     const estrada = app.querySelector('#estrada'), faixas = [...app.querySelectorAll('.pista-f')], juizo = app.querySelector('.juizo'), msg = app.querySelector('#msg');
     const ALT = () => faixas[0].clientHeight, LINHA = () => ALT() - 40;
-    notas.forEach(n => { n.el = document.createElement('i'); n.el.className = 'nota-g'; n.el.style.setProperty('--c', CORES[n.f]); n.el.style.top = '-40px'; faixas[n.f].append(n.el); });
     let inicio = Infinity, pontos = 0, acertos = 0, combo = 0, maior = 0, vida = 60, acabou = false, estrela = false;
-    const a = som(), FIM_T = notas[notas.length - 1].t + 1.2;
+    const a = som();
     const hud = () => { const mult = Math.min(4, 1 + (combo / 8 | 0)) * (estrela ? 2 : 1);
       app.querySelector('#pts').textContent = pontos; app.querySelector('#mult').textContent = `x${mult}`; app.querySelector('#vida').style.width = `${vida}%`;
       estrada.classList.toggle('estrela', estrela); return mult; };
@@ -2764,7 +2787,7 @@ const JOGOS = {
       faixas[f].classList.remove('toque'); void faixas[f].offsetWidth; faixas[f].classList.add('toque');
       const t = performance.now() / 1000 - inicio, n = notas.find(x => x.f === f && !x.feito && Math.abs(x.t - t) < .15);
       if (!n) { combo = 0; estrela = false; hud(); return; }
-      n.feito = true; n.el.classList.add('ok'); acertos++; maior = Math.max(maior, ++combo);
+      n.feito = true; n.el?.classList.add('ok'); depois(300, () => n.el?.remove()); acertos++; maior = Math.max(maior, ++combo);
       if (combo === 16 && !estrela) { estrela = true; julgar('⭐ Modo estrela!', '#ffe08a'); confete(); }
       const d = Math.abs(n.t - t), mult = hud(); pontos += (d < .06 ? 100 : 60) * mult; vida = Math.min(100, vida + 2); hud();
       if (!estrela || combo !== 16) julgar(d < .06 ? 'Perfeito!' : 'Boa!', d < .06 ? '#ffe08a' : '#8ff0b4');
@@ -2781,19 +2804,26 @@ const JOGOS = {
         <button class="primary" id="denovo">${ICO.play} Tocar de novo</button>`, topoJogo());
       app.querySelector('#denovo').onclick = () => JOGOS.guitarra(fim);
     };
+    const progEl = app.querySelector('#prog'); progEl.style.width = '100%'; progEl.style.transformOrigin = '0 50%'; progEl.style.transform = 'scaleX(0)';
+    let L = 0;
     const quadroD = () => {
-      const t = performance.now() / 1000 - inicio, L = LINHA();
-      app.querySelector('#prog').style.width = `${Math.min(100, t / FIM_T * 100)}%`;
-      notas.forEach(n => {
-        if (n.feito) return;
-        const y = L - (n.t - t) / QUEDA * L; n.el.style.top = `${y}px`;
-        if (t - n.t > .15) { n.feito = true; n.el.classList.add('erro'); combo = 0; estrela = false; vida = Math.max(0, vida - 7); hud(); julgar('Ops!', '#ff9aa2'); }
-      });
+      const t = performance.now() / 1000 - inicio;
+      progEl.style.transform = `scaleX(${Math.min(1, t / FIM_T).toFixed(3)})`;
+      for (const n of notas) {   // só mexe nas notas que estão na tela: cria quando entram e anda com transform (sem recalcular a página)
+        if (n.feito) continue;
+        if (n.t - t > QUEDA * 1.15) break;
+        if (!n.el) { n.el = document.createElement('i'); n.el.className = 'nota-g'; n.el.style.setProperty('--c', CORES[n.f]); faixas[n.f].append(n.el); }
+        n.el.style.setProperty('--y', `${(L - (n.t - t) / QUEDA * L).toFixed(1)}px`);
+        if (t - n.t > .15) { n.feito = true; n.el.classList.add('erro'); depois(600, () => n.el.remove()); combo = 0; estrela = false; vida = Math.max(0, vida - 6); hud(); julgar('Ops!', '#ff9aa2'); }
+      }
       if (vida <= 0) return encerrar(true);
       if (t < FIM_T) { quadro = requestAnimationFrame(quadroD); return; }
       encerrar(false);
     };
-    const comecar = () => { if (inicio !== Infinity) return; inicio = performance.now() / 1000; estrada.classList.add('tocando'); estrada.style.setProperty('--bat', `${BATIDA}s`); quadro = requestAnimationFrame(quadroD); };
+    const comecar = () => { if (inicio !== Infinity) return;
+      const total = player?.getDuration?.() || o.dur, resto = total - (o.ini || 0) - 2;
+      gerar(Math.max(40, Math.min(resto, Math.max(total / 2, 60)))); L = LINHA();
+      inicio = performance.now() / 1000; estrada.classList.add('tocando'); estrada.style.setProperty('--bat', `${BATIDA}s`); quadro = requestAnimationFrame(quadroD); };
     const bt = app.querySelector('#tocar'); let player = null;
     bt.onclick = () => { if (player?.playVideo) player.playVideo(); depois(2000, () => { if (inicio === Infinity) { bt.hidden = true; comecar(); } }); };
     depois(3000, () => { if (inicio === Infinity) bt.hidden = false; });
@@ -3525,7 +3555,9 @@ function final() {
 }
 
 const bg = document.getElementById('bg');
-if (reduz || navigator.connection?.saveData) { bg.removeAttribute('autoplay'); bg.preload = 'none'; bg.pause(); }
+// vídeo de fundo só no computador (tela larga), sem economia de dados e sem movimento reduzido; no celular fica a imagem parada (2,7 MB a menos e nada decodificando vídeo)
+if (!reduz && !navigator.connection?.saveData && matchMedia('(min-width: 900px) and (pointer: fine)').matches)
+  addEventListener('load', () => { bg.src = bg.dataset.src; bg.play().catch(() => {}); }, { once: true });
 montarMundo();
 start();
 emojificar(document.body);

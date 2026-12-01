@@ -40,11 +40,23 @@ Tocar em qualquer coisa do mapa (morador, cantinho, bicho ou nota) faz ela andar
 - Piadas (Diego e Fran): 8 piadas por jogo, 3 vidas; errar o balão ou deixar a resposta certa fugir custa uma vida, e cada piada sobe mais rápido. Banco com 46 piadas.
 - Forca (Rangel e Ciane): só palavras de 7 letras ou mais, 4 flores e 45 segundos por palavra.
 - Theo (Rad): mais rápido, até 3 ao mesmo tempo, e a Bel e o "primo" (Theo de roupa colorida) tiram ponto.
+- Show do Cayo: dura pelo menos metade da música (pergunta a duração ao YouTube; reserva em `SHOW[].dur`), com uma nota a cada 2 batidas e algumas no contratempo depois da metade.
 - Quebra-cabeça (Isabella): 4x4 com peças giradas (dois toques na mesma peça gira), 3 minutos, 10 quadros do Flow em `img/quebra/` (biblioteca, Snow na feira, casal no estádio, reino em festa e casamento).
 - Roleta: para no tempo certo com a ⭐ na seta, 3 chances, cada uma mais rápida.
 - Raspadinha: prêmios engraçados (vão para a lista do Junior).
 - Barquinho: 3 raias, desviar das pedras até a ilha (3 batidas e volta).
 - Revanche: na aba Por jogo do ranking, "Jogar de novo" para qualquer jogo já vencido; conta recorde e não mexe na história nem nos prêmios.
+
+## Desempenho (01/12)
+
+Medido com Playwright em tela de Pixel 7, CPU 6x mais lenta e 4G lenta (`qa/perf.js`, antes x depois, média de 2 rodadas):
+- O vídeo de fundo (2,7 MB) só carrega em computador; no celular fica a imagem parada.
+- Saiu a camada de entardecer com `mix-blend-mode` sobre o mapa inteiro (os mapas já têm a hora pintada).
+- Nuvens com `transform` (antes `left`); heroína e bichos andam com `transform` e só escrevem estilo quando mudam; câmera guarda o tamanho da tela.
+- Com um cartão ou jogo aberto, o mapa para de calcular e as animações dele pausam.
+- O brilho da nota musical saiu do contêiner (o anel animado fazia o filtro ser refeito a cada quadro); 8 vaga-lumes em vez de 14; decorações em camada própria.
+- Show do Cayo: notas criadas só quando entram na tela e movidas com `transform`.
+- Imagens recomprimidas (mapas ~45% menores); o muro do grafite só baixa quando o Randerson aparece.
 
 ## Ranking
 

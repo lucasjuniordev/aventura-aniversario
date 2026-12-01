@@ -830,6 +830,13 @@
   .raspa canvas { position:absolute; inset:0; width:100%; height:100%; cursor:pointer; }
   .raspa-premio { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:8px; text-align:center; }
   .raspa-premio span { font-size:46px; line-height:1; } .raspa-premio b { font:800 16px 'Alegreya Sans', sans-serif; color:var(--ink); }
+  .modal-lata { position:absolute; inset:0; z-index:20; display:grid; place-items:center; background:#2a180bb3; border-radius:inherit; }
+  .modal-lata[hidden] { display:none; }
+  .modal-lata > div { display:grid; justify-items:center; gap:6px; max-width:260px; padding:18px 20px; text-align:center; background:linear-gradient(#fffaf0, #f3e2bf); border:3px solid var(--gold); border-radius:18px; box-shadow:0 12px 30px #0008; animation:pop .25s ease; }
+  .modal-lata b { font:800 22px 'Alegreya Sans', sans-serif; color:#3a2416; } .modal-lata p { margin:0; font-size:17px; }
+  .lata-balanca { font-size:64px; line-height:1; animation:balanca .35s ease-in-out infinite alternate; transform-origin:50% 90%; }
+  @keyframes balanca { from { rotate:-22deg; translate:-6px 0; } to { rotate:22deg; translate:6px 0; } }
+  @media (prefers-reduced-motion:reduce) { .lata-balanca { animation:none; } }
   .lago-c { display:block; height:min(34vh, 330px); width:auto; max-width:100%; aspect-ratio:300 / 380; margin:8px auto; border-radius:14px; border:3px solid var(--gold3); }
   .cavalete img.primo { filter:hue-rotate(150deg) saturate(1.7) brightness(1.05); }
   .lago { position:relative; height:120px; margin:12px 0; border-radius:14px; overflow:hidden; background:repeating-linear-gradient(170deg, #7cc6e8 0 10px, #6bb6dc 10px 20px); border:3px solid var(--gold3); }
@@ -1302,9 +1309,9 @@ const FRASES = {
   'Snow': ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*traz a sandália na boca* 🩴', '*escondeu a sandália de novo* 🩴🤣', '*cadê a sandália?* 🐾😂', '*passou correndo* 🩴💨 kkkk'],
   'Manu': ['Oi, tia! 👋', 'Feliz aniversário! 🎈', 'Eu e a Isabela somos as floristas! 🌼'],
   'Rebeca': ['Olha as minhas flores! 🌸', 'Tia, você é uma princesa!', 'Lalalá! 🎶'],
-  'Anna Isabel': ['Guardei as lembranças do casamento! 💜', 'Feliz aniversário, tia!', 'Joga memória comigo?'],
-  'Gabriela': ['Alguém falou em bolo? 🍰', 'Hoje é dia de festa!', 'Tia, você está linda!'],
-  'Sthefany': ['Bora fazer chover pétalas? 🌸', 'Feliz aniversário, tia! 🎉', 'Você tá linda hoje!'],
+  'Anna Isabel': ['Guardei as lembranças do casamento! 💜', 'Feliz aniversário, mana!', 'Joga memória comigo, mana?'],
+  'Gabriela': ['Alguém falou em bolo? 🍰', 'Hoje é dia de festa, best!', 'Best, você está linda!'],
+  'Sthefany': ['Bora fazer chover pétalas? 🌸', 'Feliz aniversário, Vitória! 🎉', 'Você tá linda hoje, Vitória!'],
 };
 const DICAS = ['💡 Há 16 notas musicais escondidas pelo reino: cada uma é uma canção da família.', '💡 Toque no Theo para brincar de esconde-esconde.', '💡 Toque no Snow e jogue a sandália: é a brincadeira preferida dele.', '💡 A Gabi, a Sthefany e a Anna Isabel têm um desafio extra pra você: procure o ! nelas.', '💡 Na Vila, a pipoqueira e os outros cantinhos têm surpresas.', '💡 O botão ❤️ manda um coração pra quem estiver perto.'];
 // conquistas (aparecem no diário 📖)
@@ -1323,13 +1330,14 @@ const CONQUISTAS = [
   { id: 'todos', ic: '👨‍👩‍👧‍👦', t: 'A família toda', d: 'Conversou com a família toda' },
 ];
 // desafios extras: Anna Isabel, Gabi e Sthefany (cada uma com o seu minijogo; o ! aparece nelas até vencer)
+const CHAMA = { 'Anna Isabel': 'mana', 'Gabriela': 'best', 'Sthefany': 'Vitória' };   // como cada uma chama a aniversariante (as crianças falam tia)
 const MISSOES = [
   { quem: 'Sthefany', tipo: 'jogo', cena: 'jardim', jogo: f => JOGOS.petalas(f), conq: 'petalas',
-    pedido: 'Tia! Bora fazer uma chuva de pétalas pra você? Pega com a cesta as pétalas e os corações, e foge das abelhas! 🌸', fim: 'Que lindo, tia! Rainha das pétalas! 🌸👑' },
+    pedido: 'Vitória! Bora fazer uma chuva de pétalas pra você? Pega com a cesta as pétalas e os corações, e foge das abelhas! 🌸', fim: 'Que lindo, Vitória! Rainha das pétalas! 🌸👑' },
   { quem: 'Gabriela', tipo: 'jogo', cena: 'cozinha', jogo: f => JOGOS.bolo(f), conq: null,
-    pedido: 'Tia, aniversário sem bolo não existe! Me ajuda a empilhar as camadas? Toque na hora certa pra cada uma cair bem em cima da outra! 🍰', fim: 'Que bolo lindo, tia! Vou guardar o primeiro pedaço pra você! 🍰💕' },
+    pedido: 'Best, aniversário sem bolo não existe! Me ajuda a empilhar as camadas? Toque na hora certa pra cada uma cair bem em cima da outra! 🍰', fim: 'Que bolo lindo, best! Vou guardar o primeiro pedaço pra você! 🍰💕' },
   { quem: 'Anna Isabel', tipo: 'jogo', cena: 'galeria', jogo: f => JOGOS.memoria(f, PARES, topoLivre('💜')), conq: 'flores',
-    pedido: 'Tia! Eu guardei as lembranças do casamento, mas embaralhei tudo 🙈. Me ajuda a achar os pares?', fim: 'Achou tudo! Essas lembranças são minhas preferidas 💜' },
+    pedido: 'Mana! Eu guardei as lembranças do casamento, mas embaralhei tudo 🙈. Me ajuda a achar os pares?', fim: 'Achou tudo! Essas lembranças são minhas preferidas 💜' },
 ];
 const FLORES = [[24, 52], [58, 44], [24, 90]];  // na Vila
 // dentro do castelo: 3 salas antes de encontrar o escudeiro
@@ -1573,7 +1581,7 @@ const BICHOS = [
   { img: 'amb-snow', nome: 'Snow', fase: 8, h: 5.4, casa: { x: 60, y: 62 }, raio: 6, vel: .12, diz: ['Au au! ❤️', '*fica de guarda com o Cayo* 🐾', '*abana o rabo*'] },
   { img: 'amb-manu', nome: 'Manu', fase: 4, h: 6.2, casa: { x: 46, y: 54 }, raio: 5, vel: .07, diz: ['Oi, tia! 👋'] },
   { img: 'amb-rebeca', nome: 'Rebeca', fase: 2, h: 5.8, casa: { x: 44, y: 64 }, raio: 6, vel: .07, diz: ['Olha as minhas flores! 🌸'] },
-  { img: 'amb-anna', nome: 'Anna Isabel', fase: 5, h: 8.4, casa: { x: 64, y: 82 }, raio: 3, vel: .05, missao: true, diz: ['Feliz aniversário, tia! 💜'] },
+  { img: 'amb-anna', nome: 'Anna Isabel', fase: 5, h: 8.4, casa: { x: 64, y: 82 }, raio: 3, vel: .05, missao: true, diz: ['Feliz aniversário, mana! 💜'] },
   { img: 'amb-gabriela', nome: 'Gabriela', fase: 6, h: 8.4, casa: { x: 76, y: 60 }, raio: 4, vel: .05, missao: true, diz: ['Alguém falou em bolo? 🍰'] },
   { img: 'amb-sthefany', nome: 'Sthefany', fase: 6, h: 8.4, casa: { x: 62, y: 66 }, raio: 4, vel: .05, missao: true, diz: ['Bora fazer chover pétalas? 🌸'] },
   { img: 'amb-isabela', nome: 'Isabela', fase: 4, h: 6.4, casa: { x: 56, y: 57 }, raio: 5, vel: .07, diz: ['Eu e a Manu amamos flores! 🌷'] },
@@ -1659,7 +1667,7 @@ function desenharFase() {
     + (reduz ? '' : '<i class="nuvem n1"></i><i class="nuvem n2"></i>' + [[27, 55], [63, 30], [72, 80]].map(([x, y], i) => `<i class="borboleta" style="left:${x}%;top:${y}%;animation-delay:${-i * 2.3}s">🦋</i>`).join(''))
     + LUGARES.map((l, i) => l.fase !== fase ? '' : `<button class="lugar${extra.cantinhos.includes(l.id) ? ' visto' : ''}" data-l="${i}" style="left:${l.x}%;top:${l.y}%;z-index:${Math.round(l.y * 10)}" aria-label="${l.nome}"><span aria-hidden="true">${icoLugar(l)}</span><small>${l.nome}</small></button>`).join(''));
   BICHOS.forEach(b => { b.el = null; });
-  aqui.forEach(b => { const casa = b.segue ? heroi : b.casa;
+  aqui.forEach(b => { if (b.casaOrig) { clearInterval(b.esperaT); b.casa = b.casaOrig; b.raio = b.raioOrig; b.casaOrig = null; b.fugindo = b.buscando = b.parou = false; } const casa = b.segue ? heroi : b.casa;
     Object.assign(b, { x: casa.x, y: casa.y, alvo: null, espera: Math.random() * 2, esq: false, el: mundoEl.querySelector(`.bicho[data-b="${BICHOS.indexOf(b)}"]`) });
 
     b.el.onclick = e => { e.stopPropagation(); if (!pausado()) b.segue ? balaozinho(b) : tocarBicho(b); }; });
@@ -1918,12 +1926,42 @@ async function brincarBicho(b, texto, opcoes, item, frases) {
   balaozinho(b, frases[k - 1]); plim();
   if (k === 1 && ++extra.carinhos >= 5) conquistar('abracos'); salvar();
 }
-const depois2 = (ms, f) => setTimeout(f, ms);   // timer do mapa (não é limpo quando um jogo abre)
+const depois2 = (ms, f) => setTimeout(f, ms);
+// o Snow corre pro outro lado do mapa com a sandália e espera; quando ela chega perto, ele foge de novo ou finalmente larga
+function fugirSnow(b, vezes) {
+  if (!b.el) return;
+  b.casaOrig ||= b.casa; b.raioOrig ??= b.raio;
+  let longe = null, melhor = 0;
+  for (let k = 0; k < 80; k++) { const q = { x: 8 + Math.random() * 84, y: 18 + Math.random() * 72 }, d = Math.hypot(q.x - heroi.x, (q.y - heroi.y) * .8);
+    if (livre(q.x, q.y) && d > melhor) { melhor = d; longe = q; } }
+  if (!longe) longe = { x: b.x > 50 ? 15 : 85, y: b.y };
+  b.casa = longe; b.raio = 1.5; b.alvo = longe; b.espera = 0; b.vel = .42; b.fugindo = true; b.buscando = true;
+  if (!b.el.querySelector('.na-boca')) b.el.insertAdjacentHTML('beforeend', '<i class="na-boca" aria-hidden="true">🩴</i>');
+  risadas(b); balaozinho(b, vezes ? ['*fugiu de novo* 💨🤣', 'kkkk *nem pensar* 🩴', '*olé!* 🐾😂'][Math.random() * 3 | 0] : ['*fugiu com a sandália* 🩴🤣', '*foi embora com ela* 💨😂', '*finge que não ouviu* 🙈 kkkk'][Math.random() * 3 | 0]);
+  if (!vezes) canal('🐶 O Snow fugiu com a sandália pro outro lado! Vai atrás dele 😂', 'sis');
+  const inicio = performance.now();
+  clearInterval(b.esperaT);
+  b.esperaT = setInterval(() => {
+    if (!b.el || !b.el.isConnected) return soltar(false);
+    if (b.alvo) return;   // ainda correndo
+    b.buscando = false;
+    if (!b.parou) { b.parou = true; risadas(b, ['😂', '🤣', '😆', '🐾']); balaozinho(b, ['*parou e ficou te olhando* 👀😂', '*deitou em cima dela* 😴 kkkk', '*a sandália é dele* 👑🤣'][Math.random() * 3 | 0]); }
+    const perto = Math.hypot((b.x - heroi.x) * W / 100, (b.y - heroi.y) * H / 100) < U() * .12;
+    if (perto) { b.parou = false; if (vezes < 2 && Math.random() < .55) { clearInterval(b.esperaT); return fugirSnow(b, vezes + 1); } return soltar(true); }
+    if (performance.now() - inicio > 60000) soltar(false);   // cansou da brincadeira
+  }, 250);
+  function soltar(pegou) {
+    clearInterval(b.esperaT); b.fugindo = false; b.buscando = false; b.parou = false; b.vel = b.velAntes || b.vel;
+    if (b.casaOrig) { b.casa = b.casaOrig; b.raio = b.raioOrig; b.casaOrig = null; b.raioOrig = undefined; }
+    b.el?.querySelector('.na-boca')?.remove();
+    if (pegou && b.el) { risadas(b, ['😂', '🩴', '❤️']); balaozinho(b, ['*largou a sandália* 🩴😂', '*cansou e devolveu* 🥵🩴', 'Au! *pode pegar* 🩴🤣'][Math.random() * 3 | 0]); }
+  }
+}   // timer do mapa (não é limpo quando um jogo abre)
 function risadas(b, emos = ['😂', '🤣', '🩴', '😆']) { if (reduz || !b?.el) return;
   for (let n = 0; n < 6; n++) setTimeout(() => { const e = document.createElement('i'); e.className = 'emote'; e.textContent = emos[Math.random() * emos.length | 0];
     e.style.left = `${b.x + (Math.random() - .5) * 6}%`; e.style.top = `${b.y - 4 - Math.random() * 4}%`; mundoEl.append(e); setTimeout(() => e.remove(), 1500); }, n * 140); }
 function jogarBolinha(b, item = '🩴') {
-  if (b.buscando) return balaozinho(b, b.fugindo ? '*nem vem* 🩴🤣' : '*já tá correndo* 🐾');
+  if (b.buscando || b.fugindo) return balaozinho(b, b.fugindo ? '*nem vem* 🩴🤣' : '*já tá correndo* 🐾');
   b.el.querySelector('.na-boca')?.remove();
   let p;
   for (let k = 0; k < 20 && !p; k++) { const a = Math.random() * Math.PI * 2, r = 8 + Math.random() * 8, q = { x: heroi.x + Math.cos(a) * r, y: heroi.y + Math.sin(a) * r * .6 }; if (livre(q.x, q.y)) p = q; }
@@ -1936,18 +1974,11 @@ function jogarBolinha(b, item = '🩴') {
     if (b.alvo) return;
     clearInterval(busca); bola.remove();
     b.el.insertAdjacentHTML('beforeend', `<i class="na-boca" aria-hidden="true">${item}</i>`);   // sandália na boca
-    const foge = Math.random() < .8;   // o clássico: pega a sandália e não devolve
-    if (foge) {
-      let longe = null, melhor = 0;
-      for (let k = 0; k < 30; k++) { const a = Math.random() * Math.PI * 2, r = 14 + Math.random() * 16, q = { x: b.x + Math.cos(a) * r, y: b.y + Math.sin(a) * r * .6 };
-        const d = Math.hypot(q.x - heroi.x, q.y - heroi.y); if (livre(q.x, q.y) && d > melhor) { melhor = d; longe = q; } }
-      b.alvo = longe || { x: b.x + (b.x > heroi.x ? 10 : -10), y: b.y }; b.vel = .36; b.fugindo = true; risadas(b);
-      balaozinho(b, ['*fugiu com a sandália* 🩴🤣', '*foi embora com ela* 💨😂', '*finge que não ouviu* 🙈 kkkk'][Math.random() * 3 | 0]);
-    } else { b.alvo = { x: heroi.x + (heroi.x > 50 ? -4 : 4), y: heroi.y }; }
-    b.espera = 0;
-    const volta = setInterval(() => { if (b.alvo) return; clearInterval(volta); b.vel = b.velAntes; b.buscando = false; b.fugindo = false;
-      if (foge) { risadas(b, ['😂', '🤣', '😆', '🐾']); balaozinho(b, ['*não vai devolver* 🩴😂😂', '*deitou em cima dela* 😴 kkkk', '*a sandália é dele* 👑🤣'][Math.random() * 3 | 0]); depois2(6000, () => b.el?.querySelector('.na-boca')?.remove()); }
-      else { b.el.querySelector('.na-boca')?.remove(); balaozinho(b, '*devolveu! milagre!* 😱❤️'); }
+    const foge = Math.random() < .8;   // o clássico: pega a sandália e foge pra longe
+    if (foge) { b.vel = b.velAntes; b.buscando = false; if (++extra.bolas >= 3) conquistar('snow'); salvar(); return fugirSnow(b, 0); }
+    b.alvo = { x: heroi.x + (heroi.x > 50 ? -4 : 4), y: heroi.y }; b.espera = 0;
+    const volta = setInterval(() => { if (b.alvo) return; clearInterval(volta); b.vel = b.velAntes; b.buscando = false;
+      b.el.querySelector('.na-boca')?.remove(); balaozinho(b, '*devolveu! milagre!* 😱❤️');
       if (++extra.bolas >= 3) conquistar('snow'); salvar(); }, 200);
   }, 200);
 }
@@ -1988,12 +2019,12 @@ function premiar(m) {
 async function falarMissao(b) {
   const m = MISSOES.find(x => x.quem === b.nome), e = estado(m);
   if (m.tipo === 'jogo') {
-    const k = await falar(b, e === 'feita' ? 'Joga de novo comigo, tia? 🥰' : m.pedido, [[e === 'feita' ? 'Bora!' : 'Vamos!', 'primary'], ['Depois', 'ghost']]);
+    const k = await falar(b, e === 'feita' ? `Joga de novo comigo, ${CHAMA[b.nome] || 'tia'}? 🥰` : m.pedido, [[e === 'feita' ? 'Bora!' : 'Vamos!', 'primary'], ['Depois', 'ghost']]);
     if (k !== 0) return;
     cenaAtual = m.cena;
     return m.jogo(() => { fecharPainel(); if (m.conq) conquistar(m.conq); if (estado(m) !== 'feita') premiar(m); else ganharXp(10); balaozinho(b, m.fim); desenharFase(); });
   }
-  if (e === 'feita') return balaozinho(b, '💕 Obrigada de novo, tia!');
+  if (e === 'feita') return balaozinho(b, `💕 Obrigada de novo, ${CHAMA[b.nome] || 'tia'}!`);
   if ((m.tipo === 'flores' && extra.flores.length >= FLORES.length) || (m.tipo !== 'entregar' && e === 'pegou')) {
     await falar(b, m.fim, [['De nada! 🥰', 'primary']]); return premiar(m);
   }
@@ -2601,6 +2632,8 @@ const JOGOS = {
     view(`<p class="kicker">Muro ${rodada + 1} de ${lista.length} · ⏱ <span id="tmp">${tempo}</span>s · <span id="pct">0</span>% de ${META}%</p><h2>Grafite o muro!</h2>
       <canvas class="petalas" width="320" height="240" style="aspect-ratio:4/3;touch-action:none" aria-label="Passe o dedo por cima do molde para pintar"></canvas>
       <button class="primary" id="assinar" hidden>${ICO.pincel} Assinar a obra <b>★☆☆</b></button>
+      <div class="modal-lata" id="modal-lata" hidden role="alertdialog" aria-label="A tinta acabou"><div><span class="lata-balanca" aria-hidden="true">🥫</span><b>A tinta acabou!</b>
+        <p>${toque ? 'Balança o celular igual latinha de spray! 📳' : 'Sacode a lata pra encher de novo!'}</p><button class="vale-bt" id="sacudir-m" ${toque ? 'hidden' : ''}>🥫 Sacudir</button></div></div>
       <div class="lata"><span aria-hidden="true">🥫</span><div class="bar"><i id="tinta" style="width:${tinta}%"></i></div><button class="ghost" id="sacudir" ${toque ? 'hidden' : ''}>Sacudir a lata</button></div>
       <div class="cores" role="group" aria-label="Cor da lata">${CORES.map((c, i) => `<button data-v="${i}" class="${i ? '' : 'on'}" style="--c:${c}" aria-label="Cor ${i + 1}" aria-pressed="${!i}"></button>`).join('')}</div>
       <p class="note" id="msg" role="status">${toque ? 'Pinte por cima do molde. A tinta acabou? <b>Sacuda o celular</b> pra encher a lata! 📳' : 'Pinte por cima do molde antes do tempo acabar. A tinta acabou? Sacuda a lata!'}</p>`, topoJogo());
@@ -2629,9 +2662,12 @@ const JOGOS = {
     g.setLineDash([]); g.fillStyle = '#fff6'; alvos.forEach(a => { g.beginPath(); g.arc(a.x, a.y, 1.4, 0, 7); g.fill(); });
     on('.cores button', (v, b) => { cor = +v; app.querySelectorAll('.cores button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); });
     const mostrarTinta = () => { barra.style.width = `${tinta}%`; btS.classList.toggle('pulsa', tinta < 15); };
-    const encher = n => { if (feito) return; tinta = Math.min(100, tinta + n); sacudidas++; mostrarTinta(); btS.classList.remove('chacoalha'); void btS.offsetWidth; btS.classList.add('chacoalha');
+    const modal = app.querySelector('#modal-lata'), btSM = app.querySelector('#sacudir-m');
+    const avisar = () => { if (!modal.hidden || feito) return; modal.hidden = false; pintando = false; erroSom(); if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+      const t0 = sacudidas; depois(6000, () => { if (!modal.hidden && sacudidas === t0) btSM.hidden = false; }); };   // sacudiu e nada? aparece o botão
+    const encher = n => { if (feito) return; tinta = Math.min(100, tinta + n); if (!modal.hidden && tinta >= 60) { modal.hidden = true; plim(); msg.textContent = 'Lata cheia! Bora pintar 🎨'; } sacudidas++; mostrarTinta(); btS.classList.remove('chacoalha'); void btS.offsetWidth; btS.classList.add('chacoalha');
       const a = som(); if (a) [0, .05, .1].forEach(d => tom(1800 + Math.random() * 600, a.currentTime + d, .04, 'square', .02)); };
-    btS.onclick = () => encher(toque ? 12 : 25);
+    btS.onclick = () => encher(toque ? 12 : 25); btSM.onclick = () => encher(toque ? 12 : 25);
     // sacudir de verdade: o acelerômetro (no iPhone pede permissão no primeiro toque)
     let antes = null, ultS = 0, sentiu = false;
     const mexeu = e => { const a = e.accelerationIncludingGravity || e.acceleration; if (!a || a.x == null) return; sentiu = true;
@@ -2639,11 +2675,12 @@ const JOGOS = {
     if (toque) { addEventListener('devicemotion', mexeu); limpar.push(() => removeEventListener('devicemotion', mexeu)); }
     let pediu = false;
     const pedirSensor = () => { if (pediu || !toque) return; pediu = true;
-      const DM = window.DeviceMotionEvent; if (typeof DM?.requestPermission === 'function') DM.requestPermission().then(r => { if (r !== 'granted') btS.hidden = false; }).catch(() => { btS.hidden = false; });
-      depois(2500, () => { if (!sentiu) btS.hidden = false; }); };  // sem sensor: aparece o botão
+      const DM = window.DeviceMotionEvent; if (typeof DM?.requestPermission === 'function') DM.requestPermission().then(r => { if (r !== 'granted') btS.hidden = btSM.hidden = false; }).catch(() => { btS.hidden = btSM.hidden = false; });
+      depois(2500, () => { if (!sentiu) { btS.hidden = false; btSM.hidden = false; } }); };  // sem sensor: aparece o botão
     const pintar = e => {
       if (feito) return;
-      if (tinta <= 0) { msg.textContent = toque && btS.hidden ? 'A lata secou! Sacuda o celular 📳' : 'A lata secou! Sacuda a lata 🥫'; return; }
+      if (!modal.hidden) return;
+      if (tinta <= 0) { avisar(); return; }
       const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 320, y = (e.clientY - r.top) / r.height * 240;
       g.fillStyle = CORES[cor];
       for (let k = 0; k < 16; k++) { const a = Math.random() * 7, d = Math.random() * 13; g.globalAlpha = .7; g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, 2.4, 0, 7); g.fill(); }
@@ -2651,6 +2688,7 @@ const JOGOS = {
       g.globalAlpha = 1;
       const dentro = px[(Math.round(Math.min(239, Math.max(0, y))) * 320 + Math.round(Math.min(319, Math.max(0, x)))) * 4 + 3] > 128 || alvos.some(a => Math.hypot(a.x - x, a.y - y) < 9);
       tinta = Math.max(0, tinta - (dentro ? 1 : 2.6)); mostrarTinta();  // fora do molde gasta tinta à toa
+      if (tinta <= 0) avisar();
       if (!dentro && tinta > 0) msg.textContent = 'Fora do molde gasta tinta! Capricha no traço 🎯';
       alvos.forEach(a => { if (!a.ok && Math.hypot(a.x - x, a.y - y) < 15) a.ok = true; });
       const pct = Math.round(alvos.filter(a => a.ok).length / alvos.length * 100); app.querySelector('#pct').textContent = pct;

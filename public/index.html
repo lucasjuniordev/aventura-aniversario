@@ -1173,7 +1173,6 @@ const FORCA = [
 // Lucas: versículos de 1 Coríntios 13 (NVI) para montar palavra por palavra (ini = começo já escrito; fim = as palavras que ela monta)
 const VERSOS = [
   { ref: '1 Coríntios 13:4', ini: 'O amor é paciente,', fim: 'o amor é bondoso.' },
-  { ref: '1 Coríntios 13:5', ini: 'Não maltrata, não procura seus interesses,', fim: 'não se ira facilmente, não guarda rancor.' },
   { ref: '1 Coríntios 13:6', ini: 'O amor não se alegra com a injustiça,', fim: 'mas se alegra com a verdade.' },
   { ref: '1 Coríntios 13:7', ini: 'Tudo sofre,', fim: 'tudo crê, tudo espera, tudo suporta.' },
   { ref: '1 Coríntios 13:8', ini: 'O amor', fim: 'nunca perece.' },
@@ -1300,7 +1299,7 @@ const FRASES = {
   'Cayo': ['Arauto oficial do castelo, às ordens! 😎', 'Bora fazer um show? ✌️', 'Que show, hein? 🎸', 'Atenção, reino: hoje é dia de festa!'],
   'Isabela': ['Eu e a Manu amamos flores! 🌷', 'Joga memória comigo, tia?', 'Feliz aniversário! 💐'],
   'Theo': ['Títia! 🥰', 'Amo também! ❤️', 'Títia!', 'Hihihi! 😄'],
-  'Snow': ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*traz a sandália na boca* 🩴', '*escondeu a sandália de novo* 🩴😂', '*cadê a sandália?* 🐾', '*passou correndo* 🩴💨'],
+  'Snow': ['Au au! ❤️', 'Au! 🐾', '*abana o rabo*', '*traz a sandália na boca* 🩴', '*escondeu a sandália de novo* 🩴🤣', '*cadê a sandália?* 🐾😂', '*passou correndo* 🩴💨 kkkk'],
   'Manu': ['Oi, tia! 👋', 'Feliz aniversário! 🎈', 'Eu e a Isabela somos as floristas! 🌼'],
   'Rebeca': ['Olha as minhas flores! 🌸', 'Tia, você é uma princesa!', 'Lalalá! 🎶'],
   'Anna Isabel': ['Guardei as lembranças do casamento! 💜', 'Feliz aniversário, tia!', 'Joga memória comigo?'],
@@ -1920,8 +1919,11 @@ async function brincarBicho(b, texto, opcoes, item, frases) {
   if (k === 1 && ++extra.carinhos >= 5) conquistar('abracos'); salvar();
 }
 const depois2 = (ms, f) => setTimeout(f, ms);   // timer do mapa (não é limpo quando um jogo abre)
+function risadas(b, emos = ['😂', '🤣', '🩴', '😆']) { if (reduz || !b?.el) return;
+  for (let n = 0; n < 6; n++) setTimeout(() => { const e = document.createElement('i'); e.className = 'emote'; e.textContent = emos[Math.random() * emos.length | 0];
+    e.style.left = `${b.x + (Math.random() - .5) * 6}%`; e.style.top = `${b.y - 4 - Math.random() * 4}%`; mundoEl.append(e); setTimeout(() => e.remove(), 1500); }, n * 140); }
 function jogarBolinha(b, item = '🩴') {
-  if (b.buscando) return balaozinho(b, b.fugindo ? '*não vai devolver* 🩴😂' : '*já tá correndo* 🐾');
+  if (b.buscando) return balaozinho(b, b.fugindo ? '*nem vem* 🩴🤣' : '*já tá correndo* 🐾');
   b.el.querySelector('.na-boca')?.remove();
   let p;
   for (let k = 0; k < 20 && !p; k++) { const a = Math.random() * Math.PI * 2, r = 8 + Math.random() * 8, q = { x: heroi.x + Math.cos(a) * r, y: heroi.y + Math.sin(a) * r * .6 }; if (livre(q.x, q.y)) p = q; }
@@ -1939,13 +1941,13 @@ function jogarBolinha(b, item = '🩴') {
       let longe = null, melhor = 0;
       for (let k = 0; k < 30; k++) { const a = Math.random() * Math.PI * 2, r = 14 + Math.random() * 16, q = { x: b.x + Math.cos(a) * r, y: b.y + Math.sin(a) * r * .6 };
         const d = Math.hypot(q.x - heroi.x, q.y - heroi.y); if (livre(q.x, q.y) && d > melhor) { melhor = d; longe = q; } }
-      b.alvo = longe || { x: b.x + (b.x > heroi.x ? 10 : -10), y: b.y }; b.vel = .36; b.fugindo = true;
-      balaozinho(b, ['*fugiu com a sandália* 🩴🐾', '*foi embora com ela* 🩴💨', '*finge que não ouviu* 🩴🙈'][Math.random() * 3 | 0]);
+      b.alvo = longe || { x: b.x + (b.x > heroi.x ? 10 : -10), y: b.y }; b.vel = .36; b.fugindo = true; risadas(b);
+      balaozinho(b, ['*fugiu com a sandália* 🩴🤣', '*foi embora com ela* 💨😂', '*finge que não ouviu* 🙈 kkkk'][Math.random() * 3 | 0]);
     } else { b.alvo = { x: heroi.x + (heroi.x > 50 ? -4 : 4), y: heroi.y }; }
     b.espera = 0;
     const volta = setInterval(() => { if (b.alvo) return; clearInterval(volta); b.vel = b.velAntes; b.buscando = false; b.fugindo = false;
-      if (foge) { balaozinho(b, ['*não vai devolver* 🩴😂', '*deitou em cima dela* 🩴😴', '*agora a sandália é dele* 🩴👑'][Math.random() * 3 | 0]); depois2(6000, () => b.el?.querySelector('.na-boca')?.remove()); }
-      else { b.el.querySelector('.na-boca')?.remove(); balaozinho(b, '*devolveu (milagre!)* 🩴❤️'); }
+      if (foge) { risadas(b, ['😂', '🤣', '😆', '🐾']); balaozinho(b, ['*não vai devolver* 🩴😂😂', '*deitou em cima dela* 😴 kkkk', '*a sandália é dele* 👑🤣'][Math.random() * 3 | 0]); depois2(6000, () => b.el?.querySelector('.na-boca')?.remove()); }
+      else { b.el.querySelector('.na-boca')?.remove(); balaozinho(b, '*devolveu! milagre!* 😱❤️'); }
       if (++extra.bolas >= 3) conquistar('snow'); salvar(); }, 200);
   }, 200);
 }

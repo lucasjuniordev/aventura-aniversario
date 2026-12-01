@@ -426,6 +426,10 @@
   .quebra.q4 { grid-template-columns:repeat(4, 1fr); gap:2px; padding:2px; }
   .quebra.q4 .peca { background-image:var(--img); background-size:400% 400%; rotate:var(--r, 0deg); transition:background-position .25s, transform .15s, rotate .2s, box-shadow .15s; }
   .quebra.q4 .espia { background-image:var(--img); }
+  .quebra.carregando { position:relative; }
+  .quebra.carregando .peca { visibility:hidden; }
+  .quebra.carregando::before { content:'Pendurando o quadro…'; position:absolute; inset:0; display:grid; place-items:center; font:700 15px 'Alegreya Sans', sans-serif; color:#fff4da; }
+  .quebra.carregando { aspect-ratio:1; }
   .quebra.q4 .peca.certa::after { width:14px; height:14px; font-size:9px; right:2px; bottom:2px; }
   .quebra.pronto { gap:0; padding:0; box-shadow:0 0 0 4px var(--gold), 0 0 30px #ffd36e; }
   .quebra.pronto .peca { border-radius:0; box-shadow:none; }
@@ -2654,6 +2658,13 @@ const depois = (ms, fn) => timers.push(setTimeout(fn, ms));
 const erroSom = () => { const a = som(); if (a) { tom(DO(-2), a.currentTime, .09, 'square', .06); tom(DO(-7), a.currentTime + .1, .2, 'square', .06); } };
 const topoJogo = () => cap < CAPITULOS.length ? iconeCap(cap) : topoLivre('🏰');
 
+const QUADROS_ISA = [['quebra-1', 'A biblioteca do castelo'], ['quebra-2', 'A biblioteca do castelo'], ['quebra-3', 'O Snow na feira das flores'], ['quebra-4', 'O Snow na feira das flores'],
+      ['quebra-5', 'Vocês dois no Maracanã'], ['quebra-6', 'Vocês dois no Maracanã'], ['quebra-7', 'O reino em festa'], ['quebra-8', 'O reino em festa'], ['quebra-9', 'O casamento no jardim'], ['quebra-10', 'O casamento no jardim']];
+// o próximo quadro já fica sorteado e baixado antes da pessoa chegar na Isabella
+let quadroProx = null;
+const prepararQuadro = () => { quadroProx = QUADROS_ISA[Math.random() * QUADROS_ISA.length | 0]; Object.assign(new Image(), { src: `img/quebra/${quadroProx[0]}.webp` }).decode?.().catch(() => {}); };
+const proxQuadro = () => { const q = quadroProx || QUADROS_ISA[Math.random() * QUADROS_ISA.length | 0]; prepararQuadro(); return q; };
+(window.requestIdleCallback || (f => setTimeout(f, 3000)))(prepararQuadro, { timeout: 6000 });
 const MURO = new Image();  // o muro pintado só carrega quando o Randerson aparece (ver desenharFase)
 const JOGOS = {
   // 1. Charadas: três perguntas de múltipla escolha; errar não tem castigo
@@ -3026,9 +3037,7 @@ const JOGOS = {
   },
   // Jardineira: quebra-cabeça 3x3 com o quadro do casal; toque em duas peças para trocar
   quebracabeca(fim, img = null) {
-    const QUADROS = [['quebra-1', 'A biblioteca do castelo'], ['quebra-2', 'A biblioteca do castelo'], ['quebra-3', 'O Snow na feira das flores'], ['quebra-4', 'O Snow na feira das flores'],
-      ['quebra-5', 'Vocês dois no Maracanã'], ['quebra-6', 'Vocês dois no Maracanã'], ['quebra-7', 'O reino em festa'], ['quebra-8', 'O reino em festa'], ['quebra-9', 'O casamento no jardim'], ['quebra-10', 'O casamento no jardim']];
-    const [arq, nomeQ] = img || QUADROS[Math.random() * QUADROS.length | 0], url = `img/quebra/${arq}.webp`;
+    const [arq, nomeQ] = img || proxQuadro(), url = `img/quebra/${arq}.webp`;
     const L = 4, N = L * L, ok = (o, r) => o.every((v, i) => v === i) && r.every(x => x % 4 === 0);
     let ordem, rot; do { ordem = embaralhar([...Array(N).keys()]); rot = ordem.map(() => Math.random() * 4 | 0); } while (ok(ordem, rot));
     let sel = null, jogadas = 0, tempo = 180, acabou = false;
@@ -3053,8 +3062,11 @@ const JOGOS = {
       const a = som(); if (a) tom(sel === pos ? 520 : 440, a.currentTime, .06, 'triangle', .05);
       if (ok(ordem, rot)) { acabou = true; tela.classList.add('pronto'); msg.textContent = `Que quadro lindo! ${nomeQ} 🖼️`; plim(); depois(1700, fim); }
     });
-    timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
-      if (tempo <= 0) { acabou = true; msg.innerHTML = 'O tempo acabou! A Isabella tem outro quadro pra você.<br><button class="primary" id="denovo">Montar outro</button>'; app.querySelector('#denovo').onclick = () => JOGOS.quebracabeca(fim); } }, 1000));
+    // o relógio só começa quando a foto já apareceu (em internet lenta não perde tempo esperando)
+    const foto = new Image(); foto.src = url; tela.classList.add('carregando');
+    const comecar = () => { if (!tela.isConnected || !tela.classList.contains('carregando')) return; tela.classList.remove('carregando'); timers.push(setInterval(() => { if (acabou) return; tempo--; app.querySelector('#tmp').textContent = tempo;
+      if (tempo <= 0) { acabou = true; msg.innerHTML = 'O tempo acabou! A Isabella tem outro quadro pra você.<br><button class="primary" id="denovo">Montar outro</button>'; app.querySelector('#denovo').onclick = () => JOGOS.quebracabeca(fim); } }, 1000)); };
+    (foto.decode ? foto.decode() : Promise.reject()).then(comecar, () => { foto.complete ? comecar() : (foto.onload = foto.onerror = comecar); });
   },
 
   // cantinhos: abre a brincadeira do lugar e, no fim, mostra a lembrança ganha

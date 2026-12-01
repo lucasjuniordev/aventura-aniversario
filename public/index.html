@@ -218,6 +218,7 @@
   .aviso { position:absolute; left:50%; bottom:2.5%; translate:-50% 0; z-index:2000; width:max-content; max-width:90%; margin:0; pointer-events:none;
     font:700 15px/1.35 'Alegreya Sans', sans-serif; color:var(--ink); text-align:center; background:var(--parch);
     border:2px solid var(--gold); border-radius:12px; box-shadow:0 0 0 3px var(--wood), 0 8px 18px #0008; padding:8px 14px; animation:in .25s ease; }
+  button[hidden] { display:none !important; }   /* botões com estilo próprio também somem quando escondidos */
   .aviso[hidden] { display:none; }
 
   /* ---- diálogo por cima da vila ---- */
@@ -822,11 +823,11 @@
   .mira-barra .zona { position:absolute; top:3px; bottom:3px; border-radius:999px; background:linear-gradient(#fff2bf, #f0c45c); box-shadow:0 0 12px #ffd36e; }
   .mira-barra .seta { position:absolute; top:-10px; bottom:-10px; width:6px; translate:-50% 0; border-radius:3px; background:#fff; box-shadow:0 0 0 2px #a8323f, 0 0 10px #fff; }
   .roleta-caixa { position:relative; width:240px; height:240px; margin:10px auto 14px; }
-  @media (max-height:700px) { .roleta-caixa { width:160px; height:160px; margin:4px auto 8px; } .roleta span b { font-size:20px; left:-14px; width:28px; } }
   .roleta { width:100%; height:100%; border-radius:50%; border:6px solid var(--gold); box-shadow:0 0 0 4px var(--wood), 0 10px 20px #0007; transition:transform 4s cubic-bezier(.15,.85,.2,1); position:relative; }
   .roleta span { position:absolute; left:50%; top:50%; width:0; height:50%; transform-origin:0 0; }
   .roleta span b { position:absolute; left:-18px; top:62%; width:36px; text-align:center; font-size:26px; rotate:180deg; }
   .roleta-seta { position:absolute; left:50%; top:-14px; translate:-50% 0; z-index:2; border:13px solid transparent; border-top:24px solid #a8323f; filter:drop-shadow(0 2px 2px #0007); }
+  @media (max-height:700px) { .roleta-caixa { width:170px; height:170px; margin:4px auto 8px; } .roleta span b { font-size:17px; left:-12px; width:24px; top:58%; } }
   .raspa { position:relative; width:300px; max-width:100%; aspect-ratio:300 / 170; margin:10px auto 6px; border-radius:14px; overflow:hidden; border:3px solid var(--gold3); background:#fff8e6; }
   .raspa canvas { position:absolute; inset:0; width:100%; height:100%; cursor:pointer; }
   .raspa-premio { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:8px; text-align:center; }
@@ -3089,13 +3090,13 @@ const JOGOS = {
       const P = l.premios, n = P.length, alvo = Math.random() * n | 0, cores = ['#f6b0c0', '#fde3a0', '#b7d8f5', '#bdeccd', '#dcc3f2', '#ffc999'];
       let chances = 3, ang = Math.random() * 360, vel = 300, parando = 0, parado = false, ult = 0;
       view(`<p class="kicker">${esc(l.nome)} · chances: <span id="tent">${chances}</span></p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p>
-        <div class="roleta-caixa"><i class="roleta-seta"></i><div class="roleta" id="roda" style="transition:none;background:conic-gradient(${P.map((_, k) => `${k === alvo ? '#e3ae4a' : cores[k % cores.length]} ${k * 360 / n}deg ${(k + 1) * 360 / n}deg`).join(',')})">${P.map((p, k) => `<span style="rotate:${(k + .5) * 360 / n}deg"><b>${k === alvo ? '⭐' : p[0]}</b></span>`).join('')}</div></div>
+        <div class="roleta-caixa"><i class="roleta-seta"></i><div class="roleta" id="roda" style="transition:none;background:conic-gradient(${P.map((_, k) => `${k === alvo ? '#e3ae4a' : cores[k % cores.length]} ${k * 360 / n}deg ${(k + 1) * 360 / n}deg`).join(',')})">${P.map((p, k) => `<span style="rotate:${(k + .5) * 360 / n + 180}deg"><b>${k === alvo ? '⭐' : p[0]}</b></span>`).join('')}</div></div>
         <button class="primary" id="girar">✋ Parar!</button><p class="note" id="msg" role="status">A ⭐ é o prêmio: ${P[alvo][0]} ${esc(P[alvo][1])}</p>`, topo);
       const roda = app.querySelector('#roda'), bt = app.querySelector('#girar'), msg = app.querySelector('#msg');
       const setor = () => Math.floor(((360 - ang % 360) % 360) / (360 / n));
       const loop = t => {
         const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t;
-        if (parando) { const v = vel * Math.max(0, parando / .45); ang += v * dt; parando = Math.max(0, parando - dt);
+        if (parando) { const v = vel * Math.max(0, parando / .2); ang += v * dt; parando = Math.max(0, parando - dt);
           if (!parando) { parado = true; const k = setor();
             if (k === alvo) { plim(); msg.textContent = 'Na mosca! ⭐'; return depois(700, () => fecho(P[alvo])); }
             chances--; app.querySelector('#tent').textContent = chances; erroSom();
@@ -3106,7 +3107,7 @@ const JOGOS = {
         quadro = requestAnimationFrame(loop);
       };
       quadro = requestAnimationFrame(loop);
-      bt.onclick = () => { if (parando || parado) return; bt.disabled = true; parando = .45; const a = som(); if (a) tom(700, a.currentTime, .08, 'square', .05); };
+      bt.onclick = () => { if (parando || parado) return; bt.disabled = true; parando = .2; const a = som(); if (a) tom(700, a.currentTime, .08, 'square', .05); };
       return;
     }
     if (l.tipo === 'raspa') {  // raspadinha: raspe a camada dourada para ver o prêmio sorteado
